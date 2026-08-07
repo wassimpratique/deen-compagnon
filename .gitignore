@@ -1,0 +1,9 @@
+# Dependances : reinstallables avec `npm install`, jamais versionnees.
+node_modules/
+
+# Secrets et configuration locale.
+.env
+.env.*
+
+# Artefacts de la plateforme de deploiement.
+.vercel

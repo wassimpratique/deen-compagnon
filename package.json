@@ -1,0 +1,8 @@
+{
+  "name": "deen-compagnon",
+  "private": true,
+  "dependencies": {
+    "cheerio": "^1.0.0",
+    "nodemailer": "^9.0.5"
+  }
+}

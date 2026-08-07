@@ -1,0 +1,20 @@
+{
+  "name": "Deen Compagnon — apprendre la prière",
+  "short_name": "Deen Compagnon",
+  "description": "Apprendre la prière et les bases de l'Islam : Coran complet, prière étape par étape, ablutions, du'as, Citadelle du Musulman, horaires de prière.",
+  "lang": "fr",
+  "dir": "ltr",
+  "start_url": "/index.html",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F5F2E9",
+  "theme_color": "#0E2A24",
+  "categories": ["education", "lifestyle", "books"],
+  "icons": [
+    { "src": "/icons/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icons/maskable-192.png", "sizes": "192x192", "type": "image/png", "purpose": "maskable" },
+    { "src": "/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
