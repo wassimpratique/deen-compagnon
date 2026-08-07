@@ -1,0 +1,32 @@
+name: Audit securite des dependances
+
+# Prevenir quand une CVE sort sur une dependance, sans avoir a y penser.
+# Se declenche sur chaque push/PR, et une fois par semaine meme sans commit :
+# une CVE peut etre publiee sur du code qui n a pas bouge depuis des mois.
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+jobs:
+  npm-audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      # Seules les dependances de production font echouer le job : les outils de
+      # build ne tournent jamais chez un visiteur, leurs CVE ne sont pas un
+      # risque d execution.
+      - name: npm audit production (echec si high ou critical)
+        run: npm audit --omit=dev --audit-level=high
+
+      - name: Detail complet, dev inclus (informatif)
+        if: always()
+        run: npm audit || true
