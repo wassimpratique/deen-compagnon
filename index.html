@@ -162,6 +162,15 @@
   .dua-when{color:var(--muted);font-size:13.5px;line-height:1.5;margin-top:8px}
   .dua-src{display:inline-block;background:var(--green-soft);color:var(--green);font-weight:700;font-size:12px;padding:3px 10px;border-radius:999px;margin-top:10px}
 
+  /* Démo « invoquer, concrètement » : une scène jouée, gestes + paroles alternés.
+     .dm-do = ce que tu fais (didascalie) · .dm-say = ce que tu dis (voix du serviteur). */
+  .dm{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 20px;margin-top:10px}
+  .dm-do{color:var(--muted);font-size:13.5px;line-height:1.6;font-style:italic;border-left:2px solid var(--line);padding-left:12px;margin:14px 0}
+  .dm-do:first-child{margin-top:0}
+  .dm-say{color:var(--ink);font-size:15px;line-height:1.75;font-family:"Amiri",serif;background:var(--green-soft);border-radius:12px;padding:14px 16px;margin:14px 0}
+  .dm-say b{color:var(--green)}
+  .dm-beat{text-align:center;color:var(--muted);font-size:18px;letter-spacing:6px;margin:14px 0;opacity:.5}
+
   /* rappels */
   .rap{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 20px;margin-bottom:16px}
   .rap-t{font-family:"Amiri",serif;font-weight:700;font-size:19px;color:var(--ink);margin-bottom:6px;display:flex;align-items:center;gap:8px}
@@ -465,6 +474,18 @@
 
         <div class="sout-sep" id="soutienSep" style="display:none"></div>
 
+        <!-- Visible UNIQUEMENT dans l'application (l'inverse du bloc de don).
+             Sur le site, l'afficher n'aurait aucun sens : on y est déjà.
+             Le texte ne mentionne ni soutien ni paiement, volontairement :
+             Google encadre le fait de pousser les utilisateurs hors de
+             l'application pour payer. Ici on donne une adresse, rien d'autre. -->
+        <div id="siteWebApp" style="display:none">
+          <h3>🌐 Le site web</h3>
+          <p>Deen Compagnon existe aussi sur le web, avec les mêmes contenus et
+             sans installation&nbsp;:
+             <a href="https://deen-compagnon.vercel.app" target="_blank" rel="noopener noreferrer">deen-compagnon.vercel.app</a></p>
+        </div>
+
         <h3>💡 Une idée, une correction ?</h3>
         <p>Il manque une invocation, une sourate, une leçon&nbsp;? Tu as repéré une erreur&nbsp;?
            Écris-la ici. Chaque proposition est vérifiée avant d'être ajoutée&nbsp;: seul ce qui
@@ -731,6 +752,81 @@
     <section class="panel" id="duas">
       <p class="sec-title">Du'as essentielles</p>
       <p class="lead">Des invocations puissantes du Coran et de la Sunna, avec l'<b>audio</b>, la phonétique et le sens. Apprends-les, récite-les, et invoque avec le cœur. 🤲</p>
+
+      <!-- NOTICE — LES OBSTACLES À L'EXAUCEMENT -->
+      <p class="sec-title" style="margin-top:20px">⚠️ Avant d'invoquer — ce qui empêche une invocation d'être exaucée</p>
+      <div class="note">📖 Le Prophète ﷺ a évoqué l'homme au long voyage, échevelé et couvert de poussière, qui tend les mains vers le ciel en disant « Ô Seigneur, ô Seigneur ! » — <b>« alors que sa nourriture est illicite, sa boisson illicite, son vêtement illicite, et qu'il s'est nourri d'illicite : comment donc serait-il exaucé ? »</b> <span class="src">(Muslim, n°1015)</span><br><br>Allah entend toujours. Mais certains obstacles, cités explicitement dans le Coran et la Sunna, empêchent la demande de monter. Les voici.</div>
+
+      <div class="tj-gloss" style="margin-top:10px">
+        <div class="tj-card"><b>1. Le gain illicite (harâm)</b><span>C'est l'obstacle n°1, celui du hadith ci-dessus : nourriture, argent, vêtement acquis de façon illicite. Purifier ses revenus est la première clé de l'exaucement. <i>(Muslim)</i></span></div>
+        <div class="tj-card"><b>2. Se précipiter</b><span>« L'invocation de l'un de vous est exaucée <b>tant qu'il ne se précipite pas</b> en disant : j'ai invoqué et on ne m'a pas répondu. » <i>(Al-Bukhârî, Muslim)</i> Le découragement ferme la porte : on insiste, on répète, on ne compte pas les jours.</span></div>
+        <div class="tj-card"><b>3. Demander un péché ou la rupture des liens</b><span>« Le serviteur ne cesse d'être exaucé <b>tant qu'il n'invoque pas pour un péché ou pour rompre les liens de parenté</b>. » <i>(Muslim)</i> Une demande qui implique une désobéissance ou une brouille familiale n'est pas reçue.</span></div>
+        <div class="tj-card"><b>4. Invoquer autre qu'Allah</b><span>Le shirk annule l'acte : on ne demande qu'à Allah, sans intermédiaire. « Invoquez-Moi, Je vous répondrai. » <i>(Coran 40:60)</i> — « Les mosquées sont à Allah : n'invoquez donc personne avec Allah. » <i>(Coran 72:18)</i></span></div>
+        <div class="tj-card"><b>5. Transgresser dans la demande (i'tidâ')</b><span>« Invoquez votre Seigneur en toute humilité et discrétion. <b>Il n'aime pas les transgresseurs.</b> » <i>(Coran 7:55)</i> Demander l'impossible, réclamer un châtiment, s'imposer des formules inventées, détailler à l'excès : c'est dépasser les bornes.</span></div>
+        <div class="tj-card"><b>6. Laisser le mal s'installer sans rien dire</b><span>« Vous ordonnerez le convenable et interdirez le blâmable, <b>sinon vous L'invoquerez et vous ne serez pas exaucés</b>. » <i>(At-Tirmidhî, hasan)</i> La démission collective face au mal bloque l'invocation.</span></div>
+        <div class="tj-card"><b>7. Invoquer sans y croire, le cœur ailleurs</b><span>On invoque en étant <b>certain</b> qu'Allah répond, avec le cœur présent — pas machinalement, en récitant sans comprendre ce qu'on demande. Un cœur distrait demande sans vraiment demander. <i>(Sens rapporté chez At-Tirmidhî ; chaîne discutée, mais le fond est confirmé par le Coran 7:55-56.)</i></span></div>
+        <div class="tj-card"><b>8. Oublier l'ouverture du du'â</b><span>Le Prophète ﷺ entendit un homme invoquer sans louer Allah ni prier sur lui, et dit : <b>« Celui-ci s'est précipité. »</b> Puis il enseigna l'ordre : <b>louer Allah</b> → <b>prier sur le Prophète ﷺ</b> → <b>demander</b>. <i>(Abû Dâwûd, At-Tirmidhî — sahîh)</i></span></div>
+      </div>
+
+      <div class="note" style="margin-top:12px">🤲 <b>Et surtout : une invocation n'est jamais perdue.</b> Le Prophète ﷺ a dit qu'aucun musulman n'invoque — sans péché ni rupture des liens — sans qu'Allah lui donne <b>l'une de ces trois choses</b> : soit Il exauce sa demande ici-bas, soit Il la lui <b>met en réserve pour l'au-delà</b>, soit Il <b>écarte de lui un mal équivalent</b>. <span class="src">(Ahmad, At-Tirmidhî — hasan)</span><br><br>Donc « ne pas voir de réponse » ne veut pas dire « ne pas être exaucé ». Corrige ce qui dépend de toi — surtout le halal et la constance — et laisse le reste à Allah.</div>
+
+      <!-- INVOQUER EN FRANÇAIS -->
+      <p class="sec-title" style="margin-top:24px">🗣️ Est-ce que je peux invoquer en français ?</p>
+      <div class="note"><b>Oui. Sans réserve, et sans que ça vaille moins.</b><br><br>
+        « Et quand Mes serviteurs t'interrogent sur Moi — <b>Je suis tout proche : Je réponds à l'appel de celui qui M'invoque quand il M'invoque.</b> » <span class="src">(Coran 2:186)</span> Aucune condition de langue n'y est posée. Allah « connaît le secret et ce qui est encore plus caché ». <span class="src">(Coran 20:7)</span></div>
+
+      <div class="tj-gloss" style="margin-top:10px">
+        <div class="tj-card"><b>Ce qui reste en arabe</b><span>Les <b>formules fixes</b> : la Fâtiha, les takbîr, les formules du roukoû' et du soujoûd, le tashahhud. C'est du texte prescrit, on ne le traduit pas dans la prière.</span></div>
+        <div class="tj-card" style="border-left-color:var(--green)"><b>Ce qui est dans ta langue</b><span>Ta <b>demande personnelle</b> : ce que tu veux dire à Allah, avec tes vrais mots. Français, arabe, ou ta langue maternelle.</span></div>
+      </div>
+
+      <div class="note" style="margin-top:10px">📍 <b>Hors de la prière</b> — dans la journée, en voiture, dans ton lit, après le salâm : <b>aucune divergence</b>, tu invoques dans la langue que tu veux.<br><br>
+        📍 <b>Pendant la prière</b> (dans le soujoûd, avant le taslîm) : là il y a une divergence. Les hanafites et shâfi'ites classiques y réservent l'arabe ; <b>Ibn Taymiyya, les hanbalites et des contemporains comme Ibn Bâz et Ibn 'Uthaymîn l'autorisent</b>, surtout pour celui qui ne maîtrise pas l'arabe. C'est l'avis retenu ici.</div>
+
+      <div class="note" style="margin-top:10px">🐪 Un bédouin dit au Prophète ﷺ : « Je ne sais pas psalmodier comme toi ni comme Mou'âdh — moi, <b>je demande à Allah le Paradis et je Lui demande protection contre le Feu.</b> » Le Prophète ﷺ répondit : « <b>C'est autour de cela que nous tournons.</b> » <span class="src">(Abû Dâwûd — sahîh)</span><br><br>Ta demande simple, dans ta langue, vaut mieux qu'un arabe récité sans comprendre.</div>
+
+      <!-- DÉMO : UNE INVOCATION JOUÉE -->
+      <p class="sec-title" style="margin-top:24px">🤲 Invoquer, concrètement — la scène</p>
+      <p class="lead">Pas une liste d'étapes : une invocation <b>hors prière</b>, telle qu'elle se passe vraiment. Les gestes sont en italique, les paroles sont les tiennes.</p>
+
+      <div class="dm">
+        <div class="dm-do">Tu es dans ta chambre. C'est le calme après le 'Ishâ, ou le milieu de la nuit — peu importe. Tu t'assieds : par terre, sur le bord du lit, comme tu veux. Tu te tournes vers la Qibla.</div>
+        <div class="dm-do">Tu lèves les mains, paumes ouvertes vers le ciel, à hauteur de la poitrine. Pas tendues à bout de bras, pas crispées : ouvertes, comme quelqu'un qui attend qu'on y dépose quelque chose. Les épaules relâchées.</div>
+        <div class="dm-do">Tu parles à voix basse. Pas dans ta tête — les lèvres bougent, tu t'entends. Personne d'autre ne t'entend.</div>
+
+        <div class="dm-say">« <b>Al-hamdoulillah.</b> Louange à Toi, ô Allah. Tu es le Roi, il n'y a rien ni personne au-dessus de Toi. Tu m'as créé, Tu me nourris, Tu me couvres — et je ne T'ai jamais rien donné en retour.<br><br><b>Allâhoumma salli 'alâ Mouhammad.</b><br><br>Ô Allah, je viens à Toi comme je suis. Je ne vais pas faire semblant devant Toi : Tu me connais mieux que je me connais. »</div>
+
+        <div class="dm-do">Tu marques un temps. Tu ne récites pas — tu cherches vraiment tes mots.</div>
+
+        <div class="dm-say">« Ô Allah, pardonne-moi. Pardonne-moi ce que j'ai fait aujourd'hui, ce que j'ai fait hier, ce que personne ne sait, et ce que j'ai oublié moi-même.<br><br><b>Yâ Ghafoûr. Yâ Ghafoûr. Yâ Ghafoûr.</b> »</div>
+
+        <div class="dm-do">Tu répètes. Trois fois, cinq fois — le nombre n'est pas la question. Ce qui compte, c'est que tu insistes.</div>
+
+        <div class="dm-say">« Ô Allah, Tu vois ma situation. Tu sais exactement où ça coince, je n'ai pas besoin de Te l'expliquer.<br><br><b>Yâ Razzâq</b>, ouvre-moi une porte. Pas celle que je fixe depuis des mois — une que je n'ai pas encore vue. Fais que ça vienne du halal, même si c'est plus lent.<br><br>Ô Allah, je suis fatigué. Je ne demande pas que ce soit facile : je demande que Tu me tiennes. »</div>
+
+        <div class="dm-do">Les mains restent levées. Elles ne redescendent pas entre deux demandes. Si les bras fatiguent, tu les poses sur tes genoux, paumes toujours ouvertes.</div>
+
+        <div class="dm-say">« Ô Allah, mes parents. Garde-les. Fais que je sois bon avec eux avant qu'il soit trop tard, et pardonne-moi les fois où je ne l'ai pas été.<br><br>Ô Allah, mets la <b>barakah</b> dans ce que j'ai. Même si c'est peu, rends-le suffisant.<br><br>Ô Allah, tout ce que je Te demande là et que Tu sais mauvais pour moi — retire-le-moi et remplace-le par mieux. <b>Tu sais, et moi je ne sais pas.</b> »</div>
+
+        <div class="dm-beat">· · ·</div>
+        <div class="dm-do">Un silence. Tu ne remplis pas le vide avec des mots.</div>
+
+        <div class="dm-say">« Ô Allah, ne me renvoie pas les mains vides. Tu es trop Généreux pour ça.<br><br><b>Allâhoumma salli 'alâ Mouhammad.</b> »</div>
+
+        <div class="dm-do">Tu baisses les mains. Tu ne dis rien de plus.</div>
+      </div>
+
+      <p class="sec-title" style="margin-top:20px;font-size:15px">Les gestes, et ce qu'ils valent</p>
+      <div class="tj-gloss">
+        <div class="tj-card" style="border-left-color:var(--green)"><b>Lever les mains ⭐</b><span>Le seul geste vraiment central. « Votre Seigneur est Pudique et Généreux : <b>Il a honte, quand Son serviteur lève les mains vers Lui, de les Lui renvoyer vides.</b> » <i>(Abû Dâwûd, At-Tirmidhî — hasan)</i> Paumes vers le ciel, doigts joints sans raideur. Pour une demande pressante, on lève plus haut : à Badr, le Prophète ﷺ leva les mains au point qu'on voyait le blanc de ses aisselles. <i>(Muslim)</i></span></div>
+        <div class="tj-card"><b>Face à la Qibla</b><span>Recommandé, <b>pas obligatoire</b> — le Prophète ﷺ s'y tourna pour invoquer à Badr. <i>(Muslim)</i> Tu peux invoquer en marchant, en conduisant, allongé, sans direction.</span></div>
+        <div class="tj-card"><b>À voix basse</b><span>« Invoquez votre Seigneur en toute humilité et discrétion. » <i>(Coran 7:55)</i> Pas de voix de prêche, pas de trémolo : ton ton normal, en plus bas.</span></div>
+        <div class="tj-card"><b>Répéter</b><span>Le Prophète ﷺ répétait ses invocations <b>trois fois</b>. <i>(Al-Bukhârî, Muslim)</i> Insister n'est pas un manque de foi — c'est exactement le contraire.</span></div>
+        <div class="tj-card"><b>Ni ablutions ni tenue requises</b><span>Hors prière, tu peux invoquer <b>dans n'importe quel état</b>. Être en ablutions est mieux, ce n'est pas une condition. Ne repousse jamais une invocation pour ça.</span></div>
+        <div class="tj-card" style="border-left-color:#c0392b"><b>⚠️ S'essuyer le visage à la fin</b><span>Très répandu, mais les hadiths qui l'établissent sont <b>faibles</b> selon Al-Albânî et Ibn Taymiyya ; Ibn Hajar estimait que l'ensemble des voies atteint le degré <i>hasan</i>. Ce n'est donc <b>pas présenté ici comme une sunna établie</b> : si tu le fais, ne considère pas que ça fait partie du rite.</span></div>
+      </div>
+
+      <p class="sec-title" style="margin-top:24px">Les invocations</p>
       <div id="duasContent"></div>
     </section>
 
@@ -779,6 +875,45 @@
         </div>
         <div class="tasbih-src" id="tasbihSrc">Sahîh Muslim — hadîth d'Abû Hurayra (le tahlîl est la 100<sup>e</sup>).</div>
         <div class="tool-note" id="tasbihTotal">Total compté : 0</div>
+      </div>
+
+      <!-- Second compteur : les formules qu'on répète en dehors du tasbîh
+           d'après la prière. Volontairement séparé du premier, qui suit une
+           séquence figée (33·33·33 puis clôture) alors que celui-ci parcourt
+           une liste de formules indépendantes. -->
+      <div class="tool-card">
+        <div class="tool-h">🔁 Compteur de répétitions</div>
+        <p class="tool-note" style="margin:0 0 12px">
+          Les invocations qu'on répète&nbsp;: matin et soir, après la prière, ou
+          librement dans la journée. Choisis une formule, puis compte.
+        </p>
+
+        <select id="repSelect" class="coran-search" style="margin-bottom:12px"></select>
+
+        <div class="tasbih-phrase" id="repPhrase"></div>
+        <div class="tasbih-ar" id="repAr"></div>
+        <!-- La phonétique est ici, sous l'arabe : c'est elle qu'on lit pour
+             réciter. Sous les boutons, elle ne servait à rien. -->
+        <div class="tf-ph" id="repPh" style="margin:6px 0 2px"></div>
+        <div class="tf-fr" id="repFr" style="margin-bottom:10px"></div>
+
+        <div class="tasbih-sub" style="margin-bottom:2px">
+          Récite la formule ci-dessus, puis appuie&nbsp;— <b>un appui = une fois</b>.
+        </div>
+        <div class="tasbih-count" id="repCount">0</div>
+        <div class="tasbih-sub" id="repTarget"></div>
+
+        <button class="tasbih-tap" id="repTap">Je l'ai dite&nbsp;+1</button>
+        <div class="tool-row">
+          <button class="tool-btn" id="repReset">↺ Remettre à zéro</button>
+          <button class="tool-btn" id="repPrev">← Précédente</button>
+          <button class="tool-btn" id="repNext">Suivante →</button>
+        </div>
+
+        <div class="tasbih-final" id="repDetail" style="display:block">
+          <div class="tf-src" id="repSrc"></div>
+        </div>
+        <div class="tool-note" id="repTotal">Total compté : 0</div>
       </div>
 
       <div class="tool-card">
@@ -947,7 +1082,7 @@
       cat:"Au quotidien",
       title:"La demande de pardon (istighfâr)",
       virtue:"Le Prophète ﷺ a dit : « Par Allah, je demande pardon à Allah et je me repens à Lui plus de soixante-dix fois par jour. » Lui, dont les péchés passés et à venir étaient pardonnés.",
-      when:"À multiplier tout au long de la journée, en marchant, dans les transports, avant de dormir. Après un péché, et même sans raison particulière.",
+      when:"<b>Environ 100 fois par jour</b> — le Prophète ﷺ a dit : « Ô gens, repentez-vous à Allah et demandez-Lui pardon, car moi je me repens à Lui cent fois par jour » (Muslim n° 2702). À répartir dans la journée : en marchant, dans les transports, avant de dormir. Après un péché, et même sans raison particulière.",
       ar:"أَسْتَغْفِرُ اللهَ وَأَتُوبُ إِلَيْهِ",
       ph:"Astaghfiru-Llâha wa atûbu ilayh",
       fr:"Je demande pardon à Allah et je me repens à Lui.",
@@ -957,11 +1092,42 @@
       cat:"Au quotidien",
       title:"Le trésor du Paradis (lâ hawla wa lâ quwwata illâ billâh)",
       virtue:"Le Prophète ﷺ a dit à Abû Mûsâ : « Ne t'indiquerai-je pas un trésor parmi les trésors du Paradis ? Lâ hawla wa lâ quwwata illâ billâh. »",
-      when:"Devant une difficulté, une fatigue, une tâche qui te dépasse. C'est la reconnaissance que ni le pouvoir d'agir ni la force ne viennent de toi.",
+      when:"<b>À multiplier librement</b> : aucun nombre n'est fixé pour cette formule, contrairement à l'istighfâr. Devant une difficulté, une fatigue, une tâche qui te dépasse. C'est la reconnaissance que ni le pouvoir d'agir ni la force ne viennent de toi.",
       ar:"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ",
       ph:"Lâ hawla wa lâ quwwata illâ billâh",
       fr:"Il n'y a de force ni de puissance qu'en Allah.",
-      src:"Hadîth · rapporté par Al-Bukhârî (n° 4205) et Muslim (n° 2704), d'après Abû Mûsâ al-Ashʿarî"
+      src:"Hadîth · rapporté par Al-Bukhârî (n° 4205) et Muslim (n° 2704), d'après Abû Mûsâ al-Ashʿarî",
+      // Récitation de la formule exacte, prise dans la Citadelle (chapitre 15,
+      // la réponse au mu'adhdhin). Même source que le reste de la Citadelle
+      // déjà utilisée dans l'app : Dar Al Athar, crédité dans l'application.
+      audio:"https://www.daralathar.fr/wp-content/uploads/2014/03/022.mp3"
+    },
+    {
+      cat:"Détresse & angoisse",
+      title:"« Allah me suffit » — quand tu es dépassé",
+      virtue:"Ce sont les mots par lesquels Allah conclut sourate At-Tawba, et qu'Il met dans la bouche de Son Prophète ﷺ. Il est rapporté que celui qui les dit sept fois le matin et sept fois le soir, Allah lui suffit pour ce qui le préoccupe.",
+      when:"Quand une situation te dépasse, que tu as fait ce que tu pouvais et que le reste ne dépend plus de toi. Sept fois le matin, sept fois le soir.",
+      ar:"حَسْبِيَ اللهُ لَا إِلَٰهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
+      ph:"Hasbiya-Llâhu lâ ilâha illâ huwa, 'alayhi tawakkaltu wa huwa rabbu-l-'arshi-l-'azîm",
+      fr:"Allah me suffit. Il n'y a de divinité que Lui. C'est en Lui que je place ma confiance, et Il est le Seigneur du Trône immense.",
+      // Le verset est la source certaine. La pratique des sept fois matin et soir
+      // est rapportée par Abû Dâwûd (n° 5081) ; sa remontée jusqu'au Prophète ﷺ
+      // est discutée entre spécialistes, d'où le « il est rapporté que » du mérite
+      // plutôt qu'une attribution directe.
+      src:"Coran · At-Tawba (9), v. 129 — la pratique des 7 fois : Abû Dâwûd (n° 5081)",
+      // Le texte affiche est exactement le verset 9:129 : on utilise donc la
+      // recitation par verset (Al-Husary), la meme que dans l'onglet Coran.
+      s:9, a:129
+    },
+    {
+      cat:"Détresse & angoisse",
+      title:"Ô Vivant, ô Subsistant — au secours d'Allah",
+      virtue:"Quand une affaire le préoccupait, le Prophète ﷺ disait ces mots. Tu ne demandes pas une chose précise : tu t'en remets entièrement à Celui qui ne meurt pas et qui ne dort pas.",
+      when:"Dans l'angoisse, quand tu ne sais même pas quoi demander. Il existe une version plus longue, qui appartient aux invocations du matin et du soir : « …أَصْلِحْ لِي شَأْنِي كُلَّهُ وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ » — « améliore toute ma situation et ne me confie pas à moi-même le temps d'un clin d'œil ».",
+      ar:"يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ",
+      ph:"Yâ Hayyu yâ Qayyûm, bi rahmatika astaghîth",
+      fr:"Ô Vivant, ô Subsistant, par Ta miséricorde j'implore secours.",
+      src:"Hadîth · rapporté par At-Tirmidhî (n° 3524) d'après Anas — jugé hasan (bon) par al-Albani"
     },
     {
       cat:"Détresse & angoisse",
@@ -1116,6 +1282,16 @@
       fr:"Et par miséricorde, abaisse pour eux l'aile de l'humilité, et dis : « Ô mon Seigneur, fais-leur à tous deux miséricorde comme ils m'ont élevé tout petit. »",
       src:"Coran · Al-Isrâ' (17), v. 24",
       s:17,a:24
+    },
+    {
+      cat:"Foi & famille",
+      title:"Ô Allah, répare ce qui est entre nous",
+      virtue:"Réparer les liens entre les gens (islâh dhât al-bayn), le Prophète ﷺ l'a placé au-dessus du jeûne, de la prière et de l'aumône surérogatoires — cela sur un hadîth authentique. Le Coran l'ordonne dès le premier verset d'Al-Anfâl : « Craignez Allah et réconciliez-vous entre vous. »",
+      when:"Quand un lien se dégrade : dans le couple, la famille, entre proches, dans la communauté. À dire pour soi et pour les siens, sans attendre que l'autre fasse le premier pas.",
+      ar:"اللَّهُمَّ أَلِّفْ بَيْنَ قُلُوبِنَا وَأَصْلِحْ ذَاتَ بَيْنِنَا وَاهْدِنَا سُبُلَ السَّلَامِ",
+      ph:"Allâhumma allif bayna qulûbinâ, wa aslih dhâta bayninâ, wahdinâ subula-s-salâm",
+      fr:"Ô Allah, unis nos cœurs, répare ce qui est entre nous, et guide-nous vers les voies de la paix.",
+      src:"Sunna · Abû Dâwûd (n° 969) d'après Ibn Mas'ûd. Authenticité diversement appréciée par les savants : déclarée sahîh selon les critères de Muslim par Al-Hâkim et approuvée par Adh-Dhahabî ; jugée faible par Al-Albânî. Le sens demeure conforme au Coran (Al-Anfâl 8, v. 1). Le mérite de la réconciliation repose, lui, sur un hadîth authentique : At-Tirmidhî (n° 2509) d'après Abû Dardâ'"
     }
   ];
   function renderDuas(){
@@ -1402,6 +1578,82 @@
   var AR_SUB="سُبْحَانَ اللَّهِ", AR_HAM="الْحَمْدُ لِلَّهِ", AR_AKB="اللَّهُ أَكْبَرُ",
       AR_TAH="لَا إِلَٰهَ إِلَّا اللَّهُ",
       AR_GRP="سُبْحَانَ اللَّهِ وَالْحَمْدُ لِلَّهِ وَلَا إِلَٰهَ إِلَّا اللَّهُ وَاللَّهُ أَكْبَرُ";
+  /* ---------- COMPTEUR DE REPETITIONS (2e compteur) ----------
+     Les formules qu'on répète, hors séquence du tasbîh d'après la prière.
+
+     `n` = le nombre rapporté. `n:0` signifie AUCUN nombre fixé par un hadith :
+     dans ce cas on affiche « libre » plutôt que d'inventer un chiffre rond,
+     ce que font beaucoup de contenus qu'on croise sur les réseaux.
+
+     `groupe` sert uniquement à ranger la liste déroulante.
+     Toutes les formules viennent du contenu déjà présent dans l'application
+     (du'as, adhkar, procédure de la prière) : rien n'a été inventé ici. */
+  var REPETITIONS=[
+    // — Dans la journée, sans moment imposé —
+    {g:"Dans la journée", t:"Prière sur le Prophète ﷺ", n:0,
+     ar:"اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ",
+     ph:"Allâhoumma salli wa sallim 'alâ nabiyyinâ Mouhammad",
+     fr:"Ô Allah, prie sur notre Prophète Muhammad et accorde-lui le salut.",
+     src:"Aucun nombre n'est prescrit : on la multiplie, et le vendredi tout particulièrement. Le mérite, lui, est chiffré : « Quiconque prie sur moi une seule fois, Allah prie sur lui dix fois » (Sahîh Muslim)."},
+
+    {g:"Dans la journée", t:"Istighfâr — demande de pardon", n:100,
+     ar:"أَسْتَغْفِرُ اللهَ وَأَتُوبُ إِلَيْهِ",
+     ph:"Astaghfiru-Llâha wa atûbu ilayh",
+     fr:"Je demande pardon à Allah et je me repens à Lui.",
+     src:"« Je me repens à Lui cent fois par jour » — Sahîh Muslim (n° 2702). Al-Bukhârî (n° 6307) donne « plus de soixante-dix fois »."},
+
+    {g:"Dans la journée", t:"Subhânallâhi wa bihamdih", n:100,
+     ar:"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ",
+     ph:"Soubhâna-llâhi wa bihamdih",
+     fr:"Gloire et louange à Allah.",
+     src:"« Celui qui la dit cent fois dans la journée, ses péchés sont effacés, seraient-ils comme l'écume de la mer » — Al-Bukhârî et Muslim."},
+
+    {g:"Dans la journée", t:"Lâ hawla wa lâ quwwata illâ billâh", n:0,
+     ar:"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ",
+     ph:"Lâ hawla wa lâ quwwata illâ billâh",
+     fr:"Il n'y a de force ni de puissance qu'en Allah.",
+     src:"« Un trésor parmi les trésors du Paradis » — Al-Bukhârî (n° 4205), Muslim (n° 2704). Aucun nombre n'est fixé."},
+
+    {g:"Dans la journée", t:"Yâ Hayyu yâ Qayyûm — au secours d'Allah", n:0,
+     ar:"يَا حَيُّ يَا قَيُّومُ بِرَحْمَتِكَ أَسْتَغِيثُ",
+     ph:"Yâ Hayyu yâ Qayyûm, bi rahmatika astaghîth",
+     fr:"Ô Vivant, ô Subsistant, par Ta miséricorde j'implore secours.",
+     src:"Ce que disait le Prophète ﷺ quand une affaire le préoccupait — At-Tirmidhî (n° 3524), jugé hasan par al-Albani."},
+
+    // — Matin et soir —
+    {g:"Matin et soir", t:"Hasbiya-Llâh — Allah me suffit", n:7,
+     ar:"حَسْبِيَ اللهُ لَا إِلَٰهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ",
+     ph:"Hasbiya-Llâhu lâ ilâha illâ huwa, 'alayhi tawakkaltu wa huwa rabbu-l-'arshi-l-'azîm",
+     fr:"Allah me suffit. Il n'y a de divinité que Lui. C'est en Lui que je place ma confiance, et Il est le Seigneur du Trône immense.",
+     src:"Coran, At-Tawba (9), v. 129. La pratique des sept fois matin et soir est rapportée par Abû Dâwûd (n° 5081) ; sa remontée jusqu'au Prophète ﷺ est discutée entre spécialistes."},
+
+    {g:"Matin et soir", t:"Protection — Bismillâh alladhî lâ yadurru", n:3,
+     ar:"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ وَهُوَ السَّمِيعُ الْعَلِيمُ",
+     ph:"Bismi-llâhi-lladhî lâ yadurru ma'a-smihi shay'oun fi-l-ardi wa lâ fi-s-samâ', wa huwa-s-Samî'ou-l-'Alîm",
+     fr:"Au nom d'Allah, avec le nom duquel rien sur terre ni au ciel ne peut nuire. Il est l'Audient, l'Omniscient.",
+     src:"Adhkâr du matin et du soir — à dire trois fois."},
+
+    {g:"Matin et soir", t:"Agrément — Radîtu billâhi rabban", n:3,
+     ar:"رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ ﷺ نَبِيًّا",
+     ph:"Radîtu bi-llâhi rabban, wa bi-l-islâmi dînan, wa bi Mouhammadin nabiyyan",
+     fr:"Je suis satisfait d'Allah comme Seigneur, de l'Islam comme religion et de Muhammad ﷺ comme Prophète.",
+     src:"Adhkâr du matin et du soir — à dire trois fois."},
+
+    // — Après la prière —
+    {g:"Après la prière", t:"Istighfâr après le salut", n:3,
+     ar:"أَسْتَغْفِرُ اللَّهَ",
+     ph:"Astaghfiru-Llâh",
+     fr:"Je demande pardon à Allah.",
+     src:"À dire trois fois juste après le salut final, avant l'invocation « Allâhoumma anta-s-salâm… » — Citadelle, chapitre 25."}
+
+    // Volontairement ABSENTES : les formules qui se disent À L'INTÉRIEUR de la
+    // prière (Soubhâna rabbiya-l-'adhîm en inclinaison, Soubhâna rabbiya-l-a'lâ
+    // en prosternation). Elles portent bien un nombre, mais elles se comptent
+    // sur les doigts au milieu de la prière, jamais sur un écran : ce compteur
+    // sert à ce qu'on multiplie dans la journée. Elles restent enseignées dans
+    // l'onglet « La prière », à leur place dans le déroulé.
+  ];
+
   var TASBIH_MODES=[
     { id:"a", label:"Tasbîh (33·33·33 + clôture)",
       src:"Sahîh Muslim — hadîth d'Abû Hurayra (le tahlîl est la 100ᵉ).",
@@ -1467,9 +1719,87 @@
     }
     tasRender();
   }
+  /* ---------- Compteur de répétitions ----------
+     Le compteur ne se bloque PAS à l'objectif : on peut multiplier au-delà.
+     L'objectif sert de repère, pas de plafond — et pour les formules dont
+     aucun hadith ne fixe le nombre, on affiche « libre ». */
+  var repIdx=0, repCount=0, repTotal=+(localStorage.getItem("repTotal")||0);
+
+  function repFormule(){ return REPETITIONS[repIdx]; }
+
+  function repRender(){
+    var f=repFormule(); if(!f) return;
+    var set=function(id,v){ var e=$(id); if(e) e.textContent=v; };
+    set("#repPhrase", f.t);
+    set("#repAr", f.ar);
+    set("#repPh", f.ph);
+    set("#repFr", f.fr);
+    set("#repSrc", f.src);
+    set("#repTotal", "Total compté : " + repTotal);
+
+    // Le compte seul ne disait pas où on en était. « 12 / 100 » se lit d'un
+    // coup d'œil ; sans objectif chiffré, on affiche juste le compte.
+    set("#repCount", f.n ? (repCount + " / " + f.n) : String(repCount));
+
+    var tg=$("#repTarget");
+    if(tg){
+      if(!f.n){ tg.textContent = "à multiplier librement — aucun nombre fixé"; }
+      else if(repCount === 0){ tg.textContent = "objectif : " + f.n; }
+      else if(repCount < f.n){ tg.textContent = "encore " + (f.n-repCount); }
+      else if(repCount === f.n){ tg.textContent = "✅ " + f.n + " atteint — tu peux continuer"; }
+      else { tg.textContent = "✅ " + f.n + " atteint (+" + (repCount-f.n) + ")"; }
+    }
+    var sel=$("#repSelect");
+    if(sel && +sel.value !== repIdx) sel.value = repIdx;
+  }
+
+  function repAller(i){
+    repIdx=(i+REPETITIONS.length)%REPETITIONS.length;
+    repCount=0;
+    repRender();
+  }
+
+  function initRepetitions(){
+    var sel=$("#repSelect");
+    if(sel && !sel.options.length){
+      // Regroupement par `g` pour que la liste reste lisible.
+      var groupes=[];
+      REPETITIONS.forEach(function(f,i){
+        if(!groupes.length || groupes[groupes.length-1].nom!==f.g)
+          groupes.push({nom:f.g, items:[]});
+        groupes[groupes.length-1].items.push({f:f,i:i});
+      });
+      groupes.forEach(function(gr){
+        var og=document.createElement("optgroup");
+        og.label=gr.nom;
+        gr.items.forEach(function(o){
+          var op=document.createElement("option");
+          op.value=o.i;
+          op.textContent=o.f.t + (o.f.n ? "  ×"+o.f.n : "  (libre)");
+          og.appendChild(op);
+        });
+        sel.appendChild(og);
+      });
+      sel.onchange=function(){ repAller(+sel.value); };
+    }
+    var tap=$("#repTap");
+    if(tap) tap.onclick=function(){
+      repCount++; repTotal++;
+      localStorage.setItem("repTotal", repTotal);
+      if(navigator.vibrate) try{ navigator.vibrate(12); }catch(e){}
+      repRender();
+    };
+    var rz=$("#repReset");
+    if(rz) rz.onclick=function(){ repCount=0; repRender(); };
+    var pv=$("#repPrev"); if(pv) pv.onclick=function(){ repAller(repIdx-1); };
+    var nx=$("#repNext"); if(nx) nx.onclick=function(){ repAller(repIdx+1); };
+    repRender();
+  }
+
   function initOutils(){
     if(outilsReady) return; outilsReady=true;
     tasRender();
+    initRepetitions();
     $("#tasbihTap").onclick=tasTap;
     $("#tasbihReset").onclick=function(){ tasCount=0; tasStep=0; tasDone=false; tasRender(); };
     $("#tasbihMode").onclick=function(){
@@ -2389,6 +2719,10 @@
   (function(){
     var don = $("#soutienDon"), sep = $("#soutienSep");
     if(don && !isNative){ don.style.display = "block"; sep.style.display = "block"; }
+
+    // L'inverse : l'adresse du site ne sert que dans l'application.
+    var web = $("#siteWebApp");
+    if(web && isNative){ web.style.display = "block"; }
 
     var f = $("#soutForm");
     if(!f) return;
