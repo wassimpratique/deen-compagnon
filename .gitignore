@@ -7,3 +7,4 @@ node_modules/
 
 # Artefacts de la plateforme de deploiement.
 .vercel
+__pycache__/
