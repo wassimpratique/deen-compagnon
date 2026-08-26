@@ -2736,6 +2736,7 @@
     TIMES=jour.times;
     scheduleAdhan(TIMES);
     scheduleReminders();
+    verifierAlarmesExactes();
     const greg=now.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}).replace(/^./,c=>c.toUpperCase());
     let hij=jour.hijri||"";
     if(!hij){ try{ hij=new Intl.DateTimeFormat("fr-FR-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(now); }catch(e){} }
@@ -2841,6 +2842,101 @@
       console.log("[adhan] "+notifs.length+" rappels programmés");
     }catch(e){ console.log("[adhan] erreur", e); }
   }
+  /* ---------- Autorisation « Alarmes et rappels » (Android 12+) ----------
+     Sans elle, AlarmManager retombe sur une alarme INEXACTE : Android met les
+     rappels en attente pendant la veille et les délivre tous d'un coup quand
+     l'app revient au premier plan. Symptôme vécu le 26/08/2026 : aucune notif
+     de la journée, puis une rafale à l'ouverture.
+
+     Depuis Android 14, SCHEDULE_EXACT_ALARM n'est PLUS accordée à l'installation
+     (developer.android.com/about/versions/14/changes/schedule-exact-alarms) :
+     l'utilisateur doit l'activer à la main, dans un écran que personne ne trouve.
+     Et USE_EXACT_ALARM, qui serait accordée d'office, a été REFUSÉE par Google
+     pour cette app le 03/08/2026 (voir le commentaire dans AndroidManifest.xml).
+
+     Il reste donc une seule voie : détecter le refus et emmener l'utilisateur
+     directement sur le bon écran. Le plugin sait ouvrir cet écran. */
+  var alarmeBarreVue = false;
+  async function verifierAlarmesExactes(){
+    if(!isNative || alarmeBarreVue) return;
+    const LN = window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
+    if(!LN || typeof LN.checkExactNotificationSetting !== "function") return;
+    try{
+      const r = await LN.checkExactNotificationSetting();
+      if(!r || r.exact_alarm === "granted") return;
+      if(localStorage.getItem("dc_alarme_ignoree") === "1") return;
+      alarmeBarreVue = true;
+      barreAlarmeExacte(LN);
+    }catch(e){ /* API absente sur cette version d'Android : sans effet */ }
+  }
+
+  function barreAlarmeExacte(LN){
+    if(document.getElementById("alarmeBar")) return;
+    const st=document.createElement("style");
+    st.textContent =
+      "#alarmeBar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));"+
+        "z-index:9999;background:var(--card,#fff);border:1px solid var(--line,#e6e1d8);border-radius:14px;"+
+        "box-shadow:0 10px 30px rgba(0,0,0,.18);padding:14px 16px;display:flex;gap:12px;align-items:center;"+
+        "transform:translateY(140%);transition:transform .28s cubic-bezier(.22,.9,.3,1)}"+
+      "#alarmeBar.on{transform:none}"+
+      "#alarmeBar .txt{flex:1;min-width:0}"+
+      "#alarmeBar b{display:block;font-size:14.5px;margin-bottom:2px}"+
+      "#alarmeBar span{color:var(--muted,#6b6459);font-size:12.5px;line-height:1.35;display:block}"+
+      "#alarmeBar .go{border:none;background:var(--green,#0f766e);color:#fff;font:inherit;font-weight:700;"+
+        "font-size:13.5px;padding:9px 15px;border-radius:10px;cursor:pointer;white-space:nowrap}"+
+      "#alarmeBar .no{border:none;background:none;color:var(--muted,#6b6459);font-size:19px;line-height:1;"+
+        "cursor:pointer;padding:2px 4px}";
+    document.head.appendChild(st);
+
+    const bar=document.createElement("div"); bar.id="alarmeBar";
+    const txt=document.createElement("div"); txt.className="txt";
+    const b=document.createElement("b"); b.textContent="Tes rappels ne sonneront pas à l'heure";
+    const s=document.createElement("span");
+    s.textContent="Android bloque les alarmes précises tant que tu ne les autorises pas. Un réglage à activer, une seule fois.";
+    txt.appendChild(b); txt.appendChild(s); bar.appendChild(txt);
+
+    const go=document.createElement("button");
+    go.className="go"; go.type="button"; go.textContent="Autoriser";
+    go.addEventListener("click", async function(){
+      try{ await LN.changeExactNotificationSetting(); }catch(e){}
+      fermerBarreAlarme();
+    });
+    bar.appendChild(go);
+
+    const no=document.createElement("button");
+    no.className="no"; no.type="button"; no.setAttribute("aria-label","Ignorer"); no.textContent="×";
+    no.addEventListener("click", function(){
+      try{ localStorage.setItem("dc_alarme_ignoree","1"); }catch(e){}
+      fermerBarreAlarme();
+    });
+    bar.appendChild(no);
+
+    document.body.appendChild(bar);
+    requestAnimationFrame(function(){ bar.classList.add("on"); });
+  }
+  function fermerBarreAlarme(){
+    const bar=document.getElementById("alarmeBar");
+    if(!bar) return;
+    bar.classList.remove("on");
+    setTimeout(function(){ bar.remove(); }, 300);
+  }
+
+  /* Au retour depuis les réglages Android, on relit l'état : si c'est accordé,
+     il faut REPROGRAMMER — les alarmes posées en mode inexact le restent. */
+  document.addEventListener("visibilitychange", async function(){
+    if(document.visibilityState !== "visible" || !isNative) return;
+    const LN = window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
+    if(!LN || typeof LN.checkExactNotificationSetting !== "function") return;
+    try{
+      const r = await LN.checkExactNotificationSetting();
+      if(r && r.exact_alarm === "granted" && TIMES){
+        alarmeBarreVue = false;
+        scheduleAdhan(TIMES);
+        scheduleReminders();
+      }
+    }catch(e){}
+  });
+
   async function scheduleReminders(){
     if(!isNative) return;
     const LN = window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
