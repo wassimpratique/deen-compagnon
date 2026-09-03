@@ -1,0 +1,9 @@
+# Deen Compagnon — tout est public, rien a cacher aux moteurs.
+User-agent: *
+Allow: /
+
+# Les fichiers techniques n'ont aucun interet en resultat de recherche.
+Disallow: /sw.js
+Disallow: /manifest.json
+
+Sitemap: https://deen-compagnon.vercel.app/sitemap.xml
