@@ -12,6 +12,51 @@
 <meta name="author" content="Wassim Seddiki">
 <title>Deen Compagnon — Apprendre à prier</title>
 <meta name="description" content="Apprendre la prière et les bases de l'Islam : Coran complet, prière étape par étape, ablutions, du'as, Citadelle du Musulman, horaires de prière.">
+<link rel="canonical" href="https://deen-compagnon.vercel.app/">
+
+<!-- Aperçu des partages (WhatsApp, Facebook, Telegram, Discord…).
+     Sans ces balises, un lien partagé s'affiche en texte nu : bien moins cliquable.
+     og:image doit être une URL ABSOLUE, sinon aucun réseau ne la charge. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Deen Compagnon">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://deen-compagnon.vercel.app/">
+<meta property="og:title" content="Deen Compagnon — Apprendre à prier">
+<meta property="og:description" content="Coran complet, prière étape par étape, ablutions, du'as et horaires de prière. Gratuit, sans publicité, fonctionne hors-ligne.">
+<meta property="og:image" content="https://deen-compagnon.vercel.app/icons/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Deen Compagnon — apprendre à prier">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Deen Compagnon — Apprendre à prier">
+<meta name="twitter:description" content="Coran complet, prière étape par étape, ablutions, du'as et horaires de prière. Gratuit, sans publicité, hors-ligne.">
+<meta name="twitter:image" content="https://deen-compagnon.vercel.app/icons/og-image.png">
+
+<!-- Données structurées : c'est ce qui permet aux moteurs de comprendre qu'il
+     s'agit d'une APPLICATION, et de la relier à sa fiche Google Play. -->
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Deen Compagnon",
+  "alternateName": "Deen Compagnon — Apprendre à prier",
+  "url": "https://deen-compagnon.vercel.app/",
+  "description": "Application pour apprendre la prière et les bases de l'Islam : Coran complet, prière étape par étape, ablutions, du'as, Citadelle du Musulman et horaires de prière.",
+  "applicationCategory": "LifestyleApplication",
+  "operatingSystem": "Android, Web",
+  "inLanguage": "fr",
+  "isAccessibleForFree": true,
+  "image": "https://deen-compagnon.vercel.app/icons/og-image.png",
+  "screenshot": "https://deen-compagnon.vercel.app/icons/og-image.png",
+  "installUrl": "https://play.google.com/store/apps/details?id=fr.webcraftwr.deencompagnon",
+  "downloadUrl": "https://play.google.com/store/apps/details?id=fr.webcraftwr.deencompagnon",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  }
+}
+</script>
 <!-- PWA : installable sur l'écran d'accueil (iOS comme Android), sans store -->
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0E2A24">
@@ -3184,5 +3229,31 @@
   renderTracker();
 </script>
   <script src="app-quiz.js"></script>
+  <!-- web-only:analytics — mesure d'audience du site et de la PWA.
+       Retire automatiquement du build Android par sync-www.py : l'APK n'a pas
+       besoin d'appeler un endpoint Vercel qui n'existe pas hors du site. -->
+  <script defer src="/_vercel/insights/script.js"></script>
+  <!-- /web-only:analytics -->
+  <!-- web-only:appshell - coque de navigation de l'app (barre du bas + menu ☰).
+       Ne se charge QUE si le site tourne en PWA installee sur l'ecran d'accueil
+       (display-mode: standalone, ou navigator.standalone sur iOS). Le site ouvert
+       dans un navigateur ordinaire garde ses onglets du haut, inchanges.
+       Retire du build natif par sync-www.py, qui charge app-shell.js directement :
+       dans l'app la coque doit etre la en toutes circonstances. -->
+  <script>
+    (function () {
+      var installe = false;
+      try {
+        installe = (window.matchMedia
+                    && window.matchMedia("(display-mode: standalone)").matches)
+                || window.navigator.standalone === true;
+      } catch (e) {}
+      if (!installe) return;
+      var s = document.createElement("script");
+      s.src = "app-shell.js";
+      document.body.appendChild(s);
+    })();
+  </script>
+  <!-- /web-only:appshell -->
 </body>
 </html>
