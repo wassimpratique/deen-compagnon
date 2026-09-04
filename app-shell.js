@@ -199,12 +199,17 @@
    MISE À JOUR IN-APP (Google Play In-App Updates) — app-only.
    On passe par l'API officielle de Play plutôt que par un
    « version.json » maison : c'est Play qui sait ce qui est publié,
-   il n'y a donc rien à héberger ni à penser à mettre à jour, et le
-   téléchargement se fait SANS quitter l'application.
+   il n'y a donc rien à héberger ni à penser à mettre à jour.
 
-   Mode SOUPLE (flexible) : l'utilisateur garde la main. Il peut
-   ignorer, et l'app reste utilisable pendant le téléchargement.
-   On ne relance pas quelqu'un qui a dit non pour la même version.
+   DÉTECTION in-app, MISE À JOUR sur le Play Store.
+   🔴 04/09/2026 — le mode « flexible » (téléchargement sans quitter
+   l'app) a été RETIRÉ : en réel, la barre restait bloquée sur
+   « Téléchargement en cours… » à l'infini. startFlexibleUpdate()
+   ne rejette pas, mais aucun événement onFlexibleUpdateStateChange
+   n'arrive → l'utilisateur reste devant un chargement sans fin, et
+   sans aucun moyen de s'en sortir. Le bouton ouvre donc directement
+   la fiche Play Store : c'est une étape de plus, mais ça aboutit
+   toujours et l'utilisateur voit ce qui se passe.
 
    ⚠ Ne se déclenche QUE sur une app installée depuis Google Play
    (y compris les tests internes). Sur un APK/AAB installé à la main,
@@ -216,9 +221,7 @@
   var IGNORE_KEY = "dc_maj_ignoree";      /* version refusée par l'utilisateur */
   var DELAI = 2500;                       /* laisse l'app démarrer d'abord */
   var DISPO = 2;                          /* AppUpdateAvailability.UPDATE_AVAILABLE */
-  var TELECHARGEE = 11;                   /* FlexibleUpdateInstallStatus.DOWNLOADED */
-  var EN_COURS = 2;                       /* ...DOWNLOADING */
-  var ECHEC = 5, ANNULEE = 6;
+  var FICHE_PLAY = "https://play.google.com/store/apps/details?id=fr.webcraftwr.deencompagnon";
 
   function plugin() {
     return (window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.AppUpdate) || null;
@@ -289,36 +292,30 @@
     setTimeout(function () { bar.remove(); }, 260);
   }
 
-  function suivreProgression(AppUpdate) {
-    AppUpdate.addListener("onFlexibleUpdateStateChange", function (state) {
-      var st = state && state.installStatus;
-      if (st === EN_COURS && state.totalBytesToDownload) {
-        var pct = Math.round((state.bytesDownloaded / state.totalBytesToDownload) * 100);
-        var s = document.querySelector("#majBar .txt span");
-        if (s) s.textContent = "Téléchargement… " + pct + " %";
-      } else if (st === TELECHARGEE) {
-        barre("Mise à jour prête", "Redémarre l'app pour l'installer.", "Redémarrer",
-          function () { try { AppUpdate.completeFlexibleUpdate(); } catch (e) {} }, function () {});
-      } else if (st === ECHEC || st === ANNULEE) {
-        barre("Mise à jour interrompue", "Tu peux réessayer depuis le Play Store.", "Ouvrir",
-          function () { try { AppUpdate.openAppStore(); } catch (e) {} }, function () {});
+  /* Ouvre la fiche Play Store. openAppStore() du plugin d'abord ; s'il
+     manque ou échoue, on ouvre l'URL — dans la webview Capacitor, un lien
+     play.google.com est pris en charge par l'app Play Store du téléphone. */
+  function ouvrirPlayStore(AppUpdate) {
+    try {
+      if (AppUpdate && AppUpdate.openAppStore) {
+        var p = AppUpdate.openAppStore();
+        if (p && p.catch) p.catch(function () { window.open(FICHE_PLAY, "_system"); });
+        return;
       }
-    }).catch(function () {});
+    } catch (e) {}
+    window.open(FICHE_PLAY, "_system");
   }
 
   function proposer(AppUpdate, info) {
     var version = info.availableVersionName ? "Version " + info.availableVersionName + " disponible."
                                             : "Une nouvelle version est disponible.";
     barre("Mise à jour disponible", version, "Mettre à jour", function (go) {
+      /* On n'affiche AUCUN état d'attente : le Play Store prend la main tout
+         de suite. Une barre « en cours » qui ne se met plus jamais à jour est
+         précisément le bug corrigé le 04/09. */
       go.disabled = true;
-      go.textContent = "…";
-      var s = document.querySelector("#majBar .txt span");
-      if (s) s.textContent = "Téléchargement en cours…";
-      suivreProgression(AppUpdate);
-      AppUpdate.startFlexibleUpdate().catch(function () {
-        barre("Mise à jour indisponible", "Réessaie depuis le Play Store.", "Ouvrir",
-          function () { try { AppUpdate.openAppStore(); } catch (e) {} }, function () {});
-      });
+      ouvrirPlayStore(AppUpdate);
+      fermer();
     }, function () {
       /* refus : on note la version pour ne pas le relancer à chaque ouverture */
       try { localStorage.setItem(IGNORE_KEY, String(info.availableVersionCode || "")); } catch (e) {}
@@ -330,7 +327,8 @@
     if (!AppUpdate) return;                       /* pas dans l'app native */
     AppUpdate.getAppUpdateInfo().then(function (info) {
       if (!info || info.updateAvailability !== DISPO) return;
-      if (info.flexibleUpdateAllowed === false) return;
+      /* Plus de test sur flexibleUpdateAllowed : on n'utilise plus le mode
+         flexible, et ce test masquait la barre alors qu'une MAJ existait. */
       var vu = null;
       try { vu = localStorage.getItem(IGNORE_KEY); } catch (e) {}
       if (vu && vu === String(info.availableVersionCode || "")) return;
