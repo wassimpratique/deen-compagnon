@@ -268,6 +268,25 @@
   .pg-btn{flex:1;border:1px solid var(--line);background:var(--paper);color:var(--ink);font:inherit;font-weight:800;font-size:17px;padding:17px;border-radius:14px;cursor:pointer}
   .pg-btn:disabled{opacity:.35}
   .pg-next{background:var(--green);color:#fff;border-color:var(--green)}
+  /* --- mode auto (recitation enchainee) --- */
+  .pzrow{display:flex;gap:10px;align-items:stretch;margin-top:10px}
+  .pzsel{flex:1;min-width:0;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:700;font-size:15px;padding:13px 12px;border-radius:12px}
+  .pgbtn2{flex:0 0 auto;width:auto;padding:15px 18px;background:var(--ink);box-shadow:none}
+  .pzhint{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.5}
+  .pg-auto{width:100%;max-width:640px;border-top:1px solid var(--line);padding-top:16px;display:flex;flex-direction:column;align-items:center;gap:10px}
+  .pg-atag{display:inline-block;background:var(--paper);border:1px solid var(--line);color:var(--muted);font-weight:800;font-size:13px;padding:5px 13px;border-radius:999px;letter-spacing:.02em}
+  .pg-afr{font-size:16px;color:var(--muted);line-height:1.55;max-width:600px}
+  .pg-bar{width:100%;max-width:420px;height:5px;background:var(--line);border-radius:99px;overflow:hidden}
+  .pg-bar i{display:block;height:100%;background:var(--green);border-radius:99px;transition:width .25s linear}
+  .pg-warn{font-size:14px;color:var(--gold);font-weight:700}
+  .pg-pause{flex:0 0 auto;max-width:120px}
+  .pg.autoon .pg-body{justify-content:flex-start;gap:12px}
+  .pg.autoon .pg-pose{width:76px;height:76px;opacity:.85}
+  .pg.autoon .pg-name{font-size:18px;color:var(--muted);font-weight:700;letter-spacing:.01em}
+  .pg.autoon .pg-desc{font-size:15px;color:var(--muted);line-height:1.5}
+  .pg.autoon .pg-auto{border-top:none;padding-top:0;margin:2px 0 4px}
+  .pg.autoon .pg-auto .pg-ar{font-size:38px;line-height:1.75}
+  .pg.autoon .pg-auto .pg-ph{font-size:20px}
   body.hide-fr .ayah .fr,body.hide-fr .card .fr{display:none}
   body.hide-ph .ayah .ph,body.hide-ph .card .ph,body.hide-ph .step .ph{display:none}
 
@@ -593,6 +612,11 @@
       </div>
       <div class="pzbar">
         <button class="pgbtn" id="startGuide">▶ Suivre pas à pas</button>
+        <div class="pzrow">
+          <select class="pzsel" id="pgSurahSel" aria-label="Sourate à réciter après Al-Fâtiha"></select>
+          <button class="pgbtn pgbtn2" id="startAuto">🔊 Mode auto</button>
+        </div>
+        <div class="pzhint">🎧 <b>Mode auto</b> : la récitation s'enchaîne toute seule, étape par étape, écran allumé — tu n'as plus à toucher le téléphone. Pensé pour <b>apprendre et répéter</b> : dans la prière obligatoire, c'est toi qui récites. Connexion internet requise.</div>
       </div>
       <div id="salatSteps"></div>
     </section>
@@ -1205,6 +1229,17 @@
       fr:"Seigneur, j'ai grand besoin du bien que Tu feras descendre vers moi.",
       src:"Coran · Al-Qasas (28), v. 24",
       audio:"audio/dua-moussa.mp3"
+    },
+    {
+      cat:"Mariage & subsistance",
+      title:"Pour un conjoint et une descendance qui réjouissent",
+      virtue:"La description que le Coran fait des serviteurs du Tout Miséricordieux : ils demandent un foyer qui soit la joie de leurs yeux. C'est la du'â coranique du mariage.",
+      when:"Pour demander un conjoint pieux, un foyer apaisé et une descendance droite — avant l'istikhâra, et après.",
+      ar:"رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا",
+      ph:"Rabbanâ hab lanâ min azwâjinâ wa dhurriyyâtinâ qurrata aʿyun, wajʿalnâ li-l-muttaqîna imâmâ",
+      fr:"Seigneur, accorde-nous, en nos épouses et notre descendance, la joie des yeux, et fais de nous un modèle pour les pieux.",
+      src:"Coran · Al-Furqân (25), v. 74",
+      audio:"audio/dua-conjoint.mp3"
     },
     {
       cat:["Richesse & dettes","Lutte contre soi (nafs)"],
@@ -2239,9 +2274,9 @@
     const steps=[ blk(0,"qiyam") ];
     for(let r=1;r<=p.rak;r++){
       steps.push({header:`Rak'ah ${r}`});
-      if(r===1){ steps.push(blk(1,"qiyam"),blk(2,"qiyam"),blk(3,"qiyam")); }
+      if(r===1){ steps.push(blk(1,"qiyam"),blk(2,"qiyam"),blk(3,"qiyam",{rec:"full"})); }
       else {
-        steps.push(blk(3,"qiyam",{n:"Debout — Al-Fâtiha",d:(r<=2
+        steps.push(blk(3,"qiyam",{rec:(r<=2?"full":"fatiha"),n:"Debout — Al-Fâtiha",d:(r<=2
           ?"Se relever en disant « Allâhou akbar », puis réciter Al-Fâtiha suivie d'une sourate — <b>par défaut Al-Ikhlâs</b> (قُلْ هُوَ اللَّهُ أَحَدٌ), récitée par le Prophète ﷺ."
           :"Se relever en disant « Allâhou akbar », puis réciter Al-Fâtiha seule (sans sourate).")}));
       }
@@ -2454,6 +2489,7 @@
     $("#pgClose").onclick = closeGuide;
     $("#pgPrev").onclick = function(){ if(guideIdx > 0){ guideIdx--; renderGuide(); } };
     $("#pgNext").onclick = function(){ if(guideIdx < guideSteps.length - 1){ guideIdx++; renderGuide(); } };
+    if(autoOn) autoAfterRender();
   }
   function openGuide(){
     if(!currentPrayer) return;
@@ -2463,6 +2499,7 @@
     renderGuide();
   }
   function closeGuide(){
+    autoStop();
     $("#prayerGuide").classList.remove("show");
     document.body.style.overflow = "";
   }
@@ -2480,6 +2517,256 @@
       else if(dx > 0 && guideIdx > 0){ guideIdx--; renderGuide(); }
     }, {passive:true});
   })();
+
+  /* ---------- MODE AUTO : recitation enchainee, mains libres ----------
+     Sources audio :
+       - etapes de la priere : clips Dr. Saleh As-Saleh (AUD_BASE, deja utilises par le guide) ;
+       - Al-Fatiha + sourate choisie : everyayah.com, Al-Husary "Mu'allim" (un mp3 PAR VERSET)
+         -> c'est ce qui permet le vrai "phrase par phrase".
+     Verifie le 13/09/2026 : le clip 03 contient l'isti'adha + la basmala UNIQUEMENT
+     (transcrit, 11,2 s) -> Al-Fatiha est donc recitee verset par verset via everyayah,
+     en commencant au verset 2 (la basmala = verset 1, deja dite par le clip 03). */
+  var autoOn=false, autoPaused=false, autoQ=[], autoQi=0, autoStepAt=-1;
+  var autoAud=new Audio(), autoTimer=null, autoLock=null, autoErr=0;
+  var PG_SURAH=+(localStorage.getItem("dc_pg_surah")||112);
+  var PG_GAP=+(localStorage.getItem("dc_pg_gap")||1.2);   // silence entre deux phrases (s)
+  var PG_DWELL=5000;                                       // duree d'une etape sans audio (ms)
+  var pgQCache={};
+
+  function pgLoadSurah(n){
+    if(pgQCache[n]) return Promise.resolve(pgQCache[n]);
+    return fetch("quran/"+n+".json").then(function(r){return r.json();})
+      .then(function(v){ pgQCache[n]=v; return v; });
+  }
+  function pgSurName(n){
+    var m=QSURAHS.filter(function(x){return x.n===n;})[0];
+    return m?m.tr:("Sourate "+n);
+  }
+  function pgRep(s){
+    var m=/\u00d7\s*(\d)/.exec(s.x||"");        // "\u00d73" / "\u00d72" dans la note de l'etape
+    return m?Math.max(1,Math.min(5,+m[1])):1;
+  }
+  var PG_ISTI={
+    lbl:"Isti'âdha + Basmala",
+    ar:"\u0623\u064e\u0639\u064f\u0648\u0630\u064f \u0628\u0650\u0627\u0644\u0644\u0651\u064e\u0647\u0650 \u0645\u0650\u0646\u064e \u0627\u0644\u0634\u0651\u064e\u064a\u0652\u0637\u064e\u0627\u0646\u0650 \u0627\u0644\u0631\u0651\u064e\u062c\u0650\u064a\u0645\u0650",
+    ph:"A'oûdhou bi-llâhi mina-sh-shaytâni-r-rajîm — Bismi-llâhi-r-rahmâni-r-rahîm",
+    fr:"Je cherche protection auprès d'Allah contre Satan le maudit — Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux.",
+    url:AUD_BASE+"03.mp3"
+  };
+  var PG_BASMALA={
+    ar:"\u0628\u0650\u0633\u0652\u0645\u0650 \u0627\u0644\u0644\u0651\u064e\u0647\u0650 \u0627\u0644\u0631\u0651\u064e\u062d\u0652\u0645\u064e\u0670\u0646\u0650 \u0627\u0644\u0631\u0651\u064e\u062d\u0650\u064a\u0645\u0650",
+    ph:"Bismi-llâhi-r-rahmâni-r-rahîm",
+    fr:"Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux."
+  };  /* url calculee a l'usage : audioUrl() est defini plus bas dans le fichier */
+
+  /* Construit la liste des phrases a jouer pour une etape donnee */
+  /* Phonetique verset par verset. On ne prend QUE celle deja ecrite a la main dans l'app
+     (FATIHA, et SURAHS pour 112/113/114) : aucune translitteration generee a la volee,
+     on n'apprend pas une prononciation approximative a quelqu'un qui debute.
+     Acces tardif volontaire : FATIHA et SURAHS sont declares plus bas dans le fichier. */
+  function pgPh(n, v){
+    try{
+      if(n===1) return (FATIHA[v-1]||[])[1]||"";
+      var m=SURAHS.filter(function(x){return x.s===n;})[0];
+      if(m && m.a[v-1]) return m.a[v-1][1]||"";
+    }catch(e){}
+    return "";
+  }
+  function pgPhrases(s){
+    var out=[], i;
+    if(s.rec){
+      out.push(PG_ISTI);
+      var F=pgQCache[1]||[];
+      for(i=1;i<F.length;i++){                        // verset 2 -> 7 (le 1 = basmala, deja dite)
+        out.push({lbl:"Al-Fâtiha — verset "+F[i].n+"/"+F.length, ar:F[i].ar, ph:pgPh(1,F[i].n), fr:F[i].fr, url:audioUrl(1,F[i].n)});
+      }
+      if(s.rec==="full"){
+        var n=PG_SURAH, S=pgQCache[n]||[], nm=pgSurName(n);
+        if(n!==1 && n!==9){ out.push({lbl:nm, ar:PG_BASMALA.ar, ph:PG_BASMALA.ph, fr:PG_BASMALA.fr, url:audioUrl(1,1)}); }
+        S.forEach(function(v){
+          out.push({lbl:nm+" — verset "+v.n+"/"+S.length, ar:v.ar, ph:pgPh(n,v.n), fr:v.fr, url:audioUrl(n,v.n)});
+        });
+      }
+      return out;
+    }
+    if(s.aud){
+      var r=pgRep(s);
+      for(i=0;i<r;i++) out.push({lbl:(r>1?("Répétition "+(i+1)+"/"+r):""), ar:s.ar, ph:s.ph, url:s.aud});
+      return out;
+    }
+    return [{lbl:"", ar:s.ar, ph:s.ph}];              // etape sans audio -> reste affichee PG_DWELL ms
+  }
+
+  function pgAwake(on){
+    try{
+      if(on){ if("wakeLock" in navigator) navigator.wakeLock.request("screen").then(function(l){autoLock=l;}).catch(function(){}); }
+      else if(autoLock){ autoLock.release(); autoLock=null; }
+    }catch(e){}
+  }
+  document.addEventListener("visibilitychange", function(){
+    if(autoOn && !autoPaused && document.visibilityState==="visible" && !autoLock) pgAwake(true);
+  });
+
+  function autoLoadStep(){
+    clearTimeout(autoTimer); autoTimer=null;
+    try{ autoAud.pause(); }catch(e){}
+    var it=guideSteps[guideIdx];
+    autoQ = it ? pgPhrases(it.s||{}) : [];
+    autoQi = 0;
+    autoPlay();
+  }
+  function autoPlay(){
+    if(!autoOn || autoPaused) return;
+    if(autoQi >= autoQ.length){                        // etape terminee
+      if(guideIdx >= guideSteps.length-1){ autoFinish(); return; }
+      clearTimeout(autoTimer);
+      autoTimer=setTimeout(function(){ guideIdx++; renderGuide(); }, autoQ.length?PG_GAP*1000:0);
+      return;
+    }
+    var p=autoQ[autoQi];
+    autoDecorate();
+    if(!p || !p.url){
+      autoTimer=setTimeout(function(){ autoQi++; autoPlay(); }, PG_DWELL);
+      return;
+    }
+    autoAud.src=p.url;
+    var pr=autoAud.play();
+    if(pr && pr.catch) pr.catch(function(){ autoFail(); });
+  }
+  autoAud.onended=function(){
+    if(!autoOn || autoPaused) return;
+    autoErr=0;
+    clearTimeout(autoTimer);
+    autoTimer=setTimeout(function(){ autoQi++; autoPlay(); }, PG_GAP*1000);
+  };
+  autoAud.onerror=function(){ autoFail(); };
+  function autoFail(){
+    if(!autoOn) return;
+    autoErr++;
+    autoDecorate(autoErr>2
+      ? "⚠️ Audio indisponible — vérifie ta connexion. Le texte reste affiché."
+      : "⚠️ Ce passage n'a pas pu être chargé.");
+    clearTimeout(autoTimer);
+    autoTimer=setTimeout(function(){ autoQi++; autoPlay(); }, 1400);
+  }
+  function autoFinish(){
+    autoDecorate("✦ Prière terminée — qu'Allah l'accepte.");
+    autoStop(true);
+  }
+
+  /* Bloc affiche sous l'etape : phrase en cours + progression */
+  function autoDecorate(msg){
+    var body=document.querySelector("#prayerGuide .pg-body"); if(!body) return;
+    var host=document.getElementById("pgAuto");
+    var it=guideSteps[guideIdx]||{}, s=it.s||{}, p=autoQ[autoQi];
+    if(!host){
+      host=document.createElement("div"); host.id="pgAuto"; host.className="pg-auto";
+      var nm=body.querySelector(":scope > .pg-name");            // la phrase en cours passe juste sous le titre
+      if(nm && nm.nextSibling) body.insertBefore(host, nm.nextSibling); else body.appendChild(host);
+    }
+    var pct=autoQ.length ? Math.round(autoQi/autoQ.length*100) : 0;
+    var h="";
+    if(p){
+      if(p.lbl) h+='<div class="pg-atag">'+p.lbl+'</div>';
+      if(p.ar && p.ar!==s.ar) h+='<div class="pg-ar">'+p.ar+'</div>';
+      if(p.ph && p.ph!==s.ph) h+='<div class="pg-ph">'+p.ph+'</div>';
+      if(p.fr) h+='<div class="pg-afr">'+p.fr+'</div>';
+    }
+    if(msg) h+='<div class="pg-warn">'+msg+'</div>';
+    if(autoQ.length>1) h+='<div class="pg-bar"><i style="width:'+pct+'%"></i></div>';
+    host.innerHTML=h;
+    // le texte fige de l'etape s'efface tant qu'une phrase est recitee : un seul arabe a l'ecran
+    var live=!!(p && p.ar && p.ar!==s.ar);
+    ["\u003e .pg-ar","\u003e .pg-ph"].forEach(function(sq){
+      var e=body.querySelector(":scope "+sq); if(e) e.style.display=live?"none":"";
+    });
+    if(s.rec){
+      // la consigne ecrite dit "par defaut Al-Ikhlas" : en mode auto elle contredirait la
+      // sourate reellement choisie -> on l'efface, la pastille annonce ce qui est recite
+      var dsc=body.querySelector(":scope > .pg-desc"); if(dsc) dsc.style.display="none";
+      var x=body.querySelector(":scope > .pg-xnote");
+      if(x) x.textContent = (s.rec==="full")
+        ? ("Al-F\u00e2tiha, puis "+pgSurName(PG_SURAH))
+        : "Al-F\u00e2tiha seule \u2014 pas de sourate apr\u00e8s la 2\u1d49 rak'ah";
+    }
+  }
+
+  /* Appele a la fin de chaque renderGuide quand le mode auto tourne */
+  function autoAfterRender(){
+    $("#prayerGuide").classList.add("autoon");
+    var nav=document.querySelector("#prayerGuide .pg-nav");
+    if(nav && !document.getElementById("pgPause")){
+      var b=document.createElement("button");
+      b.id="pgPause"; b.className="pg-btn pg-pause";
+      nav.insertBefore(b, nav.firstChild);
+    }
+    var pb=document.getElementById("pgPause");
+    if(pb){
+      pb.textContent = autoPaused ? "▶" : "⏸";
+      pb.setAttribute("aria-label", autoPaused ? "Reprendre" : "Pause");
+      pb.onclick=function(){
+        autoPaused=!autoPaused;
+        if(autoPaused){ clearTimeout(autoTimer); try{autoAud.pause();}catch(e){} pgAwake(false); }
+        else { pgAwake(true); if(autoAud.src && autoAud.paused && autoAud.currentTime>0 && !autoAud.ended){ autoAud.play().catch(function(){}); } else { autoPlay(); } }
+        pb.textContent = autoPaused ? "▶" : "⏸";
+      };
+    }
+    var nx=document.getElementById("pgNext"); if(nx) nx.disabled=false;
+    if(autoStepAt!==guideIdx){ autoStepAt=guideIdx; autoLoadStep(); }
+    else autoDecorate();
+  }
+
+  function autoStop(keepPanel){
+    autoOn=false; autoPaused=false; autoStepAt=-1;
+    clearTimeout(autoTimer); autoTimer=null;
+    try{ autoAud.pause(); }catch(e){}
+    pgAwake(false);
+    var pb=document.getElementById("pgPause"); if(pb) pb.remove();
+    $("#prayerGuide").classList.remove("autoon");
+    if(!keepPanel){ var h=document.getElementById("pgAuto"); if(h) h.remove(); }
+  }
+
+  /* Selecteur de sourate */
+  (function(){
+    var sel=$("#pgSurahSel"); if(!sel) return;
+    var courtes=[112,113,114,108,110,103,109,111,107,106,105,102,101,100,99,97,94,93];
+    var avecPh=[112,113,114];   // seules sourates dont la phonetique est ecrite dans l'app (SURAHS)
+    function opt(n){ var m=QSURAHS.filter(function(x){return x.n===n;})[0]; if(!m) return "";
+      return '<option value="'+n+'">'+n+'. '+m.tr+' — '+m.fr+' ('+m.c+' v.)'
+        +(avecPh.indexOf(n)>=0?' · phonétique':'')+'</option>'; }
+    var html='<optgroup label="Les plus courtes — faciles à apprendre">'+courtes.map(opt).join("")+'</optgroup>';
+    html+='<optgroup label="Toutes les sourates">'+QSURAHS.filter(function(x){return x.n!==1;}).map(function(x){return opt(x.n);}).join("")+'</optgroup>';
+    sel.innerHTML=html;
+    sel.value=String(PG_SURAH);
+    if(!sel.value){ sel.value="112"; PG_SURAH=112; }
+    sel.onchange=function(){
+      PG_SURAH=+sel.value||112;
+      localStorage.setItem("dc_pg_surah", String(PG_SURAH));
+      pgQCache[PG_SURAH]=pgQCache[PG_SURAH]||null;
+      if(!pgQCache[PG_SURAH]) pgLoadSurah(PG_SURAH).catch(function(){});
+    };
+  })();
+
+  /* Demarrage du mode auto */
+  if($("#startAuto")) $("#startAuto").onclick=function(){
+    if(!currentPrayer) return;
+    var btn=this, old=btn.textContent;
+    btn.disabled=true; btn.textContent="…";
+    autoAud.preload="auto";
+    Promise.all([pgLoadSurah(1), pgLoadSurah(PG_SURAH)]).then(function(){
+      btn.disabled=false; btn.textContent=old;
+      guideSteps=buildGuideSteps(currentPrayer); guideIdx=0;
+      autoOn=true; autoPaused=false; autoStepAt=-1; autoErr=0;
+      $("#prayerGuide").classList.add("show");
+      document.body.style.overflow="hidden";
+      pgAwake(true);
+      try{ autoAud.src=PG_ISTI.url; autoAud.load(); }catch(e){}   // deverrouille l'audio dans le geste utilisateur
+      renderGuide();
+    }).catch(function(){
+      btn.disabled=false; btn.textContent=old;
+      alert("La sourate n'a pas pu être chargée. Vérifie ta connexion.");
+    });
+  };
 
   /* ---------- AL-FATIHA ---------- */
   const FATIHA=[
