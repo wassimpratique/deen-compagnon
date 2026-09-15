@@ -3641,6 +3641,32 @@
     .ios-ok{margin-top:14px;width:100%;border:0;border-radius:14px;padding:13px;font:600 15px "Inter",system-ui,sans-serif;
       background:var(--gold);color:var(--ink)}
     .ios-hint{margin:10px 0 0;font-size:12px;color:rgba(255,255,255,.55);text-align:center}
+
+    /* --- Bandeau d'installation ANDROID / ordinateur ---
+       Jusqu'au 15/09/2026 le site n'offrait AUCUN chemin vers l'app aux
+       visiteurs Android : le bandeau ci-dessus est reserve a iOS et il n'y
+       avait aucun lien Play Store nulle part. Un visiteur Android ne pouvait
+       donc pas savoir que l'application existe. C'est ce que repare ce bloc.
+       Volontairement plus discret que la feuille iOS : sur Android on ne doit
+       rien expliquer, juste proposer. */
+    .adr-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:9998;
+      display:flex;align-items:center;gap:12px;
+      padding:12px 14px calc(12px + env(safe-area-inset-bottom));
+      background:linear-gradient(160deg,var(--ink),var(--ink-2));color:#fff;border-radius:18px;
+      box-shadow:0 10px 34px rgba(14,42,36,.4);font-family:"Inter",system-ui,sans-serif;
+      transform:translateY(160%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
+    .adr-bar.on{transform:none}
+    .adr-bar img{width:44px;height:44px;border-radius:11px;flex:none;box-shadow:0 3px 10px rgba(0,0,0,.35)}
+    .adr-txt{flex:1;min-width:0}
+    .adr-txt b{display:block;font-size:15px;line-height:1.25}
+    .adr-txt span{display:block;font-size:12.5px;color:rgba(255,255,255,.72);margin-top:2px}
+    .adr-cta{flex:none;border:0;border-radius:12px;padding:11px 16px;
+      font:700 14px "Inter",system-ui,sans-serif;background:var(--gold);color:var(--ink);
+      text-decoration:none;white-space:nowrap}
+    .adr-x{position:absolute;top:-9px;right:-9px;width:30px;height:30px;border:0;border-radius:50%;
+      background:var(--ink);color:#fff;font-size:17px;line-height:30px;text-align:center;padding:0;
+      box-shadow:0 2px 8px rgba(0,0,0,.35)}
+    @media (max-width:380px){ .adr-txt span{display:none} }
   </style>
   <div class="ios-sheet" id="iosSheet" role="dialog" aria-label="Installer l'application" hidden>
     <button class="x" type="button" aria-label="Fermer" data-ios-close>&times;</button>
@@ -3659,6 +3685,16 @@
     </ol>
     <button class="ios-ok" type="button" data-ios-close>J'ai compris</button>
     <p class="ios-hint">Sur Android, utilise le bouton « Installer l'app » ou Google Play.</p>
+  </div>
+
+  <div class="adr-bar" id="adrBar" role="dialog" aria-label="Installer l'application" hidden>
+    <button class="adr-x" type="button" aria-label="Fermer" data-adr-close>&times;</button>
+    <img src="/icons/icon-180.png" alt="">
+    <div class="adr-txt">
+      <b>Deen Compagnon sur ton téléphone</b>
+      <span id="adrSub">Gratuit — s'ouvre comme une vraie appli</span>
+    </div>
+    <a class="adr-cta" id="adrCta" href="https://play.google.com/store/apps/details?id=fr.webcraftwr.deencompagnon" target="_blank" rel="noopener">Installer</a>
   </div>
   <script>
     (function () {
@@ -3695,6 +3731,72 @@
         requestAnimationFrame(function () { sheet.classList.add("on"); });
       }
       setTimeout(montrer, 1800);
+    })();
+  </script>
+
+  <script>
+    /* Bandeau d'installation ANDROID / ordinateur.
+       Deux chemins, dans cet ordre de preference :
+         1. beforeinstallprompt -> installation PWA en un geste, sans quitter le site.
+            C'est le meilleur parcours : pas de detour par le Play Store.
+         2. a defaut (navigateur sans support, ou prompt deja consomme) -> lien Play Store.
+       Le lien Play Store est deja dans le HTML : si rien ne marche, le bouton reste
+       utile. On ne montre jamais rien a quelqu'un qui a deja l'app.
+       Debug : ?adr=1 force l'affichage. */
+    (function () {
+      var KEY = "adrInstallHide", JOURS = 7, force = /[?&]adr=1/.test(location.search);
+      var ua = navigator.userAgent || "";
+      var iOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var installe = false;
+      try {
+        installe = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)
+                || window.navigator.standalone === true
+                || document.referrer.indexOf("android-app://") === 0;   // ouvert depuis l'app
+      } catch (e) {}
+      if (!force && (iOS || installe)) return;                          // iOS a sa propre feuille
+      try { if (!force && Number(localStorage.getItem(KEY) || 0) > Date.now()) return; } catch (e) {}
+
+      var bar = document.getElementById("adrBar");
+      var cta = document.getElementById("adrCta");
+      var sub = document.getElementById("adrSub");
+      if (!bar || !cta) return;
+      var prompt_ = null;
+
+      window.addEventListener("beforeinstallprompt", function (e) {
+        e.preventDefault();                       // sinon Chrome affiche sa propre invite
+        prompt_ = e;
+        sub.textContent = "Gratuit — installation en un geste";
+      });
+
+      cta.addEventListener("click", function (e) {
+        if (!prompt_) return;                     // pas de prompt : on laisse le lien Play Store faire son travail
+        e.preventDefault();
+        prompt_.prompt();
+        prompt_.userChoice.then(function (r) {
+          if (r && r.outcome === "accepted") fermer();
+          prompt_ = null;
+        }).catch(function () {});
+      });
+
+      window.addEventListener("appinstalled", function () { fermer(); });
+
+      function fermer() {
+        bar.classList.remove("on");
+        try { localStorage.setItem(KEY, String(Date.now() + JOURS * 864e5)); } catch (e) {}
+        setTimeout(function () { bar.hidden = true; }, 500);
+      }
+      var x = bar.querySelectorAll("[data-adr-close]");
+      for (var i = 0; i < x.length; i++) x[i].addEventListener("click", fermer);
+
+      /* Meme precaution que la feuille iOS : on attend que l'ecran "Lieu des
+         horaires" du 1er lancement soit ferme, sinon deux fenetres se superposent. */
+      function montrer() {
+        var lieu = document.getElementById("pgLieu");
+        if (lieu && lieu.classList.contains("show")) { setTimeout(montrer, 800); return; }
+        bar.hidden = false;
+        requestAnimationFrame(function () { bar.classList.add("on"); });
+      }
+      setTimeout(montrer, 2600);                  // apres la feuille iOS, jamais en meme temps
     })();
   </script>
   <!-- /web-only:iosinstall -->
