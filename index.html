@@ -443,6 +443,8 @@
   .qibla-wrap{display:flex;justify-content:center;margin:20px 0 10px}
   .qibla-dial{position:relative;width:210px;height:210px;border-radius:50%;border:3px solid var(--line);background:radial-gradient(circle,#fff,var(--paper));transition:border-color .3s,box-shadow .3s}
   .qibla-dial.ok{border-color:var(--green);box-shadow:0 0 0 6px rgba(20,120,80,.15)}
+  .qibla-dial.warn{border-color:#d98a1c;box-shadow:0 0 0 6px rgba(217,138,28,.18)}
+  .qibla-dial.warn .qibla-deg{color:#d98a1c}
   .qibla-rose{position:absolute;inset:0;transform-origin:center}
   .qibla-rose span{position:absolute;left:50%;top:50%;font-weight:800;font-size:13px;color:#9a9a9a}
   .qibla-rose .qn{color:var(--gold);font-size:15px}
@@ -1971,6 +1973,29 @@
          webkitCompassHeading sur iPhone). Le deviceorientation « relatif »
          d'Android part d'un 0 arbitraire : c'est lui qui faisait tourner le 🕋 au hasard. */
     var qDir=null, qHeadS=null, qRAF=false, qStarted=false, qGotAbs=false, qOk=false;
+    /* Garde-fou « métal » : le gyroscope ne se laisse pas tromper par un aimant,
+       la boussole si. Si le gyroscope dit « le téléphone ne bouge pas » alors que
+       le cap bouge de plus de 10° en 1,5 s → champ perturbé (métal, coque aimantée,
+       voiture) ou boussole pas calibrée : pas de vert, message orange.
+       Téléphone trop penché → même traitement (le cap Android devient faux). */
+    var qSamp=[], qGyro=[], qYaw=0, qLastMotion=0, qTiltBad=false, qWarnUntil=0, qWarnWhy="", qWarnT=0;
+    function qWarn(why){ qWarnUntil=Date.now()+1500; qWarnWhy=why; }
+    function qCheck(now,h){
+      qSamp.push({t:now,h:h});
+      while(qSamp.length&&now-qSamp[0].t>1500) qSamp.shift();
+      while(qGyro.length&&now-qGyro[0].t>1500) qGyro.shift();
+      if(qTiltBad){ qWarn("tilt"); return; }
+      if(qSamp.length<8||qGyro.length<8||now-qLastMotion>500) return;
+      var h0=qSamp[0].h, mn=0, mx=0;
+      for(var i=1;i<qSamp.length;i++){ var d=((qSamp[i].h-h0+540)%360)-180; if(d<mn) mn=d; if(d>mx) mx=d; }
+      var yaw=qYaw-qGyro[0].y;
+      if(yaw<4 && mx-mn>10) qWarn("metal");
+    }
+    function qOnMotion(e){
+      var r=e.rotationRate; if(!r||r.alpha==null) return;
+      var now=Date.now(), dt=qLastMotion?Math.min((now-qLastMotion)/1000,0.2):0;
+      qLastMotion=now; qYaw+=Math.abs(r.alpha)*dt; qGyro.push({t:now,y:qYaw});
+    }
     function qHeading(e){
       if(typeof e.webkitCompassHeading==="number") return e.webkitCompassHeading;
       if(!e.absolute || e.alpha==null) return null;
@@ -1986,9 +2011,11 @@
       if(qHeadS===null||qDir===null) return;
       $("#qiblaRose").style.transform="rotate("+(-qHeadS)+"deg)";
       $("#qiblaArrow").style.transform="translate(-50%,-50%) rotate("+qDir+"deg) translateY(-62px) rotate("+(-qDir+qHeadS)+"deg)";
-      var ecart=((qDir-qHeadS+540)%360)-180, ok=Math.abs(ecart)<=5;
+      var ecart=((qDir-qHeadS+540)%360)-180, warn=Date.now()<qWarnUntil, ok=!warn&&Math.abs(ecart)<=5;
       $("#qiblaDial").classList.toggle("ok",ok);
-      $("#qiblaDeg").textContent=ok?"✓":"";
+      $("#qiblaDial").classList.toggle("warn",warn);
+      $("#qiblaDeg").textContent=ok?"✓":(warn?"!":"");
+      if(warn){ qOk=false; $("#qiblaInfo").textContent=qWarnWhy==="tilt"?"Pose le téléphone à plat : penché, la boussole se trompe.":"Boussole perturbée : éloigne-toi du métal (voiture, table, coque aimantée) et fais un 8 dans l'air pour la calibrer."; if(!qWarnT) qWarnT=setTimeout(function(){ qWarnT=0; if(!qRAF){ qRAF=true; requestAnimationFrame(qDraw); } },1600); return; }
       if(ok&&!qOk&&navigator.vibrate) navigator.vibrate(60);
       qOk=ok;
       $("#qiblaInfo").textContent=ok?"Tu es face à la Qibla ("+Math.round(qDir)+"° depuis le Nord).":"Tourne-toi "+(ecart>0?"vers la droite":"vers la gauche")+" de "+Math.round(Math.abs(ecart))+"°.";
@@ -1996,13 +2023,16 @@
     function qOnHead(e){
       var h=qHeading(e); if(h===null||isNaN(h)) return;
       qGotAbs=true;
+      if(e.beta!=null&&e.gamma!=null&&typeof e.webkitCompassHeading!=="number") qTiltBad=Math.abs(e.beta)>35||Math.abs(e.gamma)>35;
+      qCheck(Date.now(),h);
       if(qHeadS===null) qHeadS=h;
-      else { var d=((h-qHeadS+540)%360)-180; if(Math.abs(d)<0.8) return; qHeadS=(qHeadS+d*0.2+360)%360; }
+      else { var d=((h-qHeadS+540)%360)-180; if(Math.abs(d)>=0.8) qHeadS=(qHeadS+d*0.2+360)%360; }
       if(!qRAF){ qRAF=true; requestAnimationFrame(qDraw); }
     }
     function qStart(){
       if(qStarted) return; qStarted=true;
       window.addEventListener("deviceorientationabsolute",qOnHead,true);
+      window.addEventListener("devicemotion",qOnMotion,true);
       window.addEventListener("deviceorientation",function(e){ if(typeof e.webkitCompassHeading==="number"||e.absolute) qOnHead(e); },true);
       setTimeout(function(){ if(!qGotAbs) $("#qiblaInfo").textContent="Ce téléphone ne donne pas le Nord à l'app. Qibla à "+Math.round(qDir)+"° depuis le Nord : le 🕋 sur le cadran montre la direction si le N pointe vers le Nord."; },2500);
     }
