@@ -440,10 +440,15 @@
   .tool-list{text-align:left}
   .tool-li{border-left:3px solid var(--green-soft);padding:5px 0 5px 12px;margin:8px 0;font-size:14px;line-height:1.5;color:var(--text)}
   .tool-li b{color:var(--ink)}
-  .qibla-wrap{display:flex;justify-content:center;margin:6px 0 10px}
-  .qibla-dial{position:relative;width:190px;height:190px;border-radius:50%;border:3px solid var(--line);background:radial-gradient(circle,#fff,var(--paper));display:grid;place-items:center}
-  .qibla-n{position:absolute;top:6px;font-weight:800;color:var(--gold);font-size:15px}
-  .qibla-arrow{font-size:46px;transition:transform .15s ease;transform-origin:center}
+  .qibla-wrap{display:flex;justify-content:center;margin:20px 0 10px}
+  .qibla-dial{position:relative;width:210px;height:210px;border-radius:50%;border:3px solid var(--line);background:radial-gradient(circle,#fff,var(--paper));transition:border-color .3s,box-shadow .3s}
+  .qibla-dial.ok{border-color:var(--green);box-shadow:0 0 0 6px rgba(20,120,80,.15)}
+  .qibla-rose{position:absolute;inset:0;transform-origin:center}
+  .qibla-rose span{position:absolute;left:50%;top:50%;font-weight:800;font-size:13px;color:#9a9a9a}
+  .qibla-rose .qn{color:var(--gold);font-size:15px}
+  .qibla-arrow{position:absolute;left:50%;top:50%;font-size:34px;line-height:1}
+  .qibla-ptr{position:absolute;left:50%;top:-14px;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:18px solid var(--green);z-index:2}
+  .qibla-deg{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:22px;color:var(--green)}
   /* coran (mushaf) */
   .coran-search{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--card);font:inherit;font-size:14.5px;padding:11px 14px;border-radius:12px;margin-bottom:12px;color:var(--text)}
   .coran-search:focus{outline:none;border-color:var(--green)}
@@ -1004,7 +1009,7 @@
 
       <div class="tool-card">
         <div class="tool-h">🧭 Direction de la Qibla</div>
-        <div class="qibla-wrap"><div class="qibla-dial"><div class="qibla-n">N</div><div class="qibla-arrow" id="qiblaArrow">🕋</div></div></div>
+        <div class="qibla-wrap"><div class="qibla-dial" id="qiblaDial"><div class="qibla-ptr"></div><div class="qibla-rose" id="qiblaRose"><span class="qn" style="transform:translate(-50%,-50%) translateY(-88px)">N</span><span style="transform:translate(-50%,-50%) translateX(88px)">E</span><span style="transform:translate(-50%,-50%) translateY(88px)">S</span><span style="transform:translate(-50%,-50%) translateX(-88px)">O</span><div class="qibla-arrow" id="qiblaArrow">🕋</div></div><div class="qibla-deg" id="qiblaDeg"></div></div></div>
         <div class="tool-note" id="qiblaInfo">Active la boussole pour trouver la direction de La Mecque.</div>
         <button class="tool-btn" id="qiblaBtn" style="width:100%;margin-top:8px">Activer la boussole</button>
         <div class="tool-note" style="font-size:12px;margin-top:6px">Astuce : pose le téléphone à plat et éloigne-le des objets métalliques pour plus de précision.</div>
@@ -1957,37 +1962,67 @@
     };
     var KAABA={lat:21.4225,lng:39.8262};
     function bearing(la1,lo1,la2,lo2){var r=Math.PI/180;var dL=(lo2-lo1)*r;var y=Math.sin(dL)*Math.cos(la2*r);var x=Math.cos(la1*r)*Math.sin(la2*r)-Math.sin(la1*r)*Math.cos(la2*r)*Math.cos(dL);return (Math.atan2(y,x)/r+360)%360;}
-    var qDir=null, qSmooth=null, qTarget=null, qAbs=false, qRAF=false;
-    function qLerp(a,b,t){ var d=((b-a+540)%360)-180; return (a+d*t+360)%360; }
-    function qHead(e){
+    /* Boussole Qibla. Le cadran (N/E/S/O + 🕋) tourne avec le Nord réel ;
+       la flèche verte en haut = l'avant du téléphone. Quand le 🕋 arrive sous
+       la flèche (±5°), le cadran passe au vert et le téléphone vibre.
+       - Position : lieu déjà réglé pour les horaires (instantané), sinon GPS via
+         positionActuelle() (plugin Capacitor dans l'APK — l'API web brute y est refusée).
+       - Cap : uniquement des sources ABSOLUES (deviceorientationabsolute, ou
+         webkitCompassHeading sur iPhone). Le deviceorientation « relatif »
+         d'Android part d'un 0 arbitraire : c'est lui qui faisait tourner le 🕋 au hasard. */
+    var qDir=null, qHeadS=null, qRAF=false, qStarted=false, qGotAbs=false, qOk=false;
+    function qHeading(e){
       if(typeof e.webkitCompassHeading==="number") return e.webkitCompassHeading;
-      if(e.alpha==null) return null;
+      if(!e.absolute || e.alpha==null) return null;
       var so=(window.screen&&screen.orientation&&typeof screen.orientation.angle==="number")?screen.orientation.angle:0;
       return (360-e.alpha+so)%360;
     }
-    function qTick(){
-      qRAF=false;
-      if(qDir===null||qTarget===null) return;
-      qSmooth=(qSmooth===null)?qTarget:qLerp(qSmooth,qTarget,0.15);
-      $("#qiblaArrow").style.transform="rotate("+(qDir-qSmooth)+"deg)";
-      if(Math.abs(((qTarget-qSmooth+540)%360)-180)>0.4){ qRAF=true; requestAnimationFrame(qTick); }
+    function qPlace(){
+      var r=qDir===null?0:qDir;
+      $("#qiblaArrow").style.transform="translate(-50%,-50%) rotate("+r+"deg) translateY(-62px) rotate("+(-r)+"deg)";
     }
-    function qUpdate(head){ if(head===null||isNaN(head)) return; qTarget=head; if(!qRAF){ qRAF=true; requestAnimationFrame(qTick); } }
-    function onAbs(e){ qAbs=true; qUpdate(qHead(e)); }
-    function onRel(e){ if(qAbs) return; qUpdate(qHead(e)); }
-    function qStart(){ window.addEventListener("deviceorientationabsolute",onAbs,true); window.addEventListener("deviceorientation",onRel,true); }
+    function qDraw(){
+      qRAF=false;
+      if(qHeadS===null||qDir===null) return;
+      $("#qiblaRose").style.transform="rotate("+(-qHeadS)+"deg)";
+      $("#qiblaArrow").style.transform="translate(-50%,-50%) rotate("+qDir+"deg) translateY(-62px) rotate("+(-qDir+qHeadS)+"deg)";
+      var ecart=((qDir-qHeadS+540)%360)-180, ok=Math.abs(ecart)<=5;
+      $("#qiblaDial").classList.toggle("ok",ok);
+      $("#qiblaDeg").textContent=ok?"✓":"";
+      if(ok&&!qOk&&navigator.vibrate) navigator.vibrate(60);
+      qOk=ok;
+      $("#qiblaInfo").textContent=ok?"Tu es face à la Qibla ("+Math.round(qDir)+"° depuis le Nord).":"Tourne-toi "+(ecart>0?"vers la droite":"vers la gauche")+" de "+Math.round(Math.abs(ecart))+"°.";
+    }
+    function qOnHead(e){
+      var h=qHeading(e); if(h===null||isNaN(h)) return;
+      qGotAbs=true;
+      if(qHeadS===null) qHeadS=h;
+      else { var d=((h-qHeadS+540)%360)-180; if(Math.abs(d)<0.8) return; qHeadS=(qHeadS+d*0.2+360)%360; }
+      if(!qRAF){ qRAF=true; requestAnimationFrame(qDraw); }
+    }
+    function qStart(){
+      if(qStarted) return; qStarted=true;
+      window.addEventListener("deviceorientationabsolute",qOnHead,true);
+      window.addEventListener("deviceorientation",function(e){ if(typeof e.webkitCompassHeading==="number"||e.absolute) qOnHead(e); },true);
+      setTimeout(function(){ if(!qGotAbs) $("#qiblaInfo").textContent="Ce téléphone ne donne pas le Nord à l'app. Qibla à "+Math.round(qDir)+"° depuis le Nord : le 🕋 sur le cadran montre la direction si le N pointe vers le Nord."; },2500);
+    }
+    function qSetPos(lat,lng,source){
+      qDir=bearing(lat,lng,KAABA.lat,KAABA.lng); qPlace();
+      if(qHeadS===null) $("#qiblaInfo").textContent="Qibla à "+Math.round(qDir)+"° depuis le Nord ("+source+"). Tiens le téléphone à plat. Si ça dérive, fais un 8 dans l'air pour calibrer.";
+      else qDraw();
+    }
+    qPlace();
     $("#qiblaBtn").onclick=function(){
       var info=$("#qiblaInfo");
-      if(!navigator.geolocation){ info.textContent="Géolocalisation non disponible."; return; }
-      info.textContent="Recherche de ta position…";
-      navigator.geolocation.getCurrentPosition(function(pos){
-        qDir=bearing(pos.coords.latitude,pos.coords.longitude,KAABA.lat,KAABA.lng);
-        info.textContent="Qibla à "+Math.round(qDir)+"° depuis le Nord. Tourne le téléphone (à plat) jusqu'à ce que le 🕋 pointe vers le haut. Astuce : bouge-le en forme de 8 pour calibrer la boussole.";
-        $("#qiblaArrow").style.transform="rotate("+qDir+"deg)";
-        if(typeof DeviceOrientationEvent!=="undefined" && typeof DeviceOrientationEvent.requestPermission==="function"){
-          DeviceOrientationEvent.requestPermission().then(function(s){ if(s==="granted") qStart(); else info.textContent="Qibla à "+Math.round(qDir)+"° depuis le Nord (boussole non autorisée)."; }).catch(function(){ qStart(); });
-        } else { qStart(); }
-      }, function(){ info.textContent="Position refusée. Active le GPS du téléphone et réessaie."; }, {enableHighAccuracy:true,timeout:10000});
+      if(typeof LIEU!=="undefined"&&LIEU&&typeof LIEU.lat==="number") qSetPos(LIEU.lat,LIEU.lng,LIEU.label||"lieu des horaires");
+      else info.textContent="Recherche de ta position…";
+      var go=function(){ qStart(); };
+      if(typeof DeviceOrientationEvent!=="undefined" && typeof DeviceOrientationEvent.requestPermission==="function"){
+        DeviceOrientationEvent.requestPermission().then(function(s){ if(s==="granted") go(); else info.textContent="Boussole non autorisée."; }).catch(go);
+      } else go();
+      positionActuelle().then(function(p){ qSetPos(p.lat,p.lng,"ta position"); }).catch(function(){
+        if(qDir===null) info.textContent="Position refusée. Règle ton lieu dans « Prière » (ville) ou autorise la localisation, puis réessaie.";
+      });
     };
     // --- Calculateur de Zakât ---
     function zakCalc(){
