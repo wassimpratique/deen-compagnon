@@ -77,3 +77,12 @@ Le frère peut noter, pour chaque point : **section + ce qui est faux + la bonne
 → Wassim me transmet la liste, et j'applique **tout** dans la foulée (site + app redéployés).
 
 Barak Allâhu fîk pour la relecture 🤲
+
+## Du'a du conjoint — Coran 25:74 (ajoutée le 10/09/2026, v2.15.0)
+- Texte : `رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا`
+- Source : Coran, sourate Al-Furqân (25), verset 74. Description des `عباد الرحمن`.
+- Audio : récitation **Alafasy** (everyayah `Alafasy_128kbps/025074.mp3`), **trimmée à 2,66 s**
+  pour retirer la partie narrative `وَالَّذِينَ يَقُولُونَ` qui précède la du'a.
+  Clip = `audio/dua-conjoint.mp3`, 14,66 s, fade-in 0,12 s. Point de coupe **validé par
+  re-transcription whisper** (le clip démarre bien sur `ربنا`, sans résidu du mot précédent).
+- Catégorie : « Mariage & subsistance » (2e entrée, après celle de Mûsâ).

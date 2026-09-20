@@ -451,6 +451,7 @@
   .qibla-arrow{position:absolute;left:50%;top:50%;font-size:34px;line-height:1}
   .qibla-ptr{position:absolute;left:50%;top:-14px;transform:translateX(-50%);width:0;height:0;border-left:11px solid transparent;border-right:11px solid transparent;border-top:18px solid var(--green);z-index:2}
   .qibla-deg{position:absolute;inset:0;display:grid;place-items:center;font-weight:800;font-size:22px;color:var(--green)}
+  .qibla-nums{margin-top:4px;font-size:12px;color:#8a8577;font-variant-numeric:tabular-nums}
   /* coran (mushaf) */
   .coran-search{width:100%;box-sizing:border-box;border:1px solid var(--line);background:var(--card);font:inherit;font-size:14.5px;padding:11px 14px;border-radius:12px;margin-bottom:12px;color:var(--text)}
   .coran-search:focus{outline:none;border-color:var(--green)}
@@ -499,12 +500,12 @@
     <button class="tab" data-p="kahf">📗 Al-Kahf</button>
     <button class="tab" data-p="mulk">📕 Al-Mulk</button>
     <button class="tab" data-p="adhkar">🌅 Adhkar</button>
+    <button class="tab" data-p="citadelle">📿 Citadelle</button>
     <button class="tab" data-p="duas">🤲 Du'as</button>
     <button class="tab" data-p="rappels">💡 Rappels</button>
     <button class="tab" data-p="tibb">🌿 Médecine prophétique</button>
     <button class="tab" data-p="hadiths">📜 40 Hadiths</button>
     <button class="tab" data-p="outils">🧭 Outils</button>
-    <button class="tab" data-p="citadelle">📿 Citadelle</button>
   </nav>
 
   <main>
@@ -1027,8 +1028,9 @@
 
       <div class="tool-card">
         <div class="tool-h">🧭 Direction de la Qibla</div>
-        <div class="qibla-wrap"><div class="qibla-dial" id="qiblaDial"><div class="qibla-ptr"></div><div class="qibla-rose" id="qiblaRose"><span class="qn" style="transform:translate(-50%,-50%) translateY(-88px)">N</span><span style="transform:translate(-50%,-50%) translateX(88px)">E</span><span style="transform:translate(-50%,-50%) translateY(88px)">S</span><span style="transform:translate(-50%,-50%) translateX(-88px)">O</span><div class="qibla-arrow" id="qiblaArrow">🕋</div></div><div class="qibla-deg" id="qiblaDeg"></div></div></div>
+        <div class="qibla-wrap"><div class="qibla-dial" id="qiblaDial"><div class="qibla-ptr"></div><div class="qibla-rose" id="qiblaRose"><span class="qn qlab" data-a="0">N</span><span class="qlab" data-a="90">E</span><span class="qlab" data-a="180">S</span><span class="qlab" data-a="270">O</span><div class="qibla-arrow" id="qiblaArrow">🕋</div></div><div class="qibla-deg" id="qiblaDeg"></div></div></div>
         <div class="tool-note" id="qiblaInfo">Active la boussole pour trouver la direction de La Mecque.</div>
+        <div class="tool-note qibla-nums" id="qiblaNums"></div>
         <button class="tool-btn" id="qiblaBtn" style="width:100%;margin-top:8px">Activer la boussole</button>
         <div class="tool-note" style="font-size:12px;margin-top:6px">Astuce : pose le téléphone à plat et éloigne-le des objets métalliques pour plus de précision.</div>
       </div>
@@ -1206,10 +1208,12 @@
       ph:"Lâ hawla wa lâ quwwata illâ billâh",
       fr:"Il n'y a de force ni de puissance qu'en Allah.",
       src:"Hadîth · rapporté par Al-Bukhârî (n° 4205) et Muslim (n° 2704), d'après Abû Mûsâ al-Ashʿarî",
-      // Récitation de la formule exacte, prise dans la Citadelle (chapitre 15,
-      // la réponse au mu'adhdhin). Même source que le reste de la Citadelle
-      // déjà utilisée dans l'app : Dar Al Athar, crédité dans l'application.
-      audio:"https://www.daralathar.fr/wp-content/uploads/2014/03/022.mp3"
+      // Extrait trimmé du chapitre « en sortant de chez soi » (Dar Al Athar, 016.mp3),
+      // où la formule est récitée telle quelle. Coupe à 4,72 s (avant : « wa lâ » ;
+      // après 4,85 s : le « lâ » est mangé), validée par re-transcription Whisper.
+      // ⛔ L'ancien 022.mp3 récitait les invocations de l'ENTREE A LA MOSQUEE et ne
+      // contenait pas du tout la formule — signalé par Asfaenti, corrigé le 19/09/2026.
+      audio:"audio/dua-tresor.mp3"
     },
     {
       cat:"Détresse & angoisse",
@@ -1988,7 +1992,119 @@
        - Cap : uniquement des sources ABSOLUES (deviceorientationabsolute, ou
          webkitCompassHeading sur iPhone). Le deviceorientation « relatif »
          d'Android part d'un 0 arbitraire : c'est lui qui faisait tourner le 🕋 au hasard. */
-    var qDir=null, qHeadS=null, qRAF=false, qStarted=false, qGotAbs=false, qOk=false;
+    /* ---- Déclinaison magnétique (WMM-2025, NOAA) ----------------------------
+       Les capteurs Android (deviceorientationabsolute → TYPE_ROTATION_VECTOR)
+       donnent le nord MAGNÉTIQUE. bearing() ci-dessus donne un azimut vers le
+       nord GÉOGRAPHIQUE. Mélanger les deux = erreur égale à la déclinaison :
+       ~2° à Paris (invisible), mais −13,6° à Montréal, −19,2° à La Réunion.
+       Port fidèle du calcul de référence NOAA, vérifié sur 7560 points
+       (grille mondiale 5°×5°, 3 époques) : écart max 0,000°. */
+    var WMM_EPOCH=2025,WMM_SZ=13,WMM_MAXORD=12,WMM_C=[-29351.8,0,12,0,-1410.8,4545.4,9.7,-21.5,-2556.6,0,-11.6,0,2951.1,-3133.6,-5.2,-27.7,1649.3,-815.1,-8,-12.1,1361,0,-1.3,0,-2404.1,-56.6,-4.2,4,1243.8,237.5,0.4,-0.3,453.6,-549.5,-15.6,-4.1,895,0,-1.6,0,799.5,278.6,-2.4,-1.1,55.7,-133.9,-6,4.1,-281.1,212,5.6,1.6,12.1,-375.6,-7,-4.4,-233.2,0,0.6,0,368.9,45.4,1.4,-0.5,187.2,220.2,0,2.2,-138.7,-122.9,0.6,0.4,-142,43,2.2,1.7,20.9,106.1,0.9,1.9,64.4,0,-0.2,0,63.8,-18.4,-0.4,0.3,76.9,16.8,0.9,-1.6,-115.7,48.8,1.2,-0.4,-40.9,-59.8,-0.9,0.9,14.9,10.9,0.3,0.7,-60.7,72.7,0.9,0.9,79.5,0,-0,0,-77,-48.9,-0.1,0.6,-8.8,-14.4,-0.1,0.5,59.3,-1,0.5,-0.8,15.8,23.4,-0.1,0,2.5,-7.4,-0.8,-1,-11.1,-25.1,-0.8,0.6,14.2,-2.3,0.8,-0.2,23.2,0,-0.1,0,10.8,7.1,0.2,-0.2,-17.5,-12.6,0,0.5,2,11.4,0.5,-0.4,-21.7,-9.7,-0.1,0.4,16.9,12.7,0.3,-0.5,15,0.7,0.2,-0.6,-16.8,-5.2,-0,0.3,0.9,3.9,0.2,0.2,4.6,0,-0,0,7.8,-24.8,-0.1,-0.3,3,12.2,0.1,0.3,-0.2,8.3,0.3,-0.3,-2.5,-3.3,-0.3,0.3,-13.1,-5.2,0,0.2,2.4,7.2,0.3,-0.1,8.6,-0.6,-0.1,-0.2,-8.7,0.8,0.1,0.4,-12.9,10,-0.1,0.1,-1.3,0,0.1,0,-6.4,3.3,0,0,0.2,0,0.1,-0,2,2.4,0.1,-0.2,-1,5.3,-0,0.1,-0.6,-9.1,-0.3,-0.1,-0.9,0.4,0,0.1,1.5,-4.2,-0.1,0,0.9,-3.8,-0.1,-0.1,-2.7,0.9,-0,0.2,-3.9,-9.1,-0,-0,2.9,0,0,0,-1.5,0,-0,-0,-2.5,2.9,0,0.1,2.4,-0.6,0,-0,-0.6,0.2,0,0.1,-0.1,0.5,-0.1,-0,-0.6,-0.3,0,-0,-0.1,-1.2,-0,0.1,1.1,-1.7,-0.1,-0,-1,-2.9,-0.1,0,-0.2,-1.8,-0.1,0,2.6,-2.3,-0.1,0,-2,0,0,0,-0.2,-1.3,0,-0,0.3,0.7,-0,0,1.2,1,-0,-0.1,-1.3,-1.4,-0,0.1,0.6,-0,-0,-0,0.6,0.6,0.1,-0,0.5,-0.1,-0,-0,-0.1,0.8,0,0,-0.4,0.1,0,-0,-0.2,-1,-0.1,-0,-1.3,0.1,-0,0,-0.7,0.2,-0.1,-0.1];
+    var _wc,_wcd,_wp0,_wfn,_wfm,_wk;
+    function wmmMat(){var a=[];for(var i=0;i<WMM_SZ;i++){var r=[];for(var j=0;j<WMM_SZ;j++)r.push(0);a.push(r);}return a;}
+    function wmmInit(){
+      if(_wc) return;
+      _wc=wmmMat();_wcd=wmmMat();_wk=wmmMat();
+      var sn=[],fn=[],fm=[],i,n,m;
+      for(i=0;i<WMM_SZ*WMM_SZ;i++) sn.push(0);
+      for(i=0;i<WMM_SZ;i++){fn.push(0);fm.push(0);}
+      i=0;
+      for(n=1;n<=WMM_MAXORD;n++) for(m=0;m<=n;m++){
+        var g=WMM_C[i],h=WMM_C[i+1],dg=WMM_C[i+2],dh=WMM_C[i+3];i+=4;
+        _wc[m][n]=g;_wcd[m][n]=dg;
+        if(m!==0){_wc[n][m-1]=h;_wcd[n][m-1]=dh;}
+      }
+      sn[0]=1;fm[0]=0;
+      for(n=1;n<=WMM_MAXORD;n++){
+        sn[n]=sn[n-1]*(2*n-1)/n;
+        var j=2;
+        for(m=0;m<=n;m++){
+          _wk[m][n]=(((n-1)*(n-1))-(m*m))/((2*n-1)*(2*n-3));
+          if(m>0){
+            var flnmj=((n-m+1)*j)/(n+m);
+            sn[n+m*WMM_SZ]=sn[n+(m-1)*WMM_SZ]*Math.sqrt(flnmj);
+            j=1;
+            _wc[n][m-1]=sn[n+m*WMM_SZ]*_wc[n][m-1];
+            _wcd[n][m-1]=sn[n+m*WMM_SZ]*_wcd[n][m-1];
+          }
+          _wc[m][n]=sn[n+m*WMM_SZ]*_wc[m][n];
+          _wcd[m][n]=sn[n+m*WMM_SZ]*_wcd[m][n];
+        }
+        fn[n]=n+1;fm[n]=n;
+      }
+      _wk[1][1]=0;_wp0=sn;_wfn=fn;_wfm=fm;
+    }
+    /* Déclinaison en degrés (Est positif) : angle à AJOUTER à un cap magnétique
+       pour obtenir un cap géographique. Altitude fixée au niveau du sol. */
+    function declinaison(glat,glon,time){
+      wmmInit();
+      var dt=time-WMM_EPOCH; if(dt<0) dt=0; else if(dt>5) dt=5;
+      var tc=wmmMat(),dp=wmmMat(),sp=[],cp=[],pp=[],i,n,m;
+      for(i=0;i<WMM_SZ;i++){sp.push(0);cp.push(0);pp.push(0);}
+      var p=_wp0.slice();
+      sp[0]=0;cp[0]=1;pp[0]=1;dp[0][0]=0;
+      var a=6378.137,b=6356.7523142,re=6371.2;
+      var a2=a*a,b2=b*b,c2=a2-b2,a4=a2*a2,b4=b2*b2,c4=a4-b4,R=Math.PI/180;
+      var rlon=glon*R,rlat=glat*R;
+      var srlon=Math.sin(rlon),srlat=Math.sin(rlat),crlon=Math.cos(rlon),crlat=Math.cos(rlat);
+      var srlat2=srlat*srlat,crlat2=crlat*crlat;
+      sp[1]=srlon;cp[1]=crlon;
+      var q=Math.sqrt(a2-c2*srlat2);
+      var q2=(a2/b2)*(a2/b2);
+      var ct=srlat/Math.sqrt(q2*crlat2+srlat2);
+      var st=Math.sqrt(1-ct*ct);
+      var r=Math.sqrt((a4-c4*srlat2)/(q*q));
+      var d=Math.sqrt(a2*crlat2+b2*srlat2);
+      var ca=d/r,sa=c2*crlat*srlat/(r*d);
+      for(m=2;m<=WMM_MAXORD;m++){
+        sp[m]=sp[1]*cp[m-1]+cp[1]*sp[m-1];
+        cp[m]=cp[1]*cp[m-1]-sp[1]*sp[m-1];
+      }
+      var aor=re/r,ar=aor*aor,br=0,bt=0,bp=0,bpp=0;
+      for(n=1;n<=WMM_MAXORD;n++){
+        ar=ar*aor;
+        for(m=0;m<=n;m++){
+          if(n===m){
+            p[n+m*WMM_SZ]=st*p[n-1+(m-1)*WMM_SZ];
+            dp[m][n]=st*dp[m-1][n-1]+ct*p[n-1+(m-1)*WMM_SZ];
+          }else if(n===1&&m===0){
+            p[n+m*WMM_SZ]=ct*p[n-1+m*WMM_SZ];
+            dp[m][n]=ct*dp[m][n-1]-st*p[n-1+m*WMM_SZ];
+          }else if(n>1&&n!==m){
+            if(m>n-2){p[n-2+m*WMM_SZ]=0;dp[m][n-2]=0;}
+            p[n+m*WMM_SZ]=ct*p[n-1+m*WMM_SZ]-_wk[m][n]*p[n-2+m*WMM_SZ];
+            dp[m][n]=ct*dp[m][n-1]-st*p[n-1+m*WMM_SZ]-_wk[m][n]*dp[m][n-2];
+          }
+          tc[m][n]=_wc[m][n]+dt*_wcd[m][n];
+          if(m!==0) tc[n][m-1]=_wc[n][m-1]+dt*_wcd[n][m-1];
+          var par=ar*p[n+m*WMM_SZ],temp1,temp2;
+          if(m===0){temp1=tc[m][n]*cp[m];temp2=tc[m][n]*sp[m];}
+          else{temp1=tc[m][n]*cp[m]+tc[n][m-1]*sp[m];temp2=tc[m][n]*sp[m]-tc[n][m-1]*cp[m];}
+          bt=bt-ar*temp1*dp[m][n];
+          bp+=_wfm[m]*temp2*par;
+          br+=_wfn[n]*temp1*par;
+          if(st===0&&m===1){
+            pp[n]=(n===1)?pp[n-1]:ct*pp[n-1]-_wk[m][n]*pp[n-2];
+            bpp+=_wfm[m]*temp2*(ar*pp[n]);
+          }
+        }
+      }
+      if(st===0) bp=bpp; else bp/=st;
+      return Math.atan2(bp,(-bt*ca-br*sa))/R;
+    }
+    function anneeDecimale(){
+      var d=new Date(), y=d.getFullYear();
+      return y+(d-new Date(y,0,1))/(365.25*86400000);
+    }
+    /* Boussole Qibla. Le cadran (N/E/S/O + Kaaba) tourne avec le Nord réel ;
+       la flèche verte en haut = l'avant du téléphone. Quand la Kaaba arrive sous
+       la flèche (±5°), le cadran passe au vert et le téléphone vibre.
+       - Position : lieu déjà réglé pour les horaires (instantané), sinon GPS via
+         positionActuelle() (plugin Capacitor dans l'APK — l'API web brute y est refusée).
+       - Cap : uniquement des sources ABSOLUES (deviceorientationabsolute, ou
+         webkitCompassHeading sur iPhone). Le deviceorientation « relatif »
+         d'Android part d'un 0 arbitraire : c'est lui qui faisait tourner la Kaaba au hasard. */
+    var qDir=null, qHeadS=null, qRAF=false, qStarted=false, qGotAbs=false, qOk=false, qDecl=0, qIos=false;
     /* Garde-fou « métal » : le gyroscope ne se laisse pas tromper par un aimant,
        la boussole si. Si le gyroscope dit « le téléphone ne bouge pas » alors que
        le cap bouge de plus de 10° en 1,5 s → champ perturbé (métal, coque aimantée,
@@ -2013,28 +2129,51 @@
       qLastMotion=now; qYaw+=Math.abs(r.alpha)*dt; qGyro.push({t:now,y:qYaw});
     }
     function qHeading(e){
-      if(typeof e.webkitCompassHeading==="number") return e.webkitCompassHeading;
+      if(typeof e.webkitCompassHeading==="number"){ qIos=true; return e.webkitCompassHeading; }
       if(!e.absolute || e.alpha==null) return null;
       var so=(window.screen&&screen.orientation&&typeof screen.orientation.angle==="number")?screen.orientation.angle:0;
       return (360-e.alpha+so)%360;
     }
+    /* Cap GÉOGRAPHIQUE. Android donne le nord magnétique → on ajoute la déclinaison.
+       iOS/webkitCompassHeading : Apple documente « magnetic north » mais plusieurs
+       implémentations renvoient le nord vrai ; tant que ce n'est pas vérifié sur un
+       vrai iPhone on n'y touche pas — mieux vaut laisser l'écart que le doubler. */
+    function qCapVrai(){ return qHeadS===null?null:(qHeadS+(qIos?0:qDecl)+360)%360; }
+    function qLabels(cap){
+      var ls=document.querySelectorAll("#qiblaRose .qlab");
+      for(var i=0;i<ls.length;i++){
+        var A=+ls[i].getAttribute("data-a");
+        ls[i].style.transform="translate(-50%,-50%) rotate("+A+"deg) translateY(-88px) rotate("+(cap-A)+"deg)";
+      }
+    }
+    function qNums(cap){
+      var el=$("#qiblaNums"); if(!el) return;
+      if(qDir===null){ el.textContent=""; return; }
+      var t="Qibla "+Math.round(qDir)+"° depuis le Nord";
+      if(cap!==null) t+=" · tu regardes vers "+Math.round(cap)+"°";
+      if(!qIos&&Math.abs(qDecl)>=0.05) t+=" · déclinaison "+(qDecl>0?"+":"−")+Math.abs(qDecl).toFixed(1).replace(".",",")+"°";
+      el.textContent=t;
+    }
     function qPlace(){
       var r=qDir===null?0:qDir;
       $("#qiblaArrow").style.transform="translate(-50%,-50%) rotate("+r+"deg) translateY(-62px) rotate("+(-r)+"deg)";
+      qLabels(0); qNums(qCapVrai());
     }
     function qDraw(){
       qRAF=false;
-      if(qHeadS===null||qDir===null) return;
-      $("#qiblaRose").style.transform="rotate("+(-qHeadS)+"deg)";
-      $("#qiblaArrow").style.transform="translate(-50%,-50%) rotate("+qDir+"deg) translateY(-62px) rotate("+(-qDir+qHeadS)+"deg)";
-      var ecart=((qDir-qHeadS+540)%360)-180, warn=Date.now()<qWarnUntil, ok=!warn&&Math.abs(ecart)<=5;
+      var cap=qCapVrai();
+      if(cap===null||qDir===null) return;
+      $("#qiblaRose").style.transform="rotate("+(-cap)+"deg)";
+      $("#qiblaArrow").style.transform="translate(-50%,-50%) rotate("+qDir+"deg) translateY(-62px) rotate("+(-qDir+cap)+"deg)";
+      qLabels(cap); qNums(cap);
+      var ecart=((qDir-cap+540)%360)-180, warn=Date.now()<qWarnUntil, ok=!warn&&Math.abs(ecart)<=5;
       $("#qiblaDial").classList.toggle("ok",ok);
       $("#qiblaDial").classList.toggle("warn",warn);
       $("#qiblaDeg").textContent=ok?"✓":(warn?"!":"");
       if(warn){ qOk=false; $("#qiblaInfo").textContent=qWarnWhy==="tilt"?"Pose le téléphone à plat : penché, la boussole se trompe.":"Boussole perturbée : éloigne-toi du métal (voiture, table, coque aimantée) et fais un 8 dans l'air pour la calibrer."; if(!qWarnT) qWarnT=setTimeout(function(){ qWarnT=0; if(!qRAF){ qRAF=true; requestAnimationFrame(qDraw); } },1600); return; }
       if(ok&&!qOk&&navigator.vibrate) navigator.vibrate(60);
       qOk=ok;
-      $("#qiblaInfo").textContent=ok?"Tu es face à la Qibla ("+Math.round(qDir)+"° depuis le Nord).":"Tourne-toi "+(ecart>0?"vers la droite":"vers la gauche")+" de "+Math.round(Math.abs(ecart))+"°.";
+      $("#qiblaInfo").textContent=ok?"Tu es face à la Qibla.":"Tourne-toi "+(ecart>0?"vers la droite":"vers la gauche")+" de "+Math.round(Math.abs(ecart))+"°.";
     }
     function qOnHead(e){
       var h=qHeading(e); if(h===null||isNaN(h)) return;
@@ -2042,7 +2181,13 @@
       if(e.beta!=null&&e.gamma!=null&&typeof e.webkitCompassHeading!=="number") qTiltBad=Math.abs(e.beta)>35||Math.abs(e.gamma)>35;
       qCheck(Date.now(),h);
       if(qHeadS===null) qHeadS=h;
-      else { var d=((h-qHeadS+540)%360)-180; if(Math.abs(d)>=0.8) qHeadS=(qHeadS+d*0.2+360)%360; }
+      else {
+        /* Filtre adaptatif : doux sur le bruit (gain 0,12), vif quand tu tournes
+           vraiment (jusqu'à 0,80). Plus de zone morte — l'ancienne version
+           s'arrêtait jusqu'à 0,8° de la vérité et n'y arrivait jamais. */
+        var d=((h-qHeadS+540)%360)-180, g=Math.abs(d)/25; if(g>1) g=1;
+        qHeadS=(qHeadS+d*(0.12+0.68*g)+360)%360;
+      }
       if(!qRAF){ qRAF=true; requestAnimationFrame(qDraw); }
     }
     function qStart(){
@@ -2050,10 +2195,12 @@
       window.addEventListener("deviceorientationabsolute",qOnHead,true);
       window.addEventListener("devicemotion",qOnMotion,true);
       window.addEventListener("deviceorientation",function(e){ if(typeof e.webkitCompassHeading==="number"||e.absolute) qOnHead(e); },true);
-      setTimeout(function(){ if(!qGotAbs) $("#qiblaInfo").textContent="Ce téléphone ne donne pas le Nord à l'app. Qibla à "+Math.round(qDir)+"° depuis le Nord : le 🕋 sur le cadran montre la direction si le N pointe vers le Nord."; },2500);
+      setTimeout(function(){ if(!qGotAbs) $("#qiblaInfo").textContent="Ce téléphone ne donne pas le Nord à l'app. Qibla à "+Math.round(qDir)+"° depuis le Nord : la Kaaba sur le cadran montre la direction si le N pointe vers le Nord."; },2500);
     }
     function qSetPos(lat,lng,source){
-      qDir=bearing(lat,lng,KAABA.lat,KAABA.lng); qPlace();
+      qDir=bearing(lat,lng,KAABA.lat,KAABA.lng);
+      try{ qDecl=declinaison(lat,lng,anneeDecimale()); }catch(err){ qDecl=0; }
+      qPlace();
       if(qHeadS===null) $("#qiblaInfo").textContent="Qibla à "+Math.round(qDir)+"° depuis le Nord ("+source+"). Tiens le téléphone à plat. Si ça dérive, fais un 8 dans l'air pour calibrer.";
       else qDraw();
     }
@@ -2347,6 +2494,14 @@
   const AUD_BASE="https://salafiaudio.files.wordpress.com/2015/03/salah-step-by-step-audio-saleh-as-saleh-";
   const SAL_AUD=[null,"01","02","03","06","07","09","10","09","11","12","13",null];
   SALAT.forEach((s,i)=>{ if(SAL_AUD[i]) s.aud=AUD_BASE+SAL_AUD[i]+".mp3"; });
+  // Invocation avant le salam (etape 11) : la recitation de la serie Saleh As-Saleh
+  // dit une AUTRE version rapportee (« ...mina-l-ma'thami wa-l-maghram »), verifiee par
+  // transcription de l'audio le 20/09/2026. Le texte affiche est celui avec « wa min
+  // 'adhabi jahannam » : on prend donc l'audio de Dar Al Athar (Citadelle, chapitre 24,
+  // 1re invocation), transcrit lui aussi, qui recite exactement ce texte-la.
+  // ⛔ Ne pas « reharmoniser » avec la serie Saleh As-Saleh sans reecouter : les deux
+  //    versions existent, et c'est le texte affiche qui commande l'audio, pas l'inverse.
+  SALAT[11].aud="https://www.daralathar.fr/wp-content/uploads/2014/03/055.mp3";
 
   // Figures des positions (SVG dessinés, libres de droits) — bold & lisibles, vue de profil
   const POSE={
@@ -2369,14 +2524,21 @@
   ];
   function buildPrayer(p){
     const blk=(idx,pose,over)=>({...SALAT[idx],pose,...(over||{})});
+    // Asfaenti (19/09/2026) : Fatiha et sourate formaient UNE seule etape, donc qui recite
+    // plus vite que l'audio devait attendre la fin de la Fatiha. Desormais 2 etapes, meme
+    // position (qiyam) : "suivant" apres la Fatiha amene directement a la sourate.
+    const surahStep=(rk)=>blk(3,"qiyam",{rec:"surah",rk,n:"Debout \u2014 la sourate",
+      d:"Encha\u00eene la sourate, sans changer de position \u2014 <b>par d\u00e9faut Al-Ikhl\u00e2s</b>, r\u00e9cit\u00e9e par le Proph\u00e8te.",
+      ar:"",ph:"",x:"",aud:""});
     const steps=[ blk(0,"qiyam") ];
     for(let r=1;r<=p.rak;r++){
       steps.push({header:`Rak'ah ${r}`});
-      if(r===1){ steps.push(blk(1,"qiyam"),blk(2,"qiyam"),blk(3,"qiyam",{rec:"full",rk:1})); }
+      if(r===1){ steps.push(blk(1,"qiyam"),blk(2,"qiyam"),blk(3,"qiyam",{rec:"fatiha",rk:1,nx:1}),surahStep(1)); }
       else {
-        steps.push(blk(3,"qiyam",{rec:(r<=2?"full":"fatiha"),rk:r,tk:1,n:"Debout — Al-Fâtiha",d:(r<=2
+        steps.push(blk(3,"qiyam",{rec:"fatiha",nx:(r<=2?1:0),rk:r,tk:1,n:"Debout — Al-Fâtiha",d:(r<=2
           ?"Se relever en disant « Allâhou akbar », puis réciter Al-Fâtiha suivie d'une sourate — <b>par défaut Al-Ikhlâs</b> (قُلْ هُوَ اللَّهُ أَحَدٌ), récitée par le Prophète ﷺ."
           :"Se relever en disant « Allâhou akbar », puis réciter Al-Fâtiha seule (sans sourate).")}));
+        if(r<=2) steps.push(surahStep(r));
       }
       // tk:1 = on entre dans cette position en disant "Allahu akbar".
       // blk(5) = I'tidal : on s'y releve avec "Sami'a-llahu liman hamidah", donc PAS de takbir.
@@ -2694,6 +2856,14 @@
     var out=[], i;
     if(s.tk) out.push(PG_TAKBIR);                   // on entre dans la position en disant "Allahu akbar"
     if(s.rec){
+      if(s.rec==="surah"){            // etape separee : la sourate seule, sans re-dire l'isti'adha
+        var ns=pgSurahOf(s), Ss=pgQCache[ns]||[], nms=pgSurName(ns);
+        if(ns!==1 && ns!==9){ out.push({lbl:nms, ar:PG_BASMALA.ar, ph:PG_BASMALA.ph, fr:PG_BASMALA.fr, url:audioUrl(1,1)}); }
+        Ss.forEach(function(v){
+          out.push({lbl:nms+" \u2014 verset "+v.n+"/"+Ss.length, ar:v.ar, ph:pgPh(ns,v.n), fr:v.fr, url:audioUrl(ns,v.n)});
+        });
+        return out;
+      }
       out.push(PG_ISTI);
       var F=pgQCache[1]||[];
       for(i=1;i<F.length;i++){                        // verset 2 -> 7 (le 1 = basmala, deja dite)
@@ -2806,9 +2976,12 @@
       // sourate reellement choisie -> on l'efface, la pastille annonce ce qui est recite
       var dsc=body.querySelector(":scope > .pg-desc"); if(dsc) dsc.style.display="none";
       var x=body.querySelector(":scope > .pg-xnote");
-      if(x) x.textContent = (s.rec==="full")
-        ? ("Al-F\u00e2tiha, puis "+pgSurName(pgSurahOf(s)))
-        : "Al-F\u00e2tiha seule \u2014 pas de sourate apr\u00e8s la 2\u1d49 rak'ah";
+      if(x) x.textContent = (s.rec==="surah")
+        ? pgSurName(pgSurahOf(s))
+        : (s.rec==="full")
+          ? ("Al-F\u00e2tiha, puis "+pgSurName(pgSurahOf(s)))
+          : (s.nx ? ("Al-F\u00e2tiha \u2014 puis "+pgSurName(pgSurahOf(s))+" ensuite")
+                  : "Al-F\u00e2tiha seule \u2014 pas de sourate apr\u00e8s la 2\u1d49 rak'ah");
     }
   }
 
