@@ -8,3 +8,10 @@ node_modules/
 # Artefacts de la plateforme de deploiement.
 .vercel
 __pycache__/
+
+# Fichiers de travail : utiles en local, hors perimetre du depot.
+# La promo pese 13 Mo et n'est pas un asset de l'app ; un depot de code
+# n'est pas un espace de stockage video.
+promo-deen-v0.mp4
+# Brouillon de reponse a une utilisatrice : contient un nom et un e-mail.
+reponse-asfaenti-19septembre.md
