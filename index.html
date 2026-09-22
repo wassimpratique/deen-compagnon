@@ -1124,9 +1124,11 @@
       <p class="loc-lbl">Suivre une mosquée</p>
       <div class="loc-card">
         <p class="t">🕌 L'Olivier — Boulogne-Billancourt</p>
-        <p class="d">Les horaires officiels affichés dans la mosquée, tels que publiés sur
-           Mawaqit. Plus justes que le calcul si tu pries sur place, car ils tiennent compte
-           des délais d'iqama.</p>
+        <p class="d">Les horaires de la <b>prière en groupe</b> à la mosquée, tels qu'elle
+           les publie sur Mawaqit : ce n'est pas le début du temps de prière. La mosquée
+           fixe Dhuhr à une heure ronde, ajoute quelques minutes de marge au Maghrib et
+           suit son propre calendrier pour le Fajr et l'Isha. Choisis ce mode si tu pries
+           sur place ; garde le calcul si tu pries chez toi ou au travail.</p>
       </div>
       <button class="loc-btn ghost" id="lieuMosquee" type="button">Suivre cette mosquée</button>
 
@@ -2239,7 +2241,7 @@
       var now=new Date(), hj=hijri(now);
       var ch=$("#calHijri"), cr=$("#calRamadan"), ct=$("#calRamadanTxt");
       if(!hj||!ch){ if(ch) ch.textContent=""; return; }
-      var frH=""; try{ frH=new Intl.DateTimeFormat("fr-FR-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(now); }catch(e){}
+      var frH=hijriTexte(now);
       ch.textContent="Aujourd'hui : "+(frH||(hj.d+"/"+hj.m+"/"+hj.y+" H"));
       if(hj.m===9){ cr.textContent="🌙"; ct.textContent="C'est le mois de Ramadan, qu'Allah l'accepte !"; return; }
       // compter les jours jusqu'au prochain 1er Ramadan
@@ -3187,6 +3189,21 @@
      monde recevait ses horaires, et l'adhan sonnait à l'heure de Boulogne partout
      dans le monde. C'est ce que corrige ce bloc.
      ===================================================================== */
+  /* Date hégirienne en toutes lettres, sans dépendre des noms de mois du
+     navigateur : le WebView Android n'a pas les mois islamiques en français et
+     affiche « 11 avril 1448 av. J.-C. ». On ne lui demande que des NUMÉROS
+     (fiables partout) et on met les mêmes noms que ceux renvoyés par Aladhan
+     en mode calcul, pour que les deux modes affichent la même chose. */
+  const HIJRI_MOIS=["Muḥarram","Ṣafar","Rabīʿ al-awwal","Rabīʿ al-thānī","Jumādá al-ūlá",
+    "Jumādá al-ākhirah","Rajab","Shaʿbān","Ramaḍān","Shawwāl","Dhū al-Qaʿdah","Dhū al-Ḥijjah"];
+  function hijriTexte(d){
+    try{
+      const p=new Intl.DateTimeFormat("en-US-u-ca-islamic",{day:"numeric",month:"numeric",year:"numeric"}).formatToParts(d),o={};
+      p.forEach(x=>{ if(x.type==="day")o.d=+x.value; if(x.type==="month")o.m=+x.value; if(x.type==="year")o.y=+x.value; });
+      if(!(o.m>=1&&o.m<=12)||!o.d||!o.y) return "";
+      return o.d+" "+HIJRI_MOIS[o.m-1]+" "+o.y;
+    }catch(e){ return ""; }
+  }
   const PT_ORDER=[["Fajr","Fajr"],["Sunrise","Chourouk"],["Dhuhr","Dhuhr"],["Asr","Asr"],["Maghrib","Maghrib"],["Isha","Isha"]];
   let TIMES=null;
 
@@ -3396,7 +3413,7 @@
     verifierAlarmesExactes();
     const greg=now.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}).replace(/^./,c=>c.toUpperCase());
     let hij=jour.hijri||"";
-    if(!hij){ try{ hij=new Intl.DateTimeFormat("fr-FR-u-ca-islamic",{day:"numeric",month:"long",year:"numeric"}).format(now); }catch(e){} }
+    if(!hij) hij=hijriTexte(now);
     $("#timesDate").textContent=greg+(hij?(" · "+hij):"");
     if(horsLigne) $("#timesSrc").textContent=sourceAffichee(LIEU)+" · hors ligne";
     grid.innerHTML=PT_ORDER.map(([k,lbl])=>`<div class="tcell" data-k="${k}"><div class="tn">${lbl}</div><div class="tt">${TIMES[k]||"--:--"}</div></div>`).join("");
