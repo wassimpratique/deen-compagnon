@@ -697,6 +697,28 @@
       <p class="sec-title" style="margin-top:20px">Le déroulé complet, pas à pas</p>
       <p class="lead">Le Tahajjud se prie <b>par paires de 2 rak'ât</b> : tu fais 2 rak'ât, tu conclus par le <b>Taslîm</b>, puis tu recommences. Le Prophète ﷺ en priait souvent <b>8</b> (soit <b>4 paires</b>). Choisis ton total — récitation à voix <b>modérée</b> :</p>
       <div class="prayer-pick" id="tjPick"></div>
+      <div class="pzbar" id="tjAutoBar">
+        <div class="pzrow">
+          <span class="pzlbl">Witr</span>
+          <select class="pzsel" id="tjWitrSel" aria-label="Witr à la fin">
+            <option value="1">1 rak'ah — le plus simple</option>
+            <option value="3">3 rak'ât (2 + 1)</option>
+            <option value="0">Sans Witr (déjà fait avant de dormir)</option>
+          </select>
+        </div>
+        <div id="tjSurahRows"></div>
+        <div class="pzrow">
+          <span class="pzlbl">Vitesse</span>
+          <select class="pzsel" id="tjRateSel" aria-label="Vitesse de récitation">
+            <option value="1">Normale — pour apprendre</option>
+            <option value="1.25">1,25× — un peu plus vif</option>
+            <option value="1.5">1,5× — je connais déjà</option>
+          </select>
+        </div>
+        <div class="pzrow"><button class="pgbtn" id="tjStartGuide">▶ Suivre pas à pas</button></div>
+        <div class="pzrow"><button class="pgbtn" id="tjStartAuto">🔊 Mode auto — tout le Tahajjud</button></div>
+        <div class="pzhint">🎧 <b>Mode auto</b> : tout ton Tahajjud s'enchaîne d'une traite, <b>Witr compris</b>, avec <b>une sourate par rak'ah</b>. Al-Fâtiha et la sourate sont deux étapes : si tu les connais, touche <b>Suivant</b> pour avancer. Chaque changement de position est annoncé par « <b>Allâhou akbar</b> ». Connexion internet requise.</div>
+      </div>
       <div class="memo-bar">
         <button class="toggle" data-t="hide-ph">Masquer phonétique</button>
         <button class="toggle" data-t="hide-fr">Masquer traduction</button>
@@ -2503,7 +2525,13 @@
   // 1re invocation), transcrit lui aussi, qui recite exactement ce texte-la.
   // ⛔ Ne pas « reharmoniser » avec la serie Saleh As-Saleh sans reecouter : les deux
   //    versions existent, et c'est le texte affiche qui commande l'audio, pas l'inverse.
-  SALAT[11].aud="https://www.daralathar.fr/wp-content/uploads/2014/03/055.mp3";
+  // 27/09/2026 : son recitant va ~2x plus vite que la serie Saleh As-Saleh (16,7 s contre 31,5 s),
+  // signale par Asfaenti (« plus rapide que le reste, meme en mode normal »). Plutot que de ralentir
+  // (ca deforme la voix), le fichier est decoupe en 4 phrases avec une pause d'environ la duree de
+  // chaque phrase pour laisser le temps de la repeter -> audio/dua-avant-salam.mp3 (22,8 s),
+  // retranscrit : texte complet, dans l'ordre, aucun mot coupe. Source : 055.mp3 ci-dessous.
+  // SALAT[11].aud="https://www.daralathar.fr/wp-content/uploads/2014/03/055.mp3";
+  SALAT[11].aud="audio/dua-avant-salam.mp3";
 
   // Figures des positions (SVG dessinés, libres de droits) — bold & lisibles, vue de profil
   const POSE={
@@ -2683,10 +2711,11 @@
           return '<button class="ppick" data-n="'+n+'">'+n+'<span>rak\'ât</span></button>';
         }).join("");
         $$("#tjPick .ppick").forEach(function(b){
-          b.onclick=function(){ tjRak=+b.dataset.n; $$("#tjPick .ppick").forEach(function(x){x.classList.remove("on");}); b.classList.add("on"); renderTjSteps(); };
+          b.onclick=function(){ tjRak=+b.dataset.n; $$("#tjPick .ppick").forEach(function(x){x.classList.remove("on");}); b.classList.add("on"); renderTjSteps(); renderTjAuto(); };
         });
       }
       renderTjSteps();
+      renderTjAuto();
       renderWitrSteps();
       renderWitrSurahs();
       $$("#tjPick .ppick").forEach(function(b){ b.classList.toggle("on", +b.dataset.n===tjRak); });
@@ -2798,10 +2827,11 @@
   var PG_RATE=+(localStorage.getItem("dc_pg_rate")||1);   // vitesse de lecture (>=1 seulement, cf. plus bas)
   var PG_DWELL=5000;                                       // duree d'une etape sans audio (ms)
   var pgQCache={};
+  var PG_SUR_HTML="";   // options <select> des sourates, remplies par le bloc des selecteurs (reutilisees par le Tahajjud)
   /* La sourate de l'etape en cours : le Prophete recitait deux sourates differentes
      dans les deux premieres rak'at (ex. Al-Kafiroun puis Al-Ikhlas, Muslim 726).
      s.rk vaut 1 ou 2 -> on choisit la bonne. */
-  function pgSurahOf(s){ return (s && s.rk>=2) ? PG_SURAH2 : PG_SURAH; }
+  function pgSurahOf(s){ if(s && s.sur) return s.sur; return (s && s.rk>=2) ? PG_SURAH2 : PG_SURAH; }
 
   function pgLoadSurah(n){
     if(pgQCache[n]) return Promise.resolve(pgQCache[n]);
@@ -3032,6 +3062,7 @@
         +(avecPh.indexOf(n)>=0?' · phonétique':'')+'</option>'; }
     var html='<optgroup label="Les plus courtes — faciles à apprendre">'+courtes.map(opt).join("")+'</optgroup>';
     html+='<optgroup label="Toutes les sourates">'+QSURAHS.filter(function(x){return x.n!==1;}).map(function(x){return opt(x.n);}).join("")+'</optgroup>';
+    PG_SUR_HTML=html;
 
     /* Une seule fonction pour les deux rak'at : meme liste, deux memoires distinctes. */
     function wire(el, key, def, set){
@@ -3060,15 +3091,16 @@
     }
   })();
 
-  /* Demarrage du mode auto */
-  if($("#startAuto")) $("#startAuto").onclick=function(){
-    if(!currentPrayer) return;
-    var btn=this, old=btn.textContent;
+  /* Demarrage du mode auto (prieres obligatoires ET Tahajjud) :
+     makeSteps() fabrique la liste {h,s} ; surahs = les sourates a precharger. */
+  function pgStartAuto(btn, makeSteps, surahs){
+    var old=btn.textContent;
     btn.disabled=true; btn.textContent="…";
     autoAud.preload="auto";
-    Promise.all([pgLoadSurah(1), pgLoadSurah(PG_SURAH), pgLoadSurah(PG_SURAH2)]).then(function(){
+    var uniq=[1].concat(surahs).filter(function(n,i,a){ return a.indexOf(n)===i; });
+    Promise.all(uniq.map(pgLoadSurah)).then(function(){
       btn.disabled=false; btn.textContent=old;
-      guideSteps=buildGuideSteps(currentPrayer); guideIdx=0;
+      guideSteps=makeSteps(); guideIdx=0;
       autoOn=true; autoPaused=false; autoStepAt=-1; autoErr=0;
       $("#prayerGuide").classList.add("show");
       document.body.style.overflow="hidden";
@@ -3079,6 +3111,122 @@
       btn.disabled=false; btn.textContent=old;
       alert("La sourate n'a pas pu être chargée. Vérifie ta connexion.");
     });
+  }
+  if($("#startAuto")) $("#startAuto").onclick=function(){
+    if(!currentPrayer) return;
+    pgStartAuto(this, function(){ return buildGuideSteps(currentPrayer); }, [PG_SURAH, PG_SURAH2]);
+  };
+
+  /* ---------- TAHAJJUD EN MODE AUTO (suggestion d'Asfaenti, 27/09/2026) ----------
+     N rak'at par paires (taslim a chaque paire) + Witr en 1 ou 3 (2 + 1) ou sans Witr,
+     UNE sourate par rak'ah (s.sur), Fatiha et sourate en 2 etapes comme dans la priere. */
+  var TJ_WITR=+(localStorage.getItem("dc_tj_witr")||1);
+  if([0,1,3].indexOf(TJ_WITR)<0) TJ_WITR=1;
+  var TJ_SUR=[], TJ_WSUR={};
+  try{ TJ_SUR=JSON.parse(localStorage.getItem("dc_tj_sur")||"[]")||[]; if(!Array.isArray(TJ_SUR)) TJ_SUR=[]; }catch(e){ TJ_SUR=[]; }
+  try{ TJ_WSUR=JSON.parse(localStorage.getItem("dc_tj_wsur")||"{}")||{}; if(Array.isArray(TJ_WSUR)) TJ_WSUR={}; }catch(e){ TJ_WSUR={}; }
+  // Defauts : des sourates courtes que le debutant connait. Witr en 3 = Al-A'la, Al-Kafirun,
+  // Al-Ikhlas (ordre rapporte par Abu Dawud, At-Tirmidhi, An-Nasa'i) ; Witr d'1 rak'ah = Al-Ikhlas.
+  var TJ_DEF=[112,113,114,109,108,103,110,97];
+  function tjSurAt(i){ return TJ_SUR[i] || TJ_DEF[i % TJ_DEF.length]; }
+  function tjWitrSurAt(i){ return TJ_WSUR[TJ_WITR+"_"+i] || (TJ_WITR===3 ? [87,109,112][i] : 112); }
+  function tjNbWitr(){ return TJ_WITR===3 ? 3 : (TJ_WITR===1 ? 1 : 0); }
+
+  function tjSelRow(label, id){
+    return '<div class="pzrow"><span class="pzlbl">'+label+'</span>'
+      +'<select class="pzsel tj-sur" id="'+id+'" aria-label="Sourate : '+label+'">'+PG_SUR_HTML+'</select></div>';
+  }
+  function renderTjAuto(){
+    var host=$("#tjSurahRows"); if(!host) return;
+    var h="", i, nw=tjNbWitr();
+    for(i=0;i<tjRak;i++) h+=tjSelRow("Rak'ah "+(i+1), "tjSur"+i);
+    for(i=0;i<nw;i++) h+=tjSelRow(nw===1?"Witr":("Witr "+(i+1)+"/3"), "tjWSur"+i);
+    host.innerHTML=h;
+    for(i=0;i<tjRak;i++){ (function(j){
+      var el=$("#tjSur"+j); el.value=String(tjSurAt(j));
+      el.onchange=function(){ TJ_SUR[j]=+el.value; localStorage.setItem("dc_tj_sur", JSON.stringify(TJ_SUR)); };
+    })(i); }
+    for(i=0;i<nw;i++){ (function(k){
+      var el=$("#tjWSur"+k); el.value=String(tjWitrSurAt(k));
+      el.onchange=function(){ TJ_WSUR[TJ_WITR+"_"+k]=+el.value; localStorage.setItem("dc_tj_wsur", JSON.stringify(TJ_WSUR)); };
+    })(i); }
+  }
+  (function(){
+    var ws=$("#tjWitrSel"), rs=$("#tjRateSel");
+    if(ws){ ws.value=String(TJ_WITR); ws.onchange=function(){ TJ_WITR=+ws.value; localStorage.setItem("dc_tj_witr", String(TJ_WITR)); renderTjAuto(); }; }
+    if(rs){ rs.value=String(PG_RATE); if(!rs.value) rs.value="1";
+      rs.onchange=function(){
+        PG_RATE=Math.max(1,+rs.value||1);            // jamais sous 1x (cf. PG_RATE)
+        localStorage.setItem("dc_pg_rate", String(PG_RATE));
+        try{ autoAud.playbackRate=PG_RATE; }catch(e){}
+        var r2=$("#pgRateSel"); if(r2) r2.value=String(PG_RATE);
+      };
+    }
+  })();
+
+  /* La rak'ah du Witr : Fatiha, sourate, Qunut debout avant l'inclinaison, puis fin de priere */
+  function tjWitrOne(sur){
+    var blk=function(idx,pose,over){ var o={}; for(var k in SALAT[idx]) o[k]=SALAT[idx][k]; o.pose=pose; if(over) for(var k2 in over) o[k2]=over[k2]; return o; };
+    return [
+      blk(0,"qiyam",{d:"L'intention de prier le <b>Witr</b>, dans le cœur — sans la prononcer."}),
+      blk(1,"qiyam"), blk(2,"qiyam"),
+      blk(3,"qiyam",{rec:"fatiha",nx:1,sur:sur}),
+      blk(3,"qiyam",{rec:"surah",sur:sur,n:"Debout \u2014 la sourate",d:"Encha\u00eene la sourate choisie, sans changer de position.",ar:"",ph:"",x:"Sourate : "+pgSurName(sur),aud:""}),
+      { pose:"qiyam", n:"Du'\u00e2 al-Qun\u00fbt",
+        d:"Toujours debout, apr\u00e8s la sourate et avant de t'incliner : l\u00e8ve les mains (paumes vers le ciel) et invoque :",
+        ar:"اللَّهُمَّ اهْدِنِي فِيمَنْ هَدَيْتَ، وَعَافِنِي فِيمَنْ عَافَيْتَ، وَتَوَلَّنِي فِيمَنْ تَوَلَّيْتَ، وَبَارِكْ لِي فِيمَا أَعْطَيْتَ، وَقِنِي شَرَّ مَا قَضَيْتَ، فَإِنَّكَ تَقْضِي وَلَا يُقْضَى عَلَيْكَ، إِنَّهُ لَا يَذِلُّ مَنْ وَالَيْتَ، تَبَارَكْتَ رَبَّنَا وَتَعَالَيْتَ",
+        ph:"Allâhumma-hdinî fî-man hadayt, wa 'âfinî fî-man 'âfayt, wa tawallanî fî-man tawallayt, wa bârik lî fî-mâ a'tayt, wa qinî sharra mâ qadayt, fa-innaka taqdî wa lâ yuqdâ 'alayk, innahu lâ yadhillu man wâlayt, tabârakta rabbanâ wa ta'âlayt",
+        x:"Mains lev\u00e9es \u2014 l'invocation propre au Witr",
+        aud:"https://www.daralathar.fr/wp-content/uploads/2014/03/116.mp3" },
+      blk(4,"ruku",{tk:1}), blk(5,"qiyam"), blk(6,"sujud",{tk:1}), blk(7,"julus",{tk:1}), blk(8,"sujud",{tk:1}),
+      blk(9,"tashahhud",{tk:1}), blk(10,"tashahhud"), blk(11,"tashahhud"), blk(12,"taslim")
+    ];
+  }
+  /* 2 rak'at, chacune avec sa sourate */
+  function tjPair(s1, s2){
+    return buildPrayer({name:"Tahajjud",rak:2,aloud:true}).map(function(st){
+      if(st.header || !st.rec) return st;
+      var o={}; for(var k in st) o[k]=st[k];
+      o.sur = (st.rk>=2) ? s2 : s1;
+      if(o.rec==="surah"){ o.d="Enchaîne la sourate choisie, sans changer de position."; o.x="Sourate : "+pgSurName(o.sur); }
+      return o;
+    });
+  }
+  function tjGuideSteps(){
+    var out=[], pairs=tjRak/2, g=0, i;
+    function push(list, ctx){
+      var head=ctx;
+      list.forEach(function(st){
+        if(st.header){ head=ctx+" \u00b7 "+st.header; return; }
+        out.push({h:head, s:st});
+      });
+    }
+    for(i=1;i<=pairs;i++){
+      push(tjPair(tjSurAt(g), tjSurAt(g+1)), "Tahajjud "+i+"/"+pairs);
+      g+=2;
+    }
+    if(TJ_WITR===3){
+      push(tjPair(tjWitrSurAt(0), tjWitrSurAt(1)), "Witr (1-2/3)");
+      push([{header:"Rak'ah 3"}].concat(tjWitrOne(tjWitrSurAt(2))), "Witr");
+    } else if(TJ_WITR===1){
+      push([{header:"Rak'ah unique"}].concat(tjWitrOne(tjWitrSurAt(0))), "Witr");
+    }
+    return out;
+  }
+  function tjAllSurahs(){
+    var l=[], i, nw=tjNbWitr();
+    for(i=0;i<tjRak;i++) l.push(tjSurAt(i));
+    for(i=0;i<nw;i++) l.push(tjWitrSurAt(i));
+    return l;
+  }
+  if($("#tjStartAuto")) $("#tjStartAuto").onclick=function(){
+    pgStartAuto(this, tjGuideSteps, tjAllSurahs());
+  };
+  if($("#tjStartGuide")) $("#tjStartGuide").onclick=function(){
+    guideSteps=tjGuideSteps(); guideIdx=0;
+    $("#prayerGuide").classList.add("show");
+    document.body.style.overflow="hidden";
+    renderGuide();
   };
 
   /* ---------- AL-FATIHA ---------- */
