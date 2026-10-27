@@ -46,6 +46,7 @@
       { p: "__more", ic: "☰", label: "Plus" }
     ];
     var OVERFLOW = [
+      { p: "comprendre", ic: "📘", label: "Comprendre les sourates de la prière" },
       { p: "tahajjud", ic: "🌙", label: "Tahajjud (prière de nuit)" },
       { p: "madhlum", ic: "🤲", label: "Du'â de l'opprimé" },
       { p: "apprendre", ic: "📚", label: "Apprendre l'Islam" },
