@@ -400,6 +400,10 @@
   .cit-cat-ic{font-size:28px;line-height:1}
   .cit-ch-star{border-color:var(--green);background:var(--green-soft)}
   .cit-sub{display:block;font-weight:500;font-size:12.5px;color:var(--green);margin-top:3px}
+  .sx-tg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px;font-size:14px;font-weight:600;color:var(--ink)}
+  .sx-b{border:1.5px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
+  .sx-b.on{border-color:var(--green);background:var(--green);color:#fff}
+  .sx-audio{display:block;font-size:12.5px;color:var(--muted,#6b7280);margin-top:6px}
   .cit-note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;margin-bottom:14px}
   .tloading2{color:var(--muted);text-align:center;padding:24px 12px;font-size:14px}
   footer{text-align:center;color:var(--muted);font-size:12px;padding:26px 16px 0;line-height:1.6}
@@ -2526,7 +2530,7 @@
      Même convention que le reste de l'app : ou = son « ou », â/î/oû = voyelles
      longues, ' = coup de gorge ('ayn), kh/gh/th/dh comme ailleurs. */
   const CIT_PH={
-    "55#0":"Allâhoumma-ghfir lahou, warhamhou, wa 'âfihi, wa'fou 'anhou, wa akrim nouzoulahou, wa wassi' moudkhalahou, waghsilhou bil-mâ'i wath-thalji wal-barad, wa naqqihi mina-l-khatâyâ kamâ naqqayta-th-thawba-l-abyada mina-d-danas, wa abdilhou dâran khayran min dârihi, wa ahlan khayran min ahlihi, wa zawjan khayran min zawjihi, wa adkhilhou-l-jannah, wa a'idhhou min 'adhâbi-l-qabri wa 'adhâbi-n-nâr.<br><small>Pour une femme : remplacer -hou / -hi par -hâ (lahâ, warhamhâ, wa 'âfihâ…).</small>",
+    "55#0":"Allâhoumma-ghfir lahou, warhamhou, wa 'âfihi, wa'fou 'anhou, wa akrim nouzoulahou, wa wassi' moudkhalahou, waghsilhou bil-mâ'i wath-thalji wal-barad, wa naqqihi mina-l-khatâyâ kamâ naqqayta-th-thawba-l-abyada mina-d-danas, wa abdilhou dâran khayran min dârihi, wa ahlan khayran min ahlihi, wa zawjan khayran min zawjihi, wa adkhilhou-l-jannah, wa a'idhhou min 'adhâbi-l-qabri wa 'adhâbi-n-nâr.",
     "55#1":"Allâhoumma-ghfir li-hayyinâ, wa mayyitinâ, wa shâhidinâ, wa ghâ'ibinâ, wa saghîrinâ, wa kabîrinâ, wa dhakarinâ, wa ounthânâ. Allâhoumma man ahyaytahou minnâ fa-ahyihi 'ala-l-islâm, wa man tawaffaytahou minnâ fa-tawaffahou 'ala-l-îmân. Allâhoumma lâ tahrimnâ ajrahou, wa lâ toudillanâ ba'dahou.",
     "55#2":"Allâhoumma inna foulâna-bna foulânin fî dhimmatika, wa habli jiwârika, fa-qihi min fitnati-l-qabri wa 'adhâbi-n-nâr, wa anta ahlou-l-wafâ'i wa-l-haqq, fa-ghfir lahou warhamhou, innaka anta-l-Ghafoûrou-r-Rahîm.",
     "55#3":"Allâhoumma 'abdouka wa-bnou amatika, ihtâja ilâ rahmatika, wa anta ghaniyyoun 'an 'adhâbihi, in kâna mouhsinan fa-zid fî hasanâtihi, wa in kâna mousî'an fa-tajâwaz 'anhou.",
@@ -2541,6 +2545,42 @@
     "56#0":"Allâhoumma a'idhhou min 'adhâbi-l-qabr. Allâhoumma-j'alhou faratan wa dhoukhran li-wâlidayhi, wa shafî'an moujâban. Allâhoumma thaqqil bihi mawâzînahoumâ, wa a'dhim bihi oujoûrahoumâ, wa alhiqhou bi-sâlihi-l-mou'minîn, waj'alhou fî kafâlati Ibrâhîm, wa qihi bi-rahmatika 'adhâba-l-jahîm, wa abdilhou dâran khayran min dârihi, wa ahlan khayran min ahlihi. Allâhoumma-ghfir li-aslâfinâ, wa afrâtinâ, wa man sabaqanâ bil-îmân.",
     "56#1":"Allâhoumma-j'alhou lanâ faratan, wa salafan, wa ajran."
   };
+  /* Version FÉMININE (défunte) des invocations qui parlent du défunt à la
+     3e personne. Choix Homme/Femme mémorisé dans localStorage "dc_defunt".
+     Les audios de Dar Al Athar restent récités au masculin : on le signale.
+     Ne pas mettre ici les invocations neutres (55#1, 57, 58, 60, 52, 53). */
+  const CIT_FEM={
+    "55#0":{ar:"اللَّهُمَّ اغْفِرْ لَهَا وَارْحَمْهَا، وَعَافِهَا وَاعْفُ عَنْهَا، وَأَكْرِمْ نُزُلَهَا، وَوَسِّعْ مُدْخَلَهَا، وَاغْسِلْهَا بِالْمَاءِ وَالثَّلْجِ وَالْبَرَدِ، وَنَقِّهَا مِنَ الْخَطَايَا كَمَا نَقَّيْتَ الثَّوْبَ الْأَبْيَضَ مِنَ الدَّنَسِ، وَأَبْدِلْهَا دَارًا خَيْرًا مِنْ دَارِهَا، وَأَهْلًا خَيْرًا مِنْ أَهْلِهَا، وَزَوْجًا خَيْرًا مِنْ زَوْجِهَا، وَأَدْخِلْهَا الْجَنَّةَ، وَأَعِذْهَا مِنْ عَذَابِ الْقَبْرِ وَعَذَابِ النَّارِ",
+      ph:"Allâhoumma-ghfir lahâ, warhamhâ, wa 'âfihâ, wa'fou 'anhâ, wa akrim nouzoulahâ, wa wassi' moudkhalahâ, waghsilhâ bil-mâ'i wath-thalji wal-barad, wa naqqihâ mina-l-khatâyâ kamâ naqqayta-th-thawba-l-abyada mina-d-danas, wa abdilhâ dâran khayran min dârihâ, wa ahlan khayran min ahlihâ, wa zawjan khayran min zawjihâ, wa adkhilhâ-l-jannah, wa a'idhhâ min 'adhâbi-l-qabri wa 'adhâbi-n-nâr.",
+      fr:"Ô Seigneur ! Accorde-lui Ton pardon, Ta miséricorde et Ton salut, et pardonne-lui ses fautes. Accorde-lui un noble lieu de séjour et fais de sa tombe un endroit spacieux. Ô Seigneur ! Lave-la avec de l’eau, de la neige et de la grêle, et purifie-la de ses péchés comme Tu purifies l’habit blanc de ses impuretés. Accorde-lui une demeure, une famille et un époux meilleurs encore que ceux qui furent les siens. Fais-la entrer au Paradis et préserve-la des supplices de la tombe et du châtiment de l’Enfer."},
+    "55#2":{ar:"اللَّهُمَّ إِنَّ فُلَانَةَ بِنْتَ فُلَانٍ فِي ذِمَّتِكَ، وَحَبْلِ جِوَارِكَ، فَقِهَا مِنْ فِتْنَةِ الْقَبْرِ وَعَذَابِ النَّارِ، وَأَنْتَ أَهْلُ الْوَفَاءِ وَالْحَقِّ، فَاغْفِرْ لَهَا وَارْحَمْهَا، إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ",
+      ph:"Allâhoumma inna foulânata binta foulânin fî dhimmatika, wa habli jiwârika, fa-qihâ min fitnati-l-qabri wa 'adhâbi-n-nâr, wa anta ahlou-l-wafâ'i wa-l-haqq, fa-ghfir lahâ warhamhâ, innaka anta-l-Ghafoûrou-r-Rahîm.",
+      fr:"Ô Seigneur ! Voici une telle (en la citant) sous Ta protection et Ton asile. Préserve-la donc de l’épreuve de la tombe et du châtiment de l’Enfer. Tu es, certes, Digne de loyauté et de vérité. Accorde-lui Ton pardon et Ta miséricorde, car Tu es, certes, le Pardonneur, le Très Miséricordieux."},
+    "55#3":{ar:"اللَّهُمَّ أَمَتُكَ وَبِنْتُ أَمَتِكَ، احْتَاجَتْ إِلَى رَحْمَتِكَ، وَأَنْتَ غَنِيٌّ عَنْ عَذَابِهَا، إِنْ كَانَتْ مُحْسِنَةً فَزِدْ فِي حَسَنَاتِهَا، وَإِنْ كَانَتْ مُسِيئَةً فَتَجَاوَزْ عَنْهَا",
+      ph:"Allâhoumma amatouka wa bintou amatika, ihtâjat ilâ rahmatika, wa anta ghaniyyoun 'an 'adhâbihâ, in kânat mouhsinatan fa-zid fî hasanâtihâ, wa in kânat mousî'atan fa-tajâwaz 'anhâ.",
+      fr:"Ô Seigneur ! Ta servante, fille de Ta servante, a grand besoin de Ta miséricorde, et Tu n’as nul besoin de la châtier. Si elle faisait le bien, augmente ses bonnes actions ; si elle faisait le mal, passe sur ses fautes."},
+    "59#0":{ar:"اللَّهُمَّ اغْفِرْ لَهَا، اللَّهُمَّ ثَبِّتْهَا",
+      ph:"Allâhoumma-ghfir lahâ, Allâhoumma thabbit-hâ.",
+      fr:"Ô Allah, pardonne-lui. Ô Allah, raffermis-la."},
+    "54#0":{ar:"اللَّهُمَّ اغْفِرْ لِفُلَانَةَ (بِاسْمِهَا)، وَارْفَعْ دَرَجَتَهَا فِي الْمَهْدِيِّينَ، وَاخْلُفْهَا فِي عَقِبِهَا فِي الْغَابِرِينَ، وَاغْفِرْ لَنَا وَلَهَا يَا رَبَّ الْعَالَمِينَ، وَافْسَحْ لَهَا فِي قَبْرِهَا، وَنَوِّرْ لَهَا فِيهِ",
+      ph:"Allâhoumma-ghfir li-foulânata (son prénom), warfa' darajatahâ fi-l-mahdiyyîn, wakhloufhâ fî 'aqibihâ fi-l-ghâbirîn, waghfir lanâ wa lahâ yâ Rabba-l-'âlamîn, wafsah lahâ fî qabrihâ wa nawwir lahâ fîhi.",
+      fr:"Ô Seigneur ! Accorde Ton pardon à une telle (en la nommant) et élève son rang parmi ceux que Tu as guidés. Veille sur ceux qu’elle laisse derrière elle, et accorde-nous, ainsi qu’à elle, Ton pardon, ô Seigneur des mondes ! Élargis sa tombe et illumine-la pour elle."},
+    "56#0":{ar:"اللَّهُمَّ أَعِذْهَا مِنْ عَذَابِ الْقَبْرِ، اللَّهُمَّ اجْعَلْهَا فَرَطًا وَذُخْرًا لِوَالِدَيْهَا، وَشَفِيعَةً مُجَابَةً، اللَّهُمَّ ثَقِّلْ بِهَا مَوَازِينَهُمَا، وَأَعْظِمْ بِهَا أُجُورَهُمَا، وَأَلْحِقْهَا بِصَالِحِ الْمُؤْمِنِينَ، وَاجْعَلْهَا فِي كَفَالَةِ إِبْرَاهِيمَ، وَقِهَا بِرَحْمَتِكَ عَذَابَ الْجَحِيمِ، وَأَبْدِلْهَا دَارًا خَيْرًا مِنْ دَارِهَا، وَأَهْلًا خَيْرًا مِنْ أَهْلِهَا، اللَّهُمَّ اغْفِرْ لِأَسْلَافِنَا، وَأَفْرَاطِنَا، وَمَنْ سَبَقَنَا بِالْإِيمَانِ",
+      ph:"Allâhoumma a'idhhâ min 'adhâbi-l-qabr. Allâhoumma-j'alhâ faratan wa dhoukhran li-wâlidayhâ, wa shafî'atan moujâbah. Allâhoumma thaqqil bihâ mawâzînahoumâ, wa a'dhim bihâ oujoûrahoumâ, wa alhiqhâ bi-sâlihi-l-mou'minîn, waj'alhâ fî kafâlati Ibrâhîm, wa qihâ bi-rahmatika 'adhâba-l-jahîm, wa abdilhâ dâran khayran min dârihâ, wa ahlan khayran min ahlihâ. Allâhoumma-ghfir li-aslâfinâ, wa afrâtinâ, wa man sabaqanâ bil-îmân.",
+      fr:"Ô Seigneur ! Préserve-la du châtiment de la tombe. Ô Seigneur ! Fais d’elle une avance et une réserve pour ses parents, et une intercession exaucée. Ô Seigneur ! Alourdis grâce à elle la balance de leurs bonnes actions et accrois leur récompense. Joins-la aux croyants vertueux, place-la sous la tutelle d’Abraham et préserve-la, par Ta miséricorde, du châtiment de l’Enfer. Donne-lui une demeure meilleure que la sienne et une famille meilleure que la sienne. Ô Seigneur ! Pardonne à nos ancêtres, à nos enfants partis avant nous et à ceux qui nous ont précédés dans la foi."},
+    "56#1":{ar:"اللَّهُمَّ اجْعَلْهَا لَنَا فَرَطًا، وَسَلَفًا، وَأَجْرًا",
+      ph:"Allâhoumma-j'alhâ lanâ faratan, wa salafan, wa ajran.",
+      fr:"Ô Seigneur ! Fais d’elle, pour nous, une avance, un prédécesseur et une récompense."}
+  };
+  function defuntSexe(){ try{ return localStorage.getItem("dc_defunt")==="f"?"f":"h"; }catch(e){ return "h"; } }
+  function setDefuntSexe(v){ try{ localStorage.setItem("dc_defunt",v); }catch(e){} }
+  function sexeToggle(n){
+    const enfant=(+n===56), s=defuntSexe();
+    const lh=enfant?"👦 Un garçon":"👨 Un homme", lf=enfant?"👧 Une fille":"👩 Une femme";
+    return `<div class="sx-tg" role="group" aria-label="Le défunt est"><span>Le défunt est :</span>`+
+      `<button class="sx-b${s==="h"?" on":""}" data-sx="h">${lh}</button>`+
+      `<button class="sx-b${s==="f"?" on":""}" data-sx="f">${lf}</button></div>`;
+  }
   function frFor(n,i,fr){ return (fr&&fr.trim())?fr:(CIT_FR_OVERRIDE[n+"#"+i]||""); }
 
   // Chapitres descriptifs (sans du'a à réciter) que le parseur renvoie vides
@@ -2573,8 +2613,10 @@
     c.innerHTML='<button class="cit-back">← Tous les chapitres</button>'+
       '<h3 class="cit-title">🕊️ Lors d\'un décès</h3>'+
       '<div class="cit-note"><b>Pendant ta prière</b>, tu peux invoquer pour le défunt <b>dans la prosternation</b> et <b>après le tachahhoud, avant le salut</b>. Après la prière, tu peux aussi le faire dans ta langue.</div>'+
+      sexeToggle(0)+
       '<div class="cit-list">'+btns+'</div>';
     $("#citContent .cit-back").onclick=renderCitList;
+    $$("#citContent .sx-b").forEach(b=>b.onclick=()=>{ setDefuntSexe(b.dataset.sx); renderDeathList(); });
     $$("#citContent .cit-list .cit-ch").forEach(b=>b.onclick=()=>openChapter(b.dataset.id,b.textContent,renderDeathList));
     window.scrollTo({top:0,behavior:"smooth"});
   }
@@ -2596,15 +2638,26 @@
       const n=(ft.match(/Chapitre\s+(\d+)/)||[])[1];
       let items=d.items||[];
       if(!items.length && CIT_MANUAL[n]) items=CIT_MANUAL[n];
-      c.innerHTML=`<button class="cit-back">${backLabel}</button>`+
-        `<h3 class="cit-title">${ft}</h3>`+
-        (items.length?items.map((it,i)=>{ const fr=frFor(n,i,it.fr); return `<div class="ayah">
-          ${it.ar?`<div class="ar" style="font-size:1.5rem;text-align:right;margin-bottom:6px">${it.ar}</div>`:""}
-          ${CIT_PH[n+"#"+i]?`<div class="ph">${CIT_PH[n+"#"+i]}</div>`:""}
-          ${fr?`<div class="fr">${fr}</div>`:""}
-          ${it.audio?`<button class="play" data-url="${it.audio}">▶ Écouter</button>`:""}
-        </div>`;}).join(""):'<p class="tloading2">Chapitre vide.</p>');
-      const bk=$("#citContent .cit-back"); if(bk) bk.onclick=goBack;
+      // Chapitres « décès » : choix Homme / Femme, re-rendu sans recharger.
+      const isDeath=DEATH_CHAPS.includes(+n);
+      const render=()=>{
+        const fem=isDeath && defuntSexe()==="f";
+        c.innerHTML=`<button class="cit-back">${backLabel}</button>`+
+          `<h3 class="cit-title">${ft}</h3>`+
+          (isDeath?sexeToggle(n):"")+
+          (items.length?items.map((it,i)=>{
+            const key=n+"#"+i, F=fem?CIT_FEM[key]:null;
+            const ar=F?F.ar:it.ar, ph=F?F.ph:CIT_PH[key], fr=F?F.fr:frFor(n,i,it.fr);
+            return `<div class="ayah">
+            ${ar?`<div class="ar" style="font-size:1.5rem;text-align:right;margin-bottom:6px">${ar}</div>`:""}
+            ${ph?`<div class="ph">${ph}</div>`:""}
+            ${fr?`<div class="fr">${fr}</div>`:""}
+            ${it.audio?`<button class="play" data-url="${it.audio}">▶ Écouter</button>${F?'<span class="sx-audio">L\'audio est récité au masculin (lahou…) : lis le texte au féminin ci-dessus.</span>':""}`:""}
+          </div>`;}).join(""):'<p class="tloading2">Chapitre vide.</p>');
+        const bk=$("#citContent .cit-back"); if(bk) bk.onclick=goBack;
+        $$("#citContent .sx-b").forEach(b=>b.onclick=()=>{ setDefuntSexe(b.dataset.sx); render(); });
+      };
+      render();
       window.scrollTo({top:0,behavior:"smooth"});
     }catch(e){
       c.innerHTML='<button class="cit-back">← Retour</button><p class="tloading2">Erreur de chargement.</p>';
