@@ -394,6 +394,13 @@
   .cit-ch:hover{border-color:var(--green);color:var(--green)}
   .cit-back{border:none;background:var(--green-soft);color:var(--green);font:inherit;font-weight:700;font-size:13.5px;padding:8px 14px;border-radius:10px;cursor:pointer;margin-bottom:14px}
   .cit-title{font-size:19px;color:var(--ink);margin:0 0 14px;font-family:"Amiri"}
+  .cit-cat{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:1.5px solid var(--green);background:var(--green-soft);border-radius:14px;padding:14px 16px;margin-bottom:14px;font:inherit;color:var(--ink);cursor:pointer;box-shadow:var(--shadow)}
+  .cit-cat b{display:block;font-size:16px;color:var(--green)}
+  .cit-cat small{display:block;font-size:12.5px;color:var(--muted,#6b7280);margin-top:2px}
+  .cit-cat-ic{font-size:28px;line-height:1}
+  .cit-ch-star{border-color:var(--green);background:var(--green-soft)}
+  .cit-sub{display:block;font-weight:500;font-size:12.5px;color:var(--green);margin-top:3px}
+  .cit-note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;margin-bottom:14px}
   .tloading2{color:var(--muted);text-align:center;padding:24px 12px;font-size:14px}
   footer{text-align:center;color:var(--muted);font-size:12px;padding:26px 16px 0;line-height:1.6}
   footer b{color:var(--text)}
@@ -2530,12 +2537,36 @@
       renderCitList();
     }catch(e){ citLoaded=false; c.innerHTML='<p class="tloading2">Impossible de charger les chapitres. Réessaie.</p>'; }
   }
+  /* Catégorie « Lors d'un décès » : regroupe en un seul endroit les chapitres
+     de la Citadelle liés à la mort, dispersés entre le 52 et le 60 (demande
+     de Wassim, 01/11/2026 : « trop compliqué à trouver »). */
+  const DEATH_CHAPS=[55,57,59,60,58,54,52,53,56];
+  const DEATH_STAR=55; // l'invocation pour le défunt (Allâhumma-ghfir lahu…)
+  function chapByNum(n){ return (citChapters||[]).find(ch=>new RegExp("Chapitre\\s+"+n+"(\\D|$)").test(ch.title)); }
+  function renderDeathList(){
+    const c=$("#citContent");
+    const btns=DEATH_CHAPS.map(n=>{ const ch=chapByNum(n); if(!ch) return "";
+      const t=CHAP_TITLES[n]||fixTitle(ch.title);
+      const star=n===DEATH_STAR;
+      return `<button class="cit-ch${star?" cit-ch-star":""}" data-id="${ch.id}">${star?"⭐ ":""}${t}${star?'<span class="cit-sub">L\'invocation pour le défunt</span>':""}</button>`; }).join("");
+    c.innerHTML='<button class="cit-back">← Tous les chapitres</button>'+
+      '<h3 class="cit-title">🕊️ Lors d\'un décès</h3>'+
+      '<div class="cit-note"><b>Pendant ta prière</b>, tu peux invoquer pour le défunt <b>dans la prosternation</b> et <b>après le tachahhoud, avant le salut</b>. Après la prière, tu peux aussi le faire dans ta langue.</div>'+
+      '<div class="cit-list">'+btns+'</div>';
+    $("#citContent .cit-back").onclick=renderCitList;
+    $$("#citContent .cit-list .cit-ch").forEach(b=>b.onclick=()=>openChapter(b.dataset.id,b.textContent,renderDeathList));
+    window.scrollTo({top:0,behavior:"smooth"});
+  }
   function renderCitList(){
     const c=$("#citContent");
-    c.innerHTML='<div class="cit-list">'+citChapters.map(ch=>`<button class="cit-ch" data-id="${ch.id}">${fixTitle(ch.title)}</button>`).join("")+'</div>';
-    $$("#citContent .cit-ch").forEach(b=>b.onclick=()=>openChapter(b.dataset.id,b.textContent));
+    c.innerHTML='<button class="cit-cat" id="citDeath"><span class="cit-cat-ic">🕊️</span><span><b>Lors d\'un décès</b><small>Invocations pour le défunt, condoléances, enterrement</small></span></button>'+
+      '<div class="cit-list">'+citChapters.map(ch=>`<button class="cit-ch" data-id="${ch.id}">${fixTitle(ch.title)}</button>`).join("")+'</div>';
+    $("#citDeath").onclick=renderDeathList;
+    $$("#citContent .cit-list .cit-ch").forEach(b=>b.onclick=()=>openChapter(b.dataset.id,b.textContent));
   }
-  async function openChapter(id,title){
+  async function openChapter(id,title,back){
+    const goBack=back||renderCitList;
+    const backLabel=back?"← Lors d'un décès":"← Tous les chapitres";
     const c=$("#citContent");
     c.innerHTML='<p class="tloading2">Chargement…</p>';
     try{
@@ -2544,18 +2575,18 @@
       const n=(ft.match(/Chapitre\s+(\d+)/)||[])[1];
       let items=d.items||[];
       if(!items.length && CIT_MANUAL[n]) items=CIT_MANUAL[n];
-      c.innerHTML='<button class="cit-back">← Tous les chapitres</button>'+
+      c.innerHTML=`<button class="cit-back">${backLabel}</button>`+
         `<h3 class="cit-title">${ft}</h3>`+
         (items.length?items.map((it,i)=>{ const fr=frFor(n,i,it.fr); return `<div class="ayah">
           ${it.ar?`<div class="ar" style="font-size:1.5rem;text-align:right;margin-bottom:6px">${it.ar}</div>`:""}
           ${fr?`<div class="fr">${fr}</div>`:""}
           ${it.audio?`<button class="play" data-url="${it.audio}">▶ Écouter</button>`:""}
         </div>`;}).join(""):'<p class="tloading2">Chapitre vide.</p>');
-      const bk=$("#citContent .cit-back"); if(bk) bk.onclick=renderCitList;
+      const bk=$("#citContent .cit-back"); if(bk) bk.onclick=goBack;
       window.scrollTo({top:0,behavior:"smooth"});
     }catch(e){
       c.innerHTML='<button class="cit-back">← Retour</button><p class="tloading2">Erreur de chargement.</p>';
-      const bk=$("#citContent .cit-back"); if(bk) bk.onclick=renderCitList;
+      const bk=$("#citContent .cit-back"); if(bk) bk.onclick=goBack;
     }
   }
 
