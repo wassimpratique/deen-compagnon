@@ -2520,6 +2520,27 @@
     "130#0":"Gloire et louange à Allah (Soubhân Allah wa bi hamdih).",
     "28#12":"Sourate Al-Mulk (n°67, « La Royauté ») — sourate complète, recommandée avant de dormir. « Béni soit Celui dans la main de Qui est la royauté, et Il est capable de toute chose… »"
   };
+  /* Phonétique (lettres latines) des chapitres « Lors d'un décès », clé
+     "chapitre#index" comme CIT_FR_OVERRIDE. Demande de Wassim (01/11/2026) :
+     il ne lit pas l'arabe et veut réciter en arabe, pas en français.
+     Même convention que le reste de l'app : ou = son « ou », â/î/oû = voyelles
+     longues, ' = coup de gorge ('ayn), kh/gh/th/dh comme ailleurs. */
+  const CIT_PH={
+    "55#0":"Allâhoumma-ghfir lahou, warhamhou, wa 'âfihi, wa'fou 'anhou, wa akrim nouzoulahou, wa wassi' moudkhalahou, waghsilhou bil-mâ'i wath-thalji wal-barad, wa naqqihi mina-l-khatâyâ kamâ naqqayta-th-thawba-l-abyada mina-d-danas, wa abdilhou dâran khayran min dârihi, wa ahlan khayran min ahlihi, wa zawjan khayran min zawjihi, wa adkhilhou-l-jannah, wa a'idhhou min 'adhâbi-l-qabri wa 'adhâbi-n-nâr.<br><small>Pour une femme : remplacer -hou / -hi par -hâ (lahâ, warhamhâ, wa 'âfihâ…).</small>",
+    "55#1":"Allâhoumma-ghfir li-hayyinâ, wa mayyitinâ, wa shâhidinâ, wa ghâ'ibinâ, wa saghîrinâ, wa kabîrinâ, wa dhakarinâ, wa ounthânâ. Allâhoumma man ahyaytahou minnâ fa-ahyihi 'ala-l-islâm, wa man tawaffaytahou minnâ fa-tawaffahou 'ala-l-îmân. Allâhoumma lâ tahrimnâ ajrahou, wa lâ toudillanâ ba'dahou.",
+    "55#2":"Allâhoumma inna foulâna-bna foulânin fî dhimmatika, wa habli jiwârika, fa-qihi min fitnati-l-qabri wa 'adhâbi-n-nâr, wa anta ahlou-l-wafâ'i wa-l-haqq, fa-ghfir lahou warhamhou, innaka anta-l-Ghafoûrou-r-Rahîm.",
+    "55#3":"Allâhoumma 'abdouka wa-bnou amatika, ihtâja ilâ rahmatika, wa anta ghaniyyoun 'an 'adhâbihi, in kâna mouhsinan fa-zid fî hasanâtihi, wa in kâna mousî'an fa-tajâwaz 'anhou.",
+    "57#0":"Inna lillâhi mâ akhadha, wa lahou mâ a'tâ, wa koullou shay'in 'indahou bi-ajalin mousammâ, fal-tasbir wal-tahtasib.",
+    "57#1":"A'dhama-llâhou ajraka, wa ahsana 'azâ'aka, wa ghafara li-mayyitika.",
+    "59#0":"Allâhoumma-ghfir lahou, Allâhoumma thabbit-hou.",
+    "60#0":"As-salâmou 'alaykoum ahla-d-diyâri mina-l-mou'minîna wa-l-mouslimîn, wa innâ in shâ'a-llâhou bikoum lâhiqoûn, nas'alou-llâha lanâ wa lakoumou-l-'âfiyah.",
+    "58#0":"Bismi-llâhi, wa 'alâ sounnati rasoûli-llâh.",
+    "54#0":"Allâhoumma-ghfir li-foulânin (son prénom), warfa' darajatahou fi-l-mahdiyyîn, wakhloufhou fî 'aqibihi fi-l-ghâbirîn, waghfir lanâ wa lahou yâ Rabba-l-'âlamîn, wafsah lahou fî qabrihi wa nawwir lahou fîhi.",
+    "52#0":"Lâ ilâha illa-llâh.",
+    "53#0":"Innâ lillâhi wa innâ ilayhi râji'oûn. Allâhoumma'journi fî mousîbatî, wa akhlif lî khayran minhâ.",
+    "56#0":"Allâhoumma a'idhhou min 'adhâbi-l-qabr. Allâhoumma-j'alhou faratan wa dhoukhran li-wâlidayhi, wa shafî'an moujâban. Allâhoumma thaqqil bihi mawâzînahoumâ, wa a'dhim bihi oujoûrahoumâ, wa alhiqhou bi-sâlihi-l-mou'minîn, waj'alhou fî kafâlati Ibrâhîm, wa qihi bi-rahmatika 'adhâba-l-jahîm, wa abdilhou dâran khayran min dârihi, wa ahlan khayran min ahlihi. Allâhoumma-ghfir li-aslâfinâ, wa afrâtinâ, wa man sabaqanâ bil-îmân.",
+    "56#1":"Allâhoumma-j'alhou lanâ faratan, wa salafan, wa ajran."
+  };
   function frFor(n,i,fr){ return (fr&&fr.trim())?fr:(CIT_FR_OVERRIDE[n+"#"+i]||""); }
 
   // Chapitres descriptifs (sans du'a à réciter) que le parseur renvoie vides
@@ -2579,6 +2600,7 @@
         `<h3 class="cit-title">${ft}</h3>`+
         (items.length?items.map((it,i)=>{ const fr=frFor(n,i,it.fr); return `<div class="ayah">
           ${it.ar?`<div class="ar" style="font-size:1.5rem;text-align:right;margin-bottom:6px">${it.ar}</div>`:""}
+          ${CIT_PH[n+"#"+i]?`<div class="ph">${CIT_PH[n+"#"+i]}</div>`:""}
           ${fr?`<div class="fr">${fr}</div>`:""}
           ${it.audio?`<button class="play" data-url="${it.audio}">▶ Écouter</button>`:""}
         </div>`;}).join(""):'<p class="tloading2">Chapitre vide.</p>');
