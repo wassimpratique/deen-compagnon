@@ -400,6 +400,11 @@
   .cit-cat-ic{font-size:28px;line-height:1}
   .cit-ch-star{border-color:var(--green);background:var(--green-soft)}
   .cit-sub{display:block;font-weight:500;font-size:12.5px;color:var(--green);margin-top:3px}
+  .cit-short{background:var(--green-soft);border:1.5px solid var(--green);border-radius:14px;padding:14px 16px;margin:0 0 14px}
+  .cit-short .ph{color:var(--gold);font-weight:700;margin:2px 0 4px;direction:ltr}
+  .cit-short .fr{font-size:14.5px}
+  .cit-tag{display:inline-block;font-size:13px;font-weight:700;color:var(--green);background:var(--card);border:1px solid var(--green);border-radius:999px;padding:4px 10px;margin-bottom:8px}
+  .cit-hint{font-size:12.5px;color:var(--muted,#6b7280);margin-top:6px;line-height:1.45}
   .sx-tg{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 14px;font-size:14px;font-weight:600;color:var(--ink)}
   .sx-b{border:1.5px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
   .sx-b.on{border-color:var(--green);background:var(--green);color:#fff}
@@ -2581,6 +2586,19 @@
       `<button class="sx-b${s==="h"?" on":""}" data-sx="h">${lh}</button>`+
       `<button class="sx-b${s==="f"?" on":""}" data-sx="f">${lf}</button></div>`;
   }
+  /* Version COURTE (4 mots) pour la prosternation — demande de Wassim
+     (01/11/2026) : la version longue (55#0) se fait en du'a après la prière,
+     la courte = début de la même invocation (Muslim 963), facile à retenir. */
+  function shortDuaCard(){
+    const f=defuntSexe()==="f";
+    return `<div class="cit-short">
+      <div class="cit-tag">🙇 En prosternation — version courte</div>
+      <div class="ar" style="font-size:1.6rem;text-align:right;margin:4px 0 6px">${f?"اللَّهُمَّ اغْفِرْ لَهَا وَارْحَمْهَا":"اللَّهُمَّ اغْفِرْ لَهُ وَارْحَمْهُ"}</div>
+      <div class="ph" style="font-size:16px">${f?"Allâhoumma-ghfir lahâ warhamhâ":"Allâhoumma-ghfir lahou warhamhou"}</div>
+      <div class="fr">« Ô Allah, pardonne-lui et fais-lui miséricorde. »</div>
+      <div class="cit-hint">Après « Subhâna rabbiya-l-a'lâ », répète-la autant que tu veux. La version longue ci-dessous se fait en du'a, après la prière.</div>
+    </div>`;
+  }
   function frFor(n,i,fr){ return (fr&&fr.trim())?fr:(CIT_FR_OVERRIDE[n+"#"+i]||""); }
 
   // Chapitres descriptifs (sans du'a à réciter) que le parseur renvoie vides
@@ -2614,6 +2632,7 @@
       '<h3 class="cit-title">🕊️ Lors d\'un décès</h3>'+
       '<div class="cit-note"><b>Pendant ta prière</b>, tu peux invoquer pour le défunt <b>dans la prosternation</b> et <b>après le tachahhoud, avant le salut</b>. Après la prière, tu peux aussi le faire dans ta langue.</div>'+
       sexeToggle(0)+
+      shortDuaCard()+
       '<div class="cit-list">'+btns+'</div>';
     $("#citContent .cit-back").onclick=renderCitList;
     $$("#citContent .sx-b").forEach(b=>b.onclick=()=>{ setDefuntSexe(b.dataset.sx); renderDeathList(); });
@@ -2645,10 +2664,12 @@
         c.innerHTML=`<button class="cit-back">${backLabel}</button>`+
           `<h3 class="cit-title">${ft}</h3>`+
           (isDeath?sexeToggle(n):"")+
+          (+n===DEATH_STAR?shortDuaCard():"")+
           (items.length?items.map((it,i)=>{
             const key=n+"#"+i, F=fem?CIT_FEM[key]:null;
             const ar=F?F.ar:it.ar, ph=F?F.ph:CIT_PH[key], fr=F?F.fr:frFor(n,i,it.fr);
             return `<div class="ayah">
+            ${key==="55#0"?'<div class="cit-tag">🤲 Version longue — en du\'a, après la prière</div>':""}
             ${ar?`<div class="ar" style="font-size:1.5rem;text-align:right;margin-bottom:6px">${ar}</div>`:""}
             ${ph?`<div class="ph">${ph}</div>`:""}
             ${fr?`<div class="fr">${fr}</div>`:""}
