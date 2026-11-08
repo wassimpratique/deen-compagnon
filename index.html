@@ -1904,6 +1904,12 @@
      fr:"Gloire et louange à Allah.",
      src:"« Celui qui la dit cent fois dans la journée, ses péchés sont effacés, seraient-ils comme l'écume de la mer » — Al-Bukhârî et Muslim."},
 
+    {g:"Dans la journée", t:"Tâj adh-dhikr — Lâ ilâha illa-llâhou wahdahou", n:100,
+     ar:"لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ",
+     ph:"Lâ ilâha illa-llâhou wahdahou lâ sharîka lah, lahou-l-moulkou wa lahou-l-hamdou, wa houwa 'alâ koulli shay'in qadîr",
+     fr:"Nulle divinité sauf Allah, Seul, sans associé. À Lui la royauté, à Lui la louange, et Il est capable de toute chose.",
+     src:"« Celui qui la dit cent fois dans une journée a la récompense de dix esclaves affranchis ; cent bonnes actions lui sont inscrites, cent péchés lui sont effacés, et elle le protège du diable ce jour-là jusqu'au soir » — Al-Bukhârî (n° 3293), rapporté aussi par Muslim. La Citadelle la place parmi les adhkâr du matin (chapitre 27)."},
+
     {g:"Dans la journée", t:"Lâ hawla wa lâ quwwata illâ billâh", n:0,
      ar:"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللهِ",
      ph:"Lâ hawla wa lâ quwwata illâ billâh",
@@ -2534,7 +2540,44 @@
      il ne lit pas l'arabe et veut réciter en arabe, pas en français.
      Même convention que le reste de l'app : ou = son « ou », â/î/oû = voyelles
      longues, ' = coup de gorge ('ayn), kh/gh/th/dh comme ailleurs. */
+  /* Arabe corrigé, clé "chapitre#index". Bloc 27#0 : le site source colle le récit du
+     hadith d'Anas (à ne PAS réciter) devant Âyat al-Kursî. 27#8/9/12/13 : la consigne
+     « trois / sept fois » est écrite en arabe à la fin, comme si elle faisait partie de
+     l'invocation. Le nombre reste indiqué en phonétique et en français. */
+  const CIT_AR={
+    "27#0":"أَعُوذُ بِاللهِ مِنَ الشَّيطَانِ الرَّجِيمِ اللهُ لاَ إِلَهَ إِلاَّ هُوَ الْحَيُّ الْقَيُّومُ لاَ تَأْخُذُهُ سِنَةٌ وَلاَ نَوْمٌ لَّهُ مَا فِي السَّمَوَاتِ وَمَا فِي الأَرْضِ مَن ذَا الَّذِي يَشْفَعُ عِنْدَهُ إِلاَّ بِإِذْنِهِ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ وَلاَ يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلاَّ بِمَا شَاء وَسِعَ كُرْسِيُّهُ السَّمَوَاتِ وَالْأَرْضَ وَلاَ يَؤُودُهُ حِفْظُهُمَا وَهُوَ الْعَلِيُّ الْعَظِيمُ",
+    "27#8":"اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إلَهَ إلاَّ أنْتَ، اللَّهُمَّ إنِّي أَعُوذُ بِكَ مِنَ الكُفْرِ وَالفَقْرِ، وأَعُوذُ بِكَ مِنْ عَذَابِ القَبْرِ، لا إلَهَ إلاَّ أنْتَ",
+    "27#9":"حَسْبِيَ اللهُ لاَ إلَهَ إلاَّ هُوَ عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ العَرْشِ العَظِيمِ",
+    "27#12":"بِسْمِ اللهِ الَّذِي لا يَضُرُّ مَعَ اسْمِهِ شَيءٌ في الأرْضِ وَلَا فِي السَّمَاءِ وهُوَ السَّمِيعُ العَلِيْمُ",
+    "27#13":"رَضِيْتُ بِاللهِ رَبًّا، وبالإسْلامِ دِيْناً، وبِمُحَمَّدٍ نَبيًّا",
+  };
   const CIT_PH={
+    /* Chapitre 27 (matin et soir), ajouté le 08/11/2026 à la demande de Wassim. */
+    "27#0":"A'oûdhou billâhi mina-sh-shaytâni-r-rajîm. Allâhou lâ ilâha illâ houwa-l-Hayyou-l-Qayyoûm, lâ ta'khoudhouhou sinatoun wa lâ nawm, lahou mâ fi-s-samâwâti wa mâ fi-l-ard, man dha-lladhî yashfa'ou 'indahou illâ bi-idhnih, ya'lamou mâ bayna aydîhim wa mâ khalfahoum, wa lâ youhîtoûna bi-shay'in min 'ilmihi illâ bimâ shâ', wasi'a koursiyyouhou-s-samâwâti wa-l-ard, wa lâ ya'oûdouhou hifdhouhoumâ, wa houwa-l-'Aliyyou-l-'Adhîm.",
+    "27#1":"Qoul houwa-llâhou ahad. Allâhou-s-samad. Lam yalid wa lam yoûlad. Wa lam yakoun lahou koufouwan ahad. — Qoul a'oûdhou bi-rabbi-l-falaq. Min sharri mâ khalaq. Wa min sharri ghâsiqin idhâ waqab. Wa min sharri-n-naffâthâti fi-l-'ouqad. Wa min sharri hâsidin idhâ hasad. — Qoul a'oûdhou bi-rabbi-n-nâs. Maliki-n-nâs. Ilâhi-n-nâs. Min sharri-l-waswâsi-l-khannâs. Alladhî youwaswisou fî soudoûri-n-nâs. Mina-l-jinnati wa-n-nâs.",
+    "27#2":"Asbahnâ wa asbaha-l-moulkou lillâh (le soir : Amsaynâ wa amsa-l-moulkou lillâh), wa-l-hamdou lillâh, lâ ilâha illa-llâhou wahdahou lâ sharîka lah, lahou-l-moulkou wa lahou-l-hamdou, wa houwa 'alâ koulli shay'in qadîr. Rabbi as'alouka khayra mâ fî hâdha-l-yawmi wa khayra mâ ba'dah, wa a'oûdhou bika min sharri mâ fî hâdha-l-yawmi wa sharri mâ ba'dah (le soir : khayra mâ fî hâdhihi-l-laylati wa khayra mâ ba'dahâ, wa a'oûdhou bika min sharri mâ fî hâdhihi-l-laylati wa sharri mâ ba'dahâ). Rabbi a'oûdhou bika mina-l-kasali wa soû'i-l-kibar. Rabbi a'oûdhou bika min 'adhâbin fi-n-nâri wa 'adhâbin fi-l-qabr.",
+    "27#3":"Allâhoumma bika asbahnâ, wa bika amsaynâ, wa bika nahyâ, wa bika namoûtou, wa ilayka-n-noushoûr.",
+    "27#4":"Allâhoumma bika amsaynâ, wa bika asbahnâ, wa bika nahyâ, wa bika namoûtou, wa ilayka-l-masîr.",
+    "27#5":"Allâhoumma anta rabbî, lâ ilâha illâ ant, khalaqtanî wa anâ 'abdouk, wa anâ 'alâ 'ahdika wa wa'dika mastata't, a'oûdhou bika min sharri mâ sana't, aboû'ou laka bi-ni'matika 'alayya, wa aboû'ou bi-dhanbî, faghfir lî, fa-innahou lâ yaghfirou-dh-dhounoûba illâ ant.",
+    "27#6":"Allâhoumma innî asbahtou (le soir : amsaytou) oush-hidouka, wa oush-hidou hamalata 'arshika, wa malâ'ikataka, wa jamî'a khalqika, annaka anta-llâhou lâ ilâha illâ anta, wahdaka lâ sharîka lak, wa anna Mouhammadan 'abdouka wa rasoûlouk. (×4)",
+    "27#7":"Allâhoumma mâ asbaha (le soir : amsâ) bî min ni'matin, aw bi-ahadin min khalqika, fa-minka wahdaka lâ sharîka lak, fa-laka-l-hamdou wa laka-sh-shoukr.",
+    "27#8":"Allâhoumma 'âfinî fî badanî, Allâhoumma 'âfinî fî sam'î, Allâhoumma 'âfinî fî basarî, lâ ilâha illâ ant. Allâhoumma innî a'oûdhou bika mina-l-koufri wa-l-faqr, wa a'oûdhou bika min 'adhâbi-l-qabr, lâ ilâha illâ ant. (×3)",
+    "27#9":"Hasbiya-llâhou lâ ilâha illâ houwa, 'alayhi tawakkaltou, wa houwa rabbou-l-'arshi-l-'adhîm. (×7)",
+    "27#10":"Allâhoumma innî as'alouka-l-'afwa wa-l-'âfiyata fi-d-dounyâ wa-l-âkhirah. Allâhoumma innî as'alouka-l-'afwa wa-l-'âfiyata fî dînî wa dounyâya, wa ahlî, wa mâlî. Allâhoumma-stour 'awrâtî, wa âmin raw'âtî. Allâhoumma-hfadhnî min bayni yadayya, wa min khalfî, wa 'an yamînî, wa 'an shimâlî, wa min fawqî, wa a'oûdhou bi-'adhamatika an oughtâla min tahtî.",
+    "27#11":"Allâhoumma 'âlima-l-ghaybi wa-sh-shahâdah, fâtira-s-samâwâti wa-l-ard, rabba koulli shay'in wa malîkah, ash-hadou an lâ ilâha illâ ant, a'oûdhou bika min sharri nafsî, wa min sharri-sh-shaytâni wa shirkih, wa an aqtarifa 'alâ nafsî soû'an, aw ajourrahou ilâ mouslim.",
+    "27#12":"Bismi-llâhi-lladhî lâ yadourrou ma'a-smihi shay'oun fi-l-ardi wa lâ fi-s-samâ', wa houwa-s-Samî'ou-l-'Alîm. (×3)",
+    "27#13":"Radîtou bi-llâhi rabban, wa bi-l-islâmi dînan, wa bi-Mouhammadin nabiyyan. (×3)",
+    "27#14":"Yâ Hayyou yâ Qayyoûm, bi-rahmatika astaghîth, aslih lî sha'nî koullah, wa lâ takilnî ilâ nafsî tarfata 'ayn.",
+    "27#15":"Asbahnâ wa asbaha-l-moulkou lillâhi rabbi-l-'âlamîn (le soir : Amsaynâ wa amsa-l-moulkou lillâhi rabbi-l-'âlamîn). Allâhoumma innî as'alouka khayra hâdha-l-yawm : fathahou, wa nasrahou, wa noûrahou, wa barakatahou, wa houdâh, wa a'oûdhou bika min sharri mâ fîhi wa sharri mâ ba'dah. (Le soir : khayra hâdhihi-l-laylah : fathahâ, wa nasrahâ, wa noûrahâ, wa barakatahâ, wa houdâhâ, wa a'oûdhou bika min sharri mâ fîhâ wa sharri mâ ba'dahâ.)",
+    "27#16":"Asbahnâ (le soir : Amsaynâ) 'alâ fitrati-l-islâm, wa 'alâ kalimati-l-ikhlâs, wa 'alâ dîni nabiyyinâ Mouhammadin ﷺ, wa 'alâ millati abînâ Ibrâhîma, hanîfan mouslimâ, wa mâ kâna mina-l-moushrikîn.",
+    "27#17":"Soubhâna-llâhi wa bihamdih. (×100)",
+    "27#18":"Lâ ilâha illa-llâhou wahdahou lâ sharîka lah, lahou-l-moulkou wa lahou-l-hamdou, wa houwa 'alâ koulli shay'in qadîr. (×10)",
+    "27#19":"Lâ ilâha illa-llâhou wahdahou lâ sharîka lah, lahou-l-moulkou wa lahou-l-hamdou, wa houwa 'alâ koulli shay'in qadîr. (×100)",
+    "27#20":"Soubhâna-llâhi wa bihamdih, 'adada khalqih, wa ridâ nafsih, wa zinata 'arshih, wa midâda kalimâtih. (×3, le matin)",
+    "27#21":"Allâhoumma innî as'alouka 'ilman nâfi'â, wa rizqan tayyibâ, wa 'amalan moutaqabbalâ. (le matin)",
+    "27#22":"Astaghfirou-llâha wa atoûbou ilayh. (×100 dans la journée)",
+    "27#23":"A'oûdhou bi-kalimâti-llâhi-t-tâmmâti min sharri mâ khalaq. (×3, le soir)",
+    "27#24":"Allâhoumma salli wa sallim 'alâ nabiyyinâ Mouhammad. (×10)",
     "55#0":"Allâhoumma-ghfir lahou, warhamhou, wa 'âfihi, wa'fou 'anhou, wa akrim nouzoulahou, wa wassi' moudkhalahou, waghsilhou bil-mâ'i wath-thalji wal-barad, wa naqqihi mina-l-khatâyâ kamâ naqqayta-th-thawba-l-abyada mina-d-danas, wa abdilhou dâran khayran min dârihi, wa ahlan khayran min ahlihi, wa zawjan khayran min zawjihi, wa adkhilhou-l-jannah, wa a'idhhou min 'adhâbi-l-qabri wa 'adhâbi-n-nâr.",
     "55#1":"Allâhoumma-ghfir li-hayyinâ, wa mayyitinâ, wa shâhidinâ, wa ghâ'ibinâ, wa saghîrinâ, wa kabîrinâ, wa dhakarinâ, wa ounthânâ. Allâhoumma man ahyaytahou minnâ fa-ahyihi 'ala-l-islâm, wa man tawaffaytahou minnâ fa-tawaffahou 'ala-l-îmân. Allâhoumma lâ tahrimnâ ajrahou, wa lâ toudillanâ ba'dahou.",
     "55#2":"Allâhoumma inna foulâna-bna foulânin fî dhimmatika, wa habli jiwârika, fa-qihi min fitnati-l-qabri wa 'adhâbi-n-nâr, wa anta ahlou-l-wafâ'i wa-l-haqq, fa-ghfir lahou warhamhou, innaka anta-l-Ghafoûrou-r-Rahîm.",
@@ -2667,7 +2710,7 @@
           (+n===DEATH_STAR?shortDuaCard():"")+
           (items.length?items.map((it,i)=>{
             const key=n+"#"+i, F=fem?CIT_FEM[key]:null;
-            const ar=F?F.ar:it.ar, ph=F?F.ph:CIT_PH[key], fr=F?F.fr:frFor(n,i,it.fr);
+            const ar=F?F.ar:(CIT_AR[key]||it.ar), ph=F?F.ph:CIT_PH[key], fr=F?F.fr:frFor(n,i,it.fr);
             return `<div class="ayah">
             ${key==="55#0"?'<div class="cit-tag">🤲 Version longue — en du\'a, après la prière</div>':""}
             ${ar?`<div class="ar" style="font-size:1.5rem;text-align:right;margin-bottom:6px">${ar}</div>`:""}
