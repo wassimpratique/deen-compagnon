@@ -326,6 +326,10 @@
   function verifier() {
     var AppUpdate = plugin();
     if (!AppUpdate) return;                       /* pas dans l'app native */
+    /* Sur iPhone, l'App Store met les applis à jour tout seul, et cette barre
+       renverrait vers le Play Store : on ne l'affiche que sur Android. */
+    if (window.Capacitor && window.Capacitor.getPlatform &&
+        window.Capacitor.getPlatform() !== "android") return;
     AppUpdate.getAppUpdateInfo().then(function (info) {
       if (!info || info.updateAvailability !== DISPO) return;
       /* Plus de test sur flexibleUpdateAllowed : on n'utilise plus le mode

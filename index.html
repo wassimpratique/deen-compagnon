@@ -4013,6 +4013,8 @@
   var alarmeBarreVue = false;
   async function verifierAlarmesExactes(){
     if(!isNative || alarmeBarreVue) return;
+    /* « Alarmes et rappels » n'existe que sur Android : sur iPhone, rien à vérifier. */
+    if(window.Capacitor.getPlatform && window.Capacitor.getPlatform() !== "android") return;
     const LN = window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
     if(!LN || typeof LN.checkExactNotificationSetting !== "function") return;
     try{
@@ -4079,6 +4081,7 @@
      il faut REPROGRAMMER — les alarmes posées en mode inexact le restent. */
   document.addEventListener("visibilitychange", async function(){
     if(document.visibilityState !== "visible" || !isNative) return;
+    if(window.Capacitor.getPlatform && window.Capacitor.getPlatform() !== "android") return;
     const LN = window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
     if(!LN || typeof LN.checkExactNotificationSetting !== "function") return;
     try{
