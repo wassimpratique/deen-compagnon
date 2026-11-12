@@ -57,7 +57,7 @@
   }
 }
 </script>
-<!-- PWA : installable sur l'écran d'accueil (iOS comme Android), sans store -->
+<!-- PWA : installable sur l'écran d'accueil ; appli aussi sur Google Play et l'App Store -->
 <link rel="manifest" href="/manifest.json">
 <meta name="theme-color" content="#0E2A24">
 <link rel="icon" href="/icons/icon-192.png" sizes="192x192" type="image/png">
@@ -4385,42 +4385,15 @@
     })();
   </script>
   <!-- /web-only:appshell -->
-  <!-- web-only:iosinstall - bandeau "Installer sur iPhone".
-       Apple n'affiche jamais de bouton d'installation pour une PWA : on
-       explique le geste Partager > Sur l'ecran d'accueil aux visiteurs iOS
-       qui ne sont pas deja en mode app. Ferme = masque 7 jours (localStorage).
-       Retire du build natif par sync-www.py (aucun sens dans l'APK).
-       Debug : ?ios=1 force l'affichage sur n'importe quel appareil. -->
+  <!-- web-only:iosinstall - bandeau "Installer l'application" (mobile).
+       Depuis le 12/11/2026 l'appli existe sur les DEUX stores :
+         - iPhone / iPad -> lien App Store
+         - Android       -> lien Google Play
+         - ordinateur    -> installation PWA en un geste si possible, sinon Google Play
+       Ferme = masque 7 jours (localStorage). Jamais montre a quelqu'un qui est
+       deja dans l'appli. Retire du build natif par sync-www.py.
+       Debug : ?ios=1 force la version iPhone, ?adr=1 la version Android. -->
   <style>
-    .ios-sheet{position:fixed;left:0;right:0;bottom:0;z-index:9999;padding:18px 18px calc(18px + env(safe-area-inset-bottom));
-      background:linear-gradient(160deg,var(--ink),var(--ink-2));color:#fff;border-radius:22px 22px 0 0;
-      box-shadow:0 -12px 40px rgba(14,42,36,.35);font-family:"Inter",system-ui,sans-serif;
-      transform:translateY(110%);transition:transform .45s cubic-bezier(.2,.8,.2,1)}
-    .ios-sheet.on{transform:none}
-    .ios-sheet .x{position:absolute;top:10px;right:12px;width:34px;height:34px;border:0;border-radius:50%;
-      background:rgba(255,255,255,.12);color:#fff;font-size:20px;line-height:34px;text-align:center;padding:0}
-    .ios-head{display:flex;align-items:center;gap:14px;margin-right:36px}
-    .ios-head img{width:54px;height:54px;border-radius:13px;box-shadow:0 4px 14px rgba(0,0,0,.35);flex:none}
-    .ios-head b{display:block;font-size:17px;line-height:1.25}
-    .ios-head span{display:block;font-size:13px;color:rgba(255,255,255,.72);margin-top:3px}
-    .ios-steps{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
-    .ios-steps li{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.12);
-      border-radius:14px;padding:11px 13px;font-size:15px;line-height:1.35}
-    .ios-steps .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--gold);color:var(--ink);font-weight:700;
-      font-size:14px;display:grid;place-items:center}
-    .ios-steps svg{flex:none;width:26px;height:26px;stroke:#fff;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-    .ios-steps i{font-style:normal;color:var(--gold);font-weight:600}
-    .ios-ok{margin-top:14px;width:100%;border:0;border-radius:14px;padding:13px;font:600 15px "Inter",system-ui,sans-serif;
-      background:var(--gold);color:var(--ink)}
-    .ios-hint{margin:10px 0 0;font-size:12px;color:rgba(255,255,255,.55);text-align:center}
-
-    /* --- Bandeau d'installation ANDROID / ordinateur ---
-       Jusqu'au 15/09/2026 le site n'offrait AUCUN chemin vers l'app aux
-       visiteurs Android : le bandeau ci-dessus est reserve a iOS et il n'y
-       avait aucun lien Play Store nulle part. Un visiteur Android ne pouvait
-       donc pas savoir que l'application existe. C'est ce que repare ce bloc.
-       Volontairement plus discret que la feuille iOS : sur Android on ne doit
-       rien expliquer, juste proposer. */
     .adr-bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:9998;
       display:flex;align-items:center;gap:12px;
       padding:12px 14px calc(12px + env(safe-area-inset-bottom));
@@ -4440,117 +4413,71 @@
       box-shadow:0 2px 8px rgba(0,0,0,.35)}
     @media (max-width:380px){ .adr-txt span{display:none} }
   </style>
-  <div class="ios-sheet" id="iosSheet" role="dialog" aria-label="Installer l'application" hidden>
-    <button class="x" type="button" aria-label="Fermer" data-ios-close>&times;</button>
-    <div class="ios-head">
-      <img src="/icons/icon-180.png" alt="">
-      <div><b>Installe Deen Compagnon sur ton iPhone</b>
-      <span>Gratuit, sans App Store. Elle s'ouvre comme une vraie appli, depuis ton écran d'accueil.</span></div>
-    </div>
-    <ol class="ios-steps">
-      <li><span class="n">1</span>
-        <svg viewBox="0 0 24 24"><path d="M12 3v12"/><path d="M8 7l4-4 4 4"/><path d="M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7"/></svg>
-        <span>Appuie sur <i>Partager</i>, <span id="iosWhere">en bas au milieu de Safari</span></span></li>
-      <li><span class="n">2</span>
-        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>
-        <span>Descends et choisis <i>Sur l'écran d'accueil</i>, puis <i>Ajouter</i></span></li>
-    </ol>
-    <button class="ios-ok" type="button" data-ios-close>J'ai compris</button>
-    <p class="ios-hint">Sur Android, utilise le bouton « Installer l'app » ou Google Play.</p>
-  </div>
-
   <div class="adr-bar" id="adrBar" role="dialog" aria-label="Installer l'application" hidden>
     <button class="adr-x" type="button" aria-label="Fermer" data-adr-close>&times;</button>
     <img src="/icons/icon-180.png" alt="">
     <div class="adr-txt">
-      <b>Deen Compagnon sur ton téléphone</b>
-      <span id="adrSub">Gratuit — s'ouvre comme une vraie appli</span>
+      <b id="adrTitre">Deen Compagnon sur ton téléphone</b>
+      <span id="adrSub">Gratuite et sans publicité, sur Google Play</span>
     </div>
-    <a class="adr-cta" id="adrCta" href="https://play.google.com/store/apps/details?id=fr.webcraftwr.deencompagnon" target="_blank" rel="noopener">Installer</a>
+    <a class="adr-cta" id="adrCta" href="https://play.google.com/store/apps/details?id=fr.webcraftwr.deencompagnon" target="_blank" rel="noopener">Google Play</a>
   </div>
   <script>
     (function () {
-      var KEY = "iosInstallHide", JOURS = 7;
+      var FICHE_PLAY = "https://play.google.com/store/apps/details?id=fr.webcraftwr.deencompagnon";
+      var FICHE_APPLE = "https://apps.apple.com/fr/app/id6832299293";
+      var KEY = "storeBarHide", JOURS = 7;
+      var q = location.search;
+      var forceIOS = /[?&]ios=1/.test(q), forceAdr = /[?&]adr=1/.test(q), force = forceIOS || forceAdr;
       var ua = navigator.userAgent || "";
-      var force = /[?&]ios=1/.test(location.search);
-      var iOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
-      var installe = false;
-      try {
-        installe = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)
-                || window.navigator.standalone === true;
-      } catch (e) {}
-      if (!force && (!iOS || installe)) return;
-      try { if (!force && Number(localStorage.getItem(KEY) || 0) > Date.now()) return; } catch (e) {}
-      var sheet = document.getElementById("iosSheet");
-      if (!sheet) return;
-      if (/CriOS|FxiOS|EdgiOS/.test(ua)) {
-        var w = document.getElementById("iosWhere");
-        if (w) w.textContent = "dans la barre de ton navigateur";
-      }
-      function fermer() {
-        sheet.classList.remove("on");
-        try { localStorage.setItem(KEY, String(Date.now() + JOURS * 864e5)); } catch (e) {}
-        setTimeout(function () { sheet.hidden = true; }, 500);
-      }
-      var btns = sheet.querySelectorAll("[data-ios-close]");
-      for (var i = 0; i < btns.length; i++) btns[i].addEventListener("click", fermer);
-      // On attend que l'ecran "Lieu des horaires" du 1er lancement soit ferme :
-      // deux fenetres l'une sur l'autre, c'est illisible.
-      function montrer() {
-        var lieu = document.getElementById("pgLieu");
-        if (lieu && lieu.classList.contains("show")) { setTimeout(montrer, 800); return; }
-        sheet.hidden = false;
-        requestAnimationFrame(function () { sheet.classList.add("on"); });
-      }
-      setTimeout(montrer, 1800);
-    })();
-  </script>
-
-  <script>
-    /* Bandeau d'installation ANDROID / ordinateur.
-       Deux chemins, dans cet ordre de preference :
-         1. beforeinstallprompt -> installation PWA en un geste, sans quitter le site.
-            C'est le meilleur parcours : pas de detour par le Play Store.
-         2. a defaut (navigateur sans support, ou prompt deja consomme) -> lien Play Store.
-       Le lien Play Store est deja dans le HTML : si rien ne marche, le bouton reste
-       utile. On ne montre jamais rien a quelqu'un qui a deja l'app.
-       Debug : ?adr=1 force l'affichage. */
-    (function () {
-      var KEY = "adrInstallHide", JOURS = 7, force = /[?&]adr=1/.test(location.search);
-      var ua = navigator.userAgent || "";
-      var iOS = /iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var iOS = forceIOS || (!forceAdr && (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)));
+      var android = forceAdr || (!forceIOS && /Android/i.test(ua));
       var installe = false;
       try {
         installe = (window.matchMedia && window.matchMedia("(display-mode: standalone)").matches)
                 || window.navigator.standalone === true
-                || document.referrer.indexOf("android-app://") === 0;   // ouvert depuis l'app
+                || document.referrer.indexOf("android-app://") === 0;   // ouvert depuis l'appli
       } catch (e) {}
-      if (!force && (iOS || installe)) return;                          // iOS a sa propre feuille
+      if (!force && installe) return;
       try { if (!force && Number(localStorage.getItem(KEY) || 0) > Date.now()) return; } catch (e) {}
 
       var bar = document.getElementById("adrBar");
       var cta = document.getElementById("adrCta");
       var sub = document.getElementById("adrSub");
+      var titre = document.getElementById("adrTitre");
       if (!bar || !cta) return;
-      var prompt_ = null;
 
-      window.addEventListener("beforeinstallprompt", function (e) {
-        e.preventDefault();                       // sinon Chrome affiche sa propre invite
-        prompt_ = e;
-        sub.textContent = "Gratuit — installation en un geste";
-      });
-
-      cta.addEventListener("click", function (e) {
-        if (!prompt_) return;                     // pas de prompt : on laisse le lien Play Store faire son travail
-        e.preventDefault();
-        prompt_.prompt();
-        prompt_.userChoice.then(function (r) {
-          if (r && r.outcome === "accepted") fermer();
-          prompt_ = null;
-        }).catch(function () {});
-      });
-
-      window.addEventListener("appinstalled", function () { fermer(); });
+      if (iOS) {
+        titre.textContent = "Enfin disponible sur iPhone !";
+        sub.textContent = "Deen Compagnon, gratuite et sans publicité";
+        cta.textContent = "App Store";
+        cta.href = FICHE_APPLE;
+      } else if (android) {
+        titre.textContent = "Deen Compagnon sur ton téléphone";
+        sub.textContent = "Gratuite et sans publicité, sur Google Play";
+        cta.textContent = "Google Play";
+        cta.href = FICHE_PLAY;
+      } else {
+        /* Ordinateur : installation PWA en un geste si le navigateur le permet,
+           sinon le lien Google Play reste en place. */
+        var prompt_ = null;
+        window.addEventListener("beforeinstallprompt", function (e) {
+          e.preventDefault();                     // sinon Chrome affiche sa propre invite
+          prompt_ = e;
+          sub.textContent = "Gratuit — installation en un geste";
+          cta.textContent = "Installer";
+        });
+        cta.addEventListener("click", function (e) {
+          if (!prompt_) return;
+          e.preventDefault();
+          prompt_.prompt();
+          prompt_.userChoice.then(function (r) {
+            if (r && r.outcome === "accepted") fermer();
+            prompt_ = null;
+          }).catch(function () {});
+        });
+        window.addEventListener("appinstalled", function () { fermer(); });
+      }
 
       function fermer() {
         bar.classList.remove("on");
@@ -4559,16 +4486,19 @@
       }
       var x = bar.querySelectorAll("[data-adr-close]");
       for (var i = 0; i < x.length; i++) x[i].addEventListener("click", fermer);
+      cta.addEventListener("click", function () {
+        if (iOS || android) setTimeout(fermer, 300);   // parti vers le store : on ne le relance pas
+      });
 
-      /* Meme precaution que la feuille iOS : on attend que l'ecran "Lieu des
-         horaires" du 1er lancement soit ferme, sinon deux fenetres se superposent. */
+      /* On attend que l'ecran "Lieu des horaires" du 1er lancement soit ferme,
+         sinon deux fenetres se superposent. */
       function montrer() {
         var lieu = document.getElementById("pgLieu");
         if (lieu && lieu.classList.contains("show")) { setTimeout(montrer, 800); return; }
         bar.hidden = false;
         requestAnimationFrame(function () { bar.classList.add("on"); });
       }
-      setTimeout(montrer, 2600);                  // apres la feuille iOS, jamais en meme temps
+      setTimeout(montrer, 1800);
     })();
   </script>
   <!-- /web-only:iosinstall -->
