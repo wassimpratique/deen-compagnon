@@ -411,11 +411,14 @@
   .sx-audio{display:block;font-size:12.5px;color:var(--muted,#6b7280);margin-top:6px}
   .cit-note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;margin-bottom:14px}
   .tloading2{color:var(--muted);text-align:center;padding:24px 12px;font-size:14px}
-  /* Chargement : trois points dorés qui rebondissent (choix C de Wassim, 13/11) */
-  .ld::before{content:"";display:block;width:10px;height:10px;margin:12px 0 16px calc(50% - 43px);border-radius:50%;color:var(--gold);background:transparent;box-shadow:20px 0 0 currentColor,38px 0 0 currentColor,56px 0 0 currentColor;opacity:.9;animation:ldots 1s ease-in-out infinite}
-  .tloading.ld::before{color:#E8C766}
-  @keyframes ldots{0%,70%,100%{box-shadow:20px 0 0 currentColor,38px 0 0 currentColor,56px 0 0 currentColor}15%{box-shadow:20px -12px 0 currentColor,38px 0 0 currentColor,56px 0 0 currentColor}30%{box-shadow:20px 0 0 currentColor,38px -12px 0 currentColor,56px 0 0 currentColor}45%{box-shadow:20px 0 0 currentColor,38px 0 0 currentColor,56px -12px 0 currentColor}}
-  @media (prefers-reduced-motion:reduce){.ld::before{animation:none}}
+  /* Chargement : squelettes avec reflet (choix B de Wassim, 13/11) */
+  .sk{display:flex;flex-direction:column;gap:12px;padding:4px 0}
+  .skc{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:flex;flex-direction:column;gap:10px}
+  .sk i,.tsk i{display:block;height:12px;border-radius:6px;background:linear-gradient(90deg,#ECE7DA 0,#ECE7DA 35%,#FBF8F0 50%,#ECE7DA 65%,#ECE7DA 100%);background-size:300% 100%;animation:skshim 1.4s linear infinite}
+  .tsk i{height:9px;width:55%;margin:3px auto 7px;background-image:linear-gradient(90deg,rgba(255,255,255,.07) 0,rgba(255,255,255,.07) 35%,rgba(255,255,255,.22) 50%,rgba(255,255,255,.07) 65%,rgba(255,255,255,.07) 100%)}
+  .tsk i+i{height:15px;width:75%;margin-bottom:2px}
+  @keyframes skshim{from{background-position:100% 0}to{background-position:0 0}}
+  @media (prefers-reduced-motion:reduce){.sk i,.tsk i{animation:none}}
   footer{text-align:center;color:var(--muted);font-size:12px;padding:26px 16px 0;line-height:1.6}
   footer b{color:var(--text)}
   @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
@@ -560,7 +563,7 @@
           </div>
           <div class="next" id="nextPrayer"></div>
         </div>
-        <div class="times-grid" id="timesGrid"><div class="tloading ld">Chargement des horaires…</div></div>
+        <div class="times-grid" id="timesGrid"><div class="tcell tsk" role="status" aria-label="Chargement des horaires…"><i></i><i></i></div><div class="tcell tsk"><i></i><i></i></div><div class="tcell tsk"><i></i><i></i></div><div class="tcell tsk"><i></i><i></i></div><div class="tcell tsk"><i></i><i></i></div><div class="tcell tsk"><i></i><i></i></div></div>
       </div>
       <div class="tracker-head">
         <div class="big" id="streak">0</div>
@@ -733,7 +736,7 @@
 
       <!-- CRÉNEAU CALCULÉ (dynamique, suit les saisons) -->
       <p class="sec-title" style="margin-top:20px">🎯 Ton créneau ce soir <span style="font-weight:400;font-size:12px;color:var(--muted)">(calculé sur tes horaires réels)</span></p>
-      <div id="tjTiming"><div class="tloading ld" style="padding:14px">Calcul du créneau selon tes horaires…</div></div>
+      <div id="tjTiming"><div class="sk" role="status" aria-label="Chargement…"><div class="skc"><i style="width:60%"></i><i style="width:85%"></i></div><div class="skc"><i style="width:45%"></i><i style="width:70%"></i></div></div></div>
 
       <!-- COMBIEN -->
       <p class="sec-title" style="margin-top:20px">Combien de rak'ât ?</p>
@@ -916,7 +919,7 @@
       <p class="sec-title">Sourate Al-Kahf — La Caverne (18)</p>
       <p class="lead">La sourate du <b>vendredi</b> : celui qui la lit, une lumière l'illumine d'un vendredi à l'autre, et elle protège contre le Dajjâl. <b>110 versets</b>, avec l'audio par verset (Cheikh Al-Husary). <span style="font-size:12px">Traduction : Hamidullah.</span></p>
       <div class="ayah" style="text-align:center"><div class="ar" style="font-size:1.55rem">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div></div>
-      <div id="kahfContent"><p class="tloading2 ld">Chargement des versets…</p></div>
+      <div id="kahfContent"><div class="sk" role="status" aria-label="Chargement…"><div class="skc"><i style="width:55%"></i><i style="width:85%"></i><i style="width:70%"></i></div><div class="skc"><i style="width:40%"></i><i style="width:90%"></i><i style="width:60%"></i></div><div class="skc"><i style="width:65%"></i><i style="width:75%"></i></div></div></div>
     </section>
 
     <!-- AL-MULK -->
@@ -924,7 +927,7 @@
       <p class="sec-title">Sourate Al-Mulk — la Royauté (67)</p>
       <p class="lead">La sourate <b>du soir / avant de dormir</b> : elle intercède pour celui qui la lit jusqu'à ce qu'il soit pardonné, et protège du <b>châtiment de la tombe</b>. <b>30 versets</b>, avec l'audio par verset (Cheikh Al-Husary). <span style="font-size:12px">Traduction : Hamidullah.</span></p>
       <div class="ayah" style="text-align:center"><div class="ar" style="font-size:1.55rem">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div></div>
-      <div id="mulkContent"><p class="tloading2 ld">Chargement des versets…</p></div>
+      <div id="mulkContent"><div class="sk" role="status" aria-label="Chargement…"><div class="skc"><i style="width:55%"></i><i style="width:85%"></i><i style="width:70%"></i></div><div class="skc"><i style="width:40%"></i><i style="width:90%"></i><i style="width:60%"></i></div><div class="skc"><i style="width:65%"></i><i style="width:75%"></i></div></div></div>
     </section>
 
     <!-- DU'AS -->
@@ -1027,7 +1030,7 @@
     <section class="panel" id="hadiths">
       <p class="sec-title">Les 40 Hadiths de An-Nawawî</p>
       <p class="lead">La célèbre collection (42 hadiths) qui rassemble les fondements de l'Islam. À lire et méditer. <span style="font-size:12px">Compilation de l'Imâm An-Nawawî.</span></p>
-      <div id="hadithsContent"><p class="tloading2 ld">Chargement des hadiths…</p></div>
+      <div id="hadithsContent"><div class="sk" role="status" aria-label="Chargement…"><div class="skc"><i style="width:55%"></i><i style="width:85%"></i><i style="width:70%"></i></div><div class="skc"><i style="width:40%"></i><i style="width:90%"></i><i style="width:60%"></i></div><div class="skc"><i style="width:65%"></i><i style="width:75%"></i></div></div></div>
     </section>
 
     <!-- COMPRENDRE LES SOURATES DE LA PRIERE -->
@@ -1146,7 +1149,7 @@
     <section class="panel" id="citadelle">
       <p class="sec-title">La Citadelle du Musulman</p>
       <p class="lead">Tous les chapitres d'invocations, avec l'<b>audio de chaque invocation</b>. Choisis un chapitre. <span style="font-size:12px">Source : Dar Al Athar.</span></p>
-      <div id="citContent"><p class="tloading2 ld">Chargement des chapitres…</p></div>
+      <div id="citContent"><div class="sk" role="status" aria-label="Chargement…"><div class="skc"><i style="width:55%"></i><i style="width:85%"></i><i style="width:70%"></i></div><div class="skc"><i style="width:40%"></i><i style="width:90%"></i><i style="width:60%"></i></div><div class="skc"><i style="width:65%"></i><i style="width:75%"></i></div></div></div>
     </section>
   </main>
 
@@ -1807,7 +1810,7 @@
     var box=document.querySelector("#coranContent");
     spStop(); localStorage.setItem("coranLast",n);
     var meta=QSURAHS.filter(function(s){return s.n===n;})[0];
-    box.innerHTML='<button class="coran-back" onclick="renderCoran()">&#8249; Toutes les sourates</button><p class="tloading2 ld">Chargement de la sourate\u2026</p>';
+    box.innerHTML='<button class="coran-back" onclick="renderCoran()">&#8249; Toutes les sourates</button><div class="sk" role="status" aria-label="Chargement…"><div class="skc"><i style="width:55%"></i><i style="width:85%"></i><i style="width:70%"></i></div><div class="skc"><i style="width:40%"></i><i style="width:90%"></i><i style="width:60%"></i></div><div class="skc"><i style="width:65%"></i><i style="width:75%"></i></div></div>';
     function draw(verses){
       spVerses=verses; spN=n;
       var fav=coranFavs().indexOf(n)>=0;
@@ -1861,7 +1864,7 @@
     var x=SENS_SOURATES.filter(function(s){return s.n===n;})[0], m=sensMeta(n);
     if(!x || !m) return;
     var back='<button class="coran-back" onclick="renderComprendre();window.scrollTo({top:0,behavior:\'smooth\'})">&#8249; Toutes les sourates</button>';
-    box.innerHTML=back+'<p class="tloading2 ld">Chargement de la sourate…</p>';
+    box.innerHTML=back+'<div class="sk" role="status" aria-label="Chargement…"><div class="skc"><i style="width:55%"></i><i style="width:85%"></i><i style="width:70%"></i></div><div class="skc"><i style="width:40%"></i><i style="width:90%"></i><i style="width:60%"></i></div><div class="skc"><i style="width:65%"></i><i style="width:75%"></i></div></div>';
     function draw(verses){
       var bism=(n!==1 && n!==9) ? '<div class="coran-bism">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>' : '';
       var body=verses.map(function(v,i){
@@ -2714,7 +2717,7 @@
     const goBack=back||renderCitList;
     const backLabel=back?"← Lors d'un décès":"← Tous les chapitres";
     const c=$("#citContent");
-    c.innerHTML='<p class="tloading2 ld">Chargement…</p>';
+    c.innerHTML='<div class="sk" role="status" aria-label="Chargement…"><div class="skc"><i style="width:55%"></i><i style="width:85%"></i><i style="width:70%"></i></div><div class="skc"><i style="width:40%"></i><i style="width:90%"></i><i style="width:60%"></i></div><div class="skc"><i style="width:65%"></i><i style="width:75%"></i></div></div>';
     try{
       const d=await (await fetch(API_BASE+"/api/citadelle?p="+encodeURIComponent(id))).json();
       const ft=fixTitle(d.title||title);
@@ -2971,7 +2974,7 @@
   function renderWitrSurahs(){
     var host=$("#witrSurahs"); if(!host) return;
     var list=[87,109,112], bism="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
-    host.innerHTML='<div class="tloading ld" style="padding:12px">Chargement des sourates…</div>';
+    host.innerHTML='<div class="sk" role="status" aria-label="Chargement…"><div class="skc"><i style="width:55%"></i><i style="width:85%"></i><i style="width:70%"></i></div><div class="skc"><i style="width:40%"></i><i style="width:90%"></i><i style="width:60%"></i></div><div class="skc"><i style="width:65%"></i><i style="width:75%"></i></div></div>';
     Promise.all(list.map(function(n){
       return fetch("quran/"+n+".json").then(function(r){return r.json();}).then(function(v){return {n:n,v:v};}).catch(function(){return {n:n,v:null};});
     })).then(function(res){
