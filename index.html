@@ -512,6 +512,27 @@
   #comprendreContent .ayah .fr{color:var(--ink);font-style:italic;font-size:14.5px}
   .sens-foot{color:var(--muted);font-size:12.5px;text-align:center;margin:6px 0 18px}
 .sur-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.sur-toolbar .tool-btn{flex:1;min-width:110px}.memo-hide .fr{display:none}
+  /* Parcours « Je débute » */
+  .parcours{margin-bottom:14px}
+  .pc-go{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:none;cursor:pointer;font:inherit;color:var(--ink);background:linear-gradient(150deg,var(--gold-soft),#fff);border:2px solid var(--gold);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
+  .pc-go .pc-ic{font-size:30px;line-height:1}
+  .pc-go b{display:block;font-size:17px;line-height:1.3}
+  .pc-go small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
+  .pc-go .pc-chev{margin-left:auto;font-size:20px;color:var(--gold);transition:transform .2s}
+  .parcours.open .pc-go .pc-chev{transform:rotate(90deg)}
+  .pc-steps{display:none;background:var(--card);border:1px solid var(--line);border-top:none;border-radius:0 0 var(--r) var(--r);margin-top:-8px;padding:14px 14px 10px}
+  .parcours.open .pc-steps{display:block}
+  .pc-step{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line)}
+  .pc-step:last-of-type{border-bottom:none}
+  .pc-n{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--green-soft);color:var(--green)}
+  .pc-step.done .pc-n{background:var(--green);color:#fff}
+  .pc-t{flex:1;min-width:0}
+  .pc-t b{display:block;font-size:15px}
+  .pc-t span{display:block;color:var(--muted);font-size:13px;line-height:1.4}
+  .pc-open{flex:0 0 auto;border:none;cursor:pointer;font:inherit;font-weight:700;font-size:13px;background:var(--ink);color:#fff;border-radius:10px;padding:8px 12px}
+  .pc-foot{display:flex;justify-content:space-between;align-items:center;padding-top:8px;font-size:13px;color:var(--muted)}
+  .pc-skip{border:none;background:none;font:inherit;font-size:13px;color:var(--muted);text-decoration:underline;cursor:pointer;padding:4px}
+  .pc-mini{width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;font:inherit;font-weight:600;font-size:14px;color:var(--ink);cursor:pointer}
   .rappel-jour{background:linear-gradient(150deg,var(--ink),var(--ink-2));color:#fff;border-radius:var(--r);padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
   .rappel-jour .rj-lbl{font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
   .rappel-jour .rj-ar{font-family:"Amiri",serif;direction:rtl;text-align:right;font-size:1.35rem;line-height:2;margin-bottom:4px;color:#fff}
@@ -551,6 +572,7 @@
   <main>
     <!-- HOME / TRACKER -->
     <section class="panel on" id="home">
+      <div class="parcours" id="parcours"></div>
       <div class="rappel-jour" id="rappelJour"></div>
       <div class="times-card">
         <div class="times-head">
@@ -574,7 +596,7 @@
       <p class="sec-title">Mes 5 prières — aujourd'hui</p>
       <p class="lead">Coche chaque prière accomplie. La série se construit quand tu fais les 5 dans la journée.</p>
       <div class="salat" id="salatList"></div>
-      <div class="note">🌙 <b>Astuce :</b> commence par <b>une</b> prière bien faite plutôt que de viser les 5 d'un coup. La régularité d'abord, la quantité ensuite. Onglet <b>La prière</b> pour le guide complet.</div>
+      <div class="note">🌙 <b>Astuce :</b> commence par <b>une</b> prière bien faite plutôt que de viser les 5 d'un coup. La régularité d'abord, la quantité ensuite. Onglet <b>La prière</b> pour le guide complet. Pas encore à l'aise ? Suis le parcours <b>🌱 Je débute</b> en haut de l'accueil.</div>
     
       <!-- Soutien (sadaqa) + suggestions -->
       <div class="sout">
@@ -3724,6 +3746,57 @@
     else if(b.dataset.cit) gotoCitChapter(+b.dataset.cit);   // n'importe quel chapitre (33 = après le Witr…)
     else gotoLesson(b.dataset.lesson);
   });
+  /* ---------- Parcours « Je débute » ---------- */
+  var PARCOURS=[
+    {id:"ablutions",ic:"💧",titre:"Les ablutions",txt:"Se purifier avant de prier : les gestes un par un.",p:"wudu"},
+    {id:"priere",ic:"🕌",titre:"Comment prier",txt:"Le déroulé complet. Appuie sur « ▶ Suivre pas à pas » pour être guidé.",p:"salat"},
+    {id:"fatiha",ic:"📖",titre:"Al-Fâtiha",txt:"La sourate qu'on récite à chaque rak'ah.",p:"fatiha"},
+    {id:"sourates",ic:"✦",titre:"Les petites sourates",txt:"Les sourates courtes à réciter après Al-Fâtiha.",p:"surah"},
+    {id:"premiere",ic:"✅",titre:"Ta 1re prière",txt:"Coche-la dans « Mes 5 prières » quand tu l'as faite.",p:"home"}
+  ];
+  var pcOuvert=false, pcMem=null;   // pcMem : repli si localStorage indisponible
+  function parcoursEtat(){
+    try{ var e=JSON.parse(localStorage.getItem("dc_parcours")||"null"); if(e&&Array.isArray(e.done)) return {done:e.done, replie:!!e.replie}; }catch(x){}
+    return pcMem||{done:[],replie:false};
+  }
+  function parcoursSave(e){ pcMem=e; try{ localStorage.setItem("dc_parcours",JSON.stringify(e)); }catch(x){} }
+  function renderParcours(){
+    var box=$("#parcours"); if(!box) return;
+    var e=parcoursEtat(), n=PARCOURS.filter(function(s){return e.done.indexOf(s.id)>=0;}).length;
+    if((e.replie||n===PARCOURS.length) && !pcOuvert){
+      box.className="parcours";
+      box.innerHTML='<button class="pc-mini" data-pc="ouvrir">🌱 Mon parcours débutant ('+n+'/'+PARCOURS.length+') ›</button>';
+      return;
+    }
+    box.className="parcours"+(pcOuvert?" open":"");
+    box.innerHTML='<button class="pc-go" data-pc="ouvrir" aria-expanded="'+pcOuvert+'"><span class="pc-ic">🌱</span><span><b>Je débute — apprendre à prier, pas à pas</b><small>5 étapes, dans l\'ordre, avec ce qui est déjà dans l\'appli</small></span><span class="pc-chev">›</span></button>'
+      +'<div class="pc-steps">'+PARCOURS.map(function(s,i){
+        var ok=e.done.indexOf(s.id)>=0;
+        return '<div class="pc-step'+(ok?' done':'')+'"><span class="pc-n" data-pc-coche="'+s.id+'" role="checkbox" aria-checked="'+ok+'" title="Cocher / décocher">'+(ok?'✓':(i+1))+'</span>'
+          +'<span class="pc-t"><b>'+s.ic+' '+s.titre+'</b><span>'+s.txt+'</span></span>'
+          +'<button class="pc-open" data-pc-etape="'+s.id+'">Ouvrir</button></div>';
+      }).join("")
+      +'<div class="pc-foot"><span>'+n+' / '+PARCOURS.length+' faites</span><button class="pc-skip" data-pc="replier">Je connais déjà</button></div></div>';
+  }
+  function ouvrirEtape(id){
+    var s=PARCOURS.find(function(x){return x.id===id;}); if(!s) return;
+    var e=parcoursEtat(); if(e.done.indexOf(id)<0){ e.done.push(id); parcoursSave(e); }
+    var g=$("#prayerGuide"); if(g&&g.classList.contains("show")) closeGuide();
+    var tab=document.querySelector('.tab[data-p="'+s.p+'"]'); if(tab) tab.click();
+    renderParcours();
+    if(s.p==="home"){ var l=$("#salatList"); if(l) l.scrollIntoView({behavior:"smooth",block:"center"}); }
+    else window.scrollTo({top:0});
+  }
+  document.addEventListener("click",function(ev){
+    var b=ev.target.closest("[data-pc],[data-pc-etape],[data-pc-coche]"); if(!b) return;
+    if(b.dataset.pcEtape){ ouvrirEtape(b.dataset.pcEtape); return; }
+    var e=parcoursEtat();
+    if(b.dataset.pcCoche){ var k=e.done.indexOf(b.dataset.pcCoche); if(k>=0) e.done.splice(k,1); else e.done.push(b.dataset.pcCoche); parcoursSave(e); renderParcours(); return; }
+    if(b.dataset.pc==="ouvrir"){ if(e.replie){ e.replie=false; parcoursSave(e); pcOuvert=true; } else pcOuvert=!pcOuvert; renderParcours(); }
+    else if(b.dataset.pc==="replier"){ e.replie=true; parcoursSave(e); pcOuvert=false; renderParcours(); }
+  });
+  renderParcours();
+
   function gotoLesson(id){
     var tab=document.querySelector('.tab[data-p="apprendre"]');
     $$(".tab").forEach(x=>x.classList.remove("on"));
