@@ -2712,6 +2712,73 @@
     $("#citDeath").onclick=renderDeathList;
     $$("#citContent .cit-list .cit-ch").forEach(b=>b.onclick=()=>openChapter(b.dataset.id,b.textContent));
   }
+  /* ---- Chapitre 27 : bascule Matin / Soir (demande de Wassim, 15/11/2026 :
+     « tout dans un bloc, je dois deviner »). Classement repris des indications
+     de la source elle-même ([trois fois le matin], « Le soir : », formules entre
+     parenthèses). Les 5 invocations où un mot change sont réécrites en entier,
+     dans leur version du matin et du soir, pour ne plus rien laisser entre
+     parenthèses. Texte arabe : Hisn al-Muslim. */
+  const CIT27_QUAND={3:"m",19:"m",20:"m",21:"m",4:"s",23:"s"}; // absent = matin ET soir
+  const CIT27_FR={
+    3:"Ô Seigneur ! C'est de Toi que dépendent notre réveil et notre sommeil, notre vie et notre mort. Et c'est vers Toi que nous serons ressuscités.",
+    4:"Ô Seigneur ! C'est de Toi que dépendent notre sommeil et notre réveil, notre vie et notre mort. Et c'est vers Toi que nous serons ressuscités."
+  };
+  const DIV27=" * Il existe une divergence concernant l'authenticité de ce hadith.";
+  const CIT27_VAR={
+    2:{m:{ar:"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
+         ph:"Asbahnâ wa asbaha-l-moulkou lillâh, wa-l-hamdou lillâh, lâ ilâha illa-llâhou wahdahou lâ sharîka lah, lahou-l-moulkou wa lahou-l-hamdou, wa houwa 'alâ koulli shay'in qadîr. Rabbi as'alouka khayra mâ fî hâdha-l-yawmi wa khayra mâ ba'dah, wa a'oûdhou bika min sharri mâ fî hâdha-l-yawmi wa sharri mâ ba'dah. Rabbi a'oûdhou bika mina-l-kasali wa soû'i-l-kibar. Rabbi a'oûdhou bika min 'adhâbin fi-n-nâri wa 'adhâbin fi-l-qabr.",
+         fr:"Le jour se lève sur nous et la souveraineté absolue revient à Allah. La louange appartient à Allah. Nulle divinité n'est digne d'être adorée en dehors d'Allah, Seul sans associé. À Lui appartiennent la Souveraineté absolue et la louange, et Il est Omnipotent. Seigneur ! Je T'implore de m'accorder le bien présent en ce jour et le bien venant après. Et je me réfugie auprès de Toi contre le mal présent en ce jour et contre le mal venant après. Seigneur ! Je me réfugie auprès de Toi contre la paresse et le mauvais vieillissement. Seigneur ! Préserve-moi de tout châtiment en Enfer et de tout supplice dans la tombe."},
+       s:{ar:"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
+         ph:"Amsaynâ wa amsa-l-moulkou lillâh, wa-l-hamdou lillâh, lâ ilâha illa-llâhou wahdahou lâ sharîka lah, lahou-l-moulkou wa lahou-l-hamdou, wa houwa 'alâ koulli shay'in qadîr. Rabbi as'alouka khayra mâ fî hâdhihi-l-laylati wa khayra mâ ba'dahâ, wa a'oûdhou bika min sharri mâ fî hâdhihi-l-laylati wa sharri mâ ba'dahâ. Rabbi a'oûdhou bika mina-l-kasali wa soû'i-l-kibar. Rabbi a'oûdhou bika min 'adhâbin fi-n-nâri wa 'adhâbin fi-l-qabr.",
+         fr:"La nuit tombe sur nous et la souveraineté absolue appartient à Allah. La louange appartient à Allah. Nulle divinité n'est digne d'être adorée en dehors d'Allah, Seul sans associé. À Lui appartiennent la Souveraineté absolue et la louange, et Il est Omnipotent. Seigneur ! Je T'implore de m'accorder le bien présent en cette nuit et le bien venant après. Et je me réfugie auprès de Toi contre le mal présent en cette nuit et contre le mal venant après. Seigneur ! Je me réfugie auprès de Toi contre la paresse et le mauvais vieillissement. Seigneur ! Préserve-moi de tout châtiment en Enfer et de tout supplice dans la tombe."}},
+    6:{m:{ar:"اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ",
+         ph:"Allâhoumma innî asbahtou oush-hidouka, wa oush-hidou hamalata 'arshika, wa malâ'ikataka, wa jamî'a khalqika, annaka anta-llâhou lâ ilâha illâ anta, wahdaka lâ sharîka lak, wa anna Mouhammadan 'abdouka wa rasoûlouk. (×4)",
+         fr:"Réciter quatre fois : Ô Seigneur ! Me voici au matin, je Te prends à témoin et je prends à témoins les porteurs de Ton Trône ainsi que Tes anges et toutes Tes créatures, que c'est Toi Allah, il n'y a de divinité que Toi, Tu es Seul et sans associé, et que Muhammad est Ton serviteur et Ton messager. * Quiconque prononce cette formule à quatre reprises en se réveillant ou en allant se coucher verra Allah l'affranchir de l'Enfer."+DIV27},
+       s:{ar:"اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ",
+         ph:"Allâhoumma innî amsaytou oush-hidouka, wa oush-hidou hamalata 'arshika, wa malâ'ikataka, wa jamî'a khalqika, annaka anta-llâhou lâ ilâha illâ anta, wahdaka lâ sharîka lak, wa anna Mouhammadan 'abdouka wa rasoûlouk. (×4)",
+         fr:"Réciter quatre fois : Ô Seigneur ! Me voici au soir, je Te prends à témoin et je prends à témoins les porteurs de Ton Trône ainsi que Tes anges et toutes Tes créatures, que c'est Toi Allah, il n'y a de divinité que Toi, Tu es Seul et sans associé, et que Muhammad est Ton serviteur et Ton messager. * Quiconque prononce cette formule à quatre reprises en se réveillant ou en allant se coucher verra Allah l'affranchir de l'Enfer."+DIV27}},
+    7:{m:{ar:"اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ، أَوْ بِأَحَدٍ مِنْ خَلْقِكَ، فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",
+         ph:"Allâhoumma mâ asbaha bî min ni'matin, aw bi-ahadin min khalqika, fa-minka wahdaka lâ sharîka lak, fa-laka-l-hamdou wa laka-sh-shoukr.",
+         fr:"Ô Seigneur ! Tout ce qui m'arrive comme bienfaits en ce jour qui se lève, à moi ou à l'une de Tes créatures, provient de Toi Seul, sans associé. À Toi la louange ainsi que la gratitude."},
+       s:{ar:"اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ، أَوْ بِأَحَدٍ مِنْ خَلْقِكَ، فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ",
+         ph:"Allâhoumma mâ amsâ bî min ni'matin, aw bi-ahadin min khalqika, fa-minka wahdaka lâ sharîka lak, fa-laka-l-hamdou wa laka-sh-shoukr.",
+         fr:"Ô Seigneur ! Tout ce qui m'arrive comme bienfaits ce soir, à moi ou à l'une de Tes créatures, provient de Toi Seul, sans associé. À Toi la louange ainsi que la gratitude."}},
+    15:{m:{ar:"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذَا الْيَوْمِ: فَتْحَهُ، وَنَصْرَهُ، وَنُورَهُ، وَبَرَكَتَهُ، وَهُدَاهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهِ وَشَرِّ مَا بَعْدَهُ",
+         ph:"Asbahnâ wa asbaha-l-moulkou lillâhi rabbi-l-'âlamîn. Allâhoumma innî as'alouka khayra hâdha-l-yawm : fathahou, wa nasrahou, wa noûrahou, wa barakatahou, wa houdâh, wa a'oûdhou bika min sharri mâ fîhi wa sharri mâ ba'dah.",
+         fr:"Nous voilà au matin et le règne appartient à Allah, le Seigneur de l'univers. Ô Seigneur ! Je Te demande le bien de ce jour : ce qu'il contient comme conquêtes, victoires, lumière, bénédiction et guidée. Je me mets sous Ta protection contre le mal de ce jour et le mal qui vient après lui."+DIV27},
+        s:{ar:"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ رَبِّ الْعَالَمِينَ، اللَّهُمَّ إِنِّي أَسْأَلُكَ خَيْرَ هَذِهِ اللَّيْلَةِ: فَتْحَهَا، وَنَصْرَهَا، وَنُورَهَا، وَبَرَكَتَهَا، وَهُدَاهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِيهَا وَشَرِّ مَا بَعْدَهَا",
+         ph:"Amsaynâ wa amsa-l-moulkou lillâhi rabbi-l-'âlamîn. Allâhoumma innî as'alouka khayra hâdhihi-l-laylah : fathahâ, wa nasrahâ, wa noûrahâ, wa barakatahâ, wa houdâhâ, wa a'oûdhou bika min sharri mâ fîhâ wa sharri mâ ba'dahâ.",
+         fr:"Nous voilà au soir et le règne appartient à Allah, le Seigneur de l'univers. Ô Seigneur ! Je Te demande le bien de cette nuit : ce qu'elle contient comme conquêtes, victoires, lumière, bénédiction et guidée. Je me mets sous Ta protection contre le mal de cette nuit et le mal qui vient après elle."+DIV27}},
+    16:{m:{ar:"أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ",
+         ph:"Asbahnâ 'alâ fitrati-l-islâm, wa 'alâ kalimati-l-ikhlâs, wa 'alâ dîni nabiyyinâ Mouhammadin ﷺ, wa 'alâ millati abînâ Ibrâhîma, hanîfan mouslimâ, wa mâ kâna mina-l-moushrikîn.",
+         fr:"Nous voici au matin, et en nous se trouve la nature première qui est l'Islam, en nous, la parole du monothéisme ; nous sommes dans la religion de notre Prophète Muhammad ﷺ et sur la voie de notre père Abraham qui vouait son culte exclusivement à Allah, soumis à Lui, et n'était point du nombre des associateurs."},
+        s:{ar:"أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ ﷺ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ، حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ",
+         ph:"Amsaynâ 'alâ fitrati-l-islâm, wa 'alâ kalimati-l-ikhlâs, wa 'alâ dîni nabiyyinâ Mouhammadin ﷺ, wa 'alâ millati abînâ Ibrâhîma, hanîfan mouslimâ, wa mâ kâna mina-l-moushrikîn.",
+         fr:"Nous voici au soir, et en nous se trouve la nature première qui est l'Islam, en nous, la parole du monothéisme ; nous sommes dans la religion de notre Prophète Muhammad ﷺ et sur la voie de notre père Abraham qui vouait son culte exclusivement à Allah, soumis à Lui, et n'était point du nombre des associateurs."}}
+  };
+  /* Moment affiché : imposé par la notification (citMoment), sinon d'après
+     l'heure — soir à partir du 'Asr et jusqu'au Fajr, matin le reste du temps. */
+  let citMoment=null;
+  function momentParDefaut(){
+    try{
+      if(TIMES&&TIMES.Fajr&&TIMES.Asr){
+        const now=maintenantAuLieu(LIEU);
+        return (now>=toDate(TIMES.Asr,now)||now<toDate(TIMES.Fajr,now))?"s":"m";
+      }
+    }catch(e){}
+    const h=new Date().getHours(); return (h>=15||h<4)?"s":"m";
+  }
+  function momentToggle(m){
+    return `<div class="sx-tg" role="group" aria-label="Moment"><button class="sx-b ms-b${m==="m"?" on":""}" data-ms="m">🌅 Matin</button>`+
+      `<button class="sx-b ms-b${m==="s"?" on":""}" data-ms="s">🌇 Soir</button></div>`+
+      `<p class="sx-audio" style="margin:-4px 0 12px">${m==="m"?"Invocations du <b>matin</b> : dès l'aube (Fajr).":"Invocations du <b>soir</b> : à partir de l'après-midi ('Asr)."} Les avis des savants sur les horaires sont tout en bas.</p>`;
+  }
+  function tag27(i){
+    const q=CIT27_QUAND[i];
+    if(i===25) return "ℹ️ À savoir : quand les dire ?";
+    if(i===22) return "🗓️ Matin et soir · 100 fois dans la journée";
+    return q==="m"?"🌅 Matin seulement":q==="s"?"🌇 Soir seulement":"🌅🌇 Matin et soir";
+  }
   async function openChapter(id,title,back){
     const goBack=back||renderCitList;
     const backLabel=back?"← Lors d'un décès":"← Tous les chapitres";
@@ -2725,24 +2792,30 @@
       if(!items.length && CIT_MANUAL[n]) items=CIT_MANUAL[n];
       // Chapitres « décès » : choix Homme / Femme, re-rendu sans recharger.
       const isDeath=DEATH_CHAPS.includes(+n);
+      const isMS=(+n===27);
+      let mom=isMS?(citMoment||momentParDefaut()):null; citMoment=null;
       const render=()=>{
         const fem=isDeath && defuntSexe()==="f";
         c.innerHTML=`<button class="cit-back">${backLabel}</button>`+
           `<h3 class="cit-title">${ft}</h3>`+
           (isDeath?sexeToggle(n):"")+
+          (isMS?momentToggle(mom):"")+
           (+n===DEATH_STAR?shortDuaCard():"")+
           (items.length?items.map((it,i)=>{
-            const key=n+"#"+i, F=fem?CIT_FEM[key]:null;
-            const ar=F?F.ar:(CIT_AR[key]||it.ar), ph=F?F.ph:CIT_PH[key], fr=F?F.fr:frFor(n,i,it.fr);
+            if(isMS && CIT27_QUAND[i] && CIT27_QUAND[i]!==mom) return "";
+            const key=n+"#"+i, F=fem?CIT_FEM[key]:null, V=isMS&&CIT27_VAR[i]?CIT27_VAR[i][mom]:null;
+            const ar=F?F.ar:V?V.ar:(CIT_AR[key]||it.ar), ph=F?F.ph:V?V.ph:CIT_PH[key], fr=F?F.fr:V?V.fr:((isMS&&CIT27_FR[i])||frFor(n,i,it.fr));
             return `<div class="ayah">
+            ${isMS?`<div class="cit-tag">${tag27(i)}</div>`:""}
             ${key==="55#0"?'<div class="cit-tag">🤲 Version longue — en du\'a, après la prière</div>':""}
             ${ar?`<div class="ar" style="font-size:1.5rem;text-align:right;margin-bottom:6px">${ar}</div>`:""}
             ${ph?`<div class="ph">${ph}</div>`:""}
             ${fr?`<div class="fr">${fr}</div>`:""}
-            ${it.audio?`<button class="play" data-url="${it.audio}">▶ Écouter</button>${F?'<span class="sx-audio">L\'audio est récité au masculin (lahou…) : lis le texte au féminin ci-dessus.</span>':""}`:""}
+            ${V&&mom==="s"?'<span class="sx-audio">🔇 Pas encore d\'audio pour la version du soir : lis le texte ci-dessus.</span>':it.audio?`<button class="play" data-url="${it.audio}">▶ Écouter</button>${F?'<span class="sx-audio">L\'audio est récité au masculin (lahou…) : lis le texte au féminin ci-dessus.</span>':""}`:""}
           </div>`;}).join(""):'<p class="tloading2">Chapitre vide.</p>');
         const bk=$("#citContent .cit-back"); if(bk) bk.onclick=goBack;
-        $$("#citContent .sx-b").forEach(b=>b.onclick=()=>{ setDefuntSexe(b.dataset.sx); render(); });
+        $$("#citContent .sx-b[data-sx]").forEach(b=>b.onclick=()=>{ setDefuntSexe(b.dataset.sx); render(); });
+        $$("#citContent .ms-b").forEach(b=>b.onclick=()=>{ mom=b.dataset.ms; render(); });
       };
       render();
       window.scrollTo({top:0,behavior:"smooth"});
@@ -3636,13 +3709,14 @@
   ];
   const ADHKAR_SHORTCUTS=[
     {n:1,  label:"☀️ Au réveil"},
-    {n:27, label:"🌅 Invocations du matin et du soir"},
+    {n:27, m:"m", label:"🌅 Invocations du matin"},
+    {n:27, m:"s", label:"🌇 Invocations du soir"},
     {n:28, label:"😴 Avant de dormir"},
     {n:25, label:"🕌 Après la prière"},
     {n:9,  label:"💧 Après les ablutions"}
   ];
-  $("#adhkarList").innerHTML='<div class="cit-list">'+ADHKAR_SHORTCUTS.map(s=>`<button class="cit-ch" data-go="${s.n}">${s.label}</button>`).join("")+'</div>';
-  $$("#adhkarList .cit-ch").forEach(b=>b.onclick=()=>gotoCitChapter(+b.dataset.go));
+  $("#adhkarList").innerHTML='<div class="cit-list">'+ADHKAR_SHORTCUTS.map(s=>`<button class="cit-ch" data-go="${s.n}" data-m="${s.m||""}">${s.label}</button>`).join("")+'</div>';
+  $$("#adhkarList .cit-ch").forEach(b=>b.onclick=()=>gotoCitChapter(+b.dataset.go,b.dataset.m));
   document.addEventListener("click",function(e){
     var b=e.target.closest("[data-apres],[data-cit],[data-lesson]"); if(!b) return;
     if($("#prayerGuide").classList.contains("show")) closeGuide();
@@ -3658,7 +3732,8 @@
     $("#apprendre").classList.add("on");
     openLesson(id);
   }
-  async function gotoCitChapter(n){
+  async function gotoCitChapter(n,moment){
+    if(moment) citMoment=moment;
     const tab=document.querySelector('.tab[data-p="citadelle"]');
     $$(".tab").forEach(x=>x.classList.remove("on"));
     $$(".panel").forEach(x=>x.classList.remove("on"));
@@ -4137,6 +4212,20 @@
       console.log("[rappels] programmés");
     }catch(e){ console.log("[rappels] erreur", e); }
   }
+  /* Clic sur une notification → la bonne page (15/11/2026). Avant, rien
+     n'écoutait le clic : l'appli s'ouvrait toujours sur l'accueil. On aiguille
+     par l'id, qui existe aussi pour les rappels déjà programmés sur le téléphone.
+     1010/1011 = adhkar matin/soir → Citadelle chapitre 27 ; 1012 = Al-Kahf. */
+  (function(){
+    const LN=isNative && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
+    if(!LN || !LN.addListener) return;
+    LN.addListener("localNotificationActionPerformed", function(a){
+      const id=a && a.notification && +a.notification.id;
+      console.log("[rappels] clic notification", id);
+      if(id===1010 || id===1011) gotoCitChapter(27, id===1010?"m":"s");
+      else if(id===1012){ const t=document.querySelector('.tab[data-p="kahf"]'); if(t) t.click(); window.scrollTo({top:0}); }
+    });
+  })();
   function toDate(hhmm, ref){ const [h,m]=hhmm.split(":").map(Number); const d=new Date(ref||maintenantAuLieu(LIEU)); d.setHours(h,m,0,0); return d; }
   function tickNext(){
     if(!TIMES) return;
