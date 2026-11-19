@@ -3165,8 +3165,8 @@
       + '<div class="pg-name">' + s.n + '</div>'
       + (s.ar ? '<div class="pg-ar">' + s.ar + '</div>' : '')
       + (s.ph ? '<div class="pg-ph">' + s.ph + '</div>' : '')
-      + '<div class="pg-desc">' + s.d + '</div>'
-      + (s.x ? '<div class="pg-xnote">' + s.x + '</div>' : '')
+      + '<div class="pg-desc">' + pgSurTxt(s, s.d) + '</div>'
+      + (s.x ? '<div class="pg-xnote">' + pgSurTxt(s, s.x) + '</div>' : '')
       + '</div>'
       + '<div class="pg-nav">'
       + '<button class="pg-btn" id="pgPrev"' + (guideIdx === 0 ? ' disabled' : '') + '>‹ Précédent</button>'
@@ -3249,6 +3249,13 @@
     if(pgQCache[n]) return Promise.resolve(pgQCache[n]);
     return fetch("quran/"+n+".json").then(function(r){return r.json();})
       .then(function(v){ pgQCache[n]=v; return v; });
+  }
+  /* 19/11/2026 : le texte disait toujours « par défaut Al-Ikhlâs », même quand une autre
+     sourate était choisie (ça a embrouillé Wassim en pleine prière). On nomme la vraie. */
+  function pgSurTxt(s, t){
+    if(!t || !s || (s.rec!=="surah" && s.rec!=="fatiha")) return t;
+    var n=pgSurahOf(s); if(!n || n===112) return t;
+    return t.replace(/par défaut\s*:?\s*Al-Ikhlâs(<\/b>)?(\s*\([^)]*\))?(,?\s*\(?récitée par le Prophète[^.)]*\)?)?/, function(m,b){ return "ici : "+pgSurName(n)+(b||""); });
   }
   function pgSurName(n){
     var m=QSURAHS.filter(function(x){return x.n===n;})[0];
