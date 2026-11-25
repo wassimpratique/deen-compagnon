@@ -523,25 +523,43 @@
 .sur-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.sur-toolbar .tool-btn{flex:1;min-width:110px}.memo-hide .fr{display:none}
   /* Parcours « Je débute » */
   .parcours{margin-bottom:14px}
-  .pc-go{display:flex;align-items:center;gap:14px;width:100%;text-align:left;border:none;cursor:pointer;font:inherit;color:var(--ink);background:linear-gradient(150deg,var(--gold-soft),#fff);border:2px solid var(--gold);border-radius:var(--r);padding:16px 18px;box-shadow:var(--shadow)}
-  .pc-go .pc-ic{font-size:30px;line-height:1}
-  .pc-go b{display:block;font-size:17px;line-height:1.3}
-  .pc-go small{display:block;color:var(--muted);font-size:13px;margin-top:3px}
-  .pc-go .pc-chev{margin-left:auto;font-size:20px;color:var(--gold);transition:transform .2s}
-  .parcours.open .pc-go .pc-chev{transform:rotate(90deg)}
-  .pc-steps{display:none;background:var(--card);border:1px solid var(--line);border-top:none;border-radius:0 0 var(--r) var(--r);margin-top:-8px;padding:14px 14px 10px}
-  .parcours.open .pc-steps{display:block}
-  .pc-step{display:flex;align-items:center;gap:12px;padding:10px 4px;border-bottom:1px solid var(--line)}
-  .pc-step:last-of-type{border-bottom:none}
-  .pc-n{flex:0 0 30px;height:30px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;background:var(--green-soft);color:var(--green)}
+  .pc-card{background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);overflow:hidden}
+  .pc-head{background:linear-gradient(150deg,var(--ink),var(--ink-2));color:#fff;padding:16px 18px}
+  .pc-k{font-size:11px;font-weight:700;color:var(--gold);letter-spacing:1px;text-transform:uppercase}
+  .pc-head b{display:block;font-size:18px;line-height:1.3;margin:4px 0 2px}
+  .pc-head small{display:block;font-size:13px;color:#CFE0D8;line-height:1.4}
+  .pc-bar{height:6px;background:rgba(255,255,255,.15);border-radius:3px;margin-top:10px;overflow:hidden}
+  .pc-bar i{display:block;height:100%;background:var(--gold);border-radius:3px;transition:width .3s}
+  .pc-steps{padding:12px 12px 4px}
+  .pc-step{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:11px 12px;margin-bottom:9px;cursor:pointer;color:var(--text)}
+  .pc-step.next{border-color:var(--gold)}
+  .pc-n{flex:0 0 34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:15px;background:var(--gold-soft);color:var(--gold)}
   .pc-step.done .pc-n{background:var(--green);color:#fff}
   .pc-t{flex:1;min-width:0}
-  .pc-t b{display:block;font-size:15px}
-  .pc-t span{display:block;color:var(--muted);font-size:13px;line-height:1.4}
-  .pc-open{flex:0 0 auto;border:none;cursor:pointer;font:inherit;font-weight:700;font-size:13px;background:var(--ink);color:#fff;border-radius:10px;padding:8px 12px}
-  .pc-foot{display:flex;justify-content:space-between;align-items:center;padding-top:8px;font-size:13px;color:var(--muted)}
+  .pc-t b{display:block;font-size:15px;line-height:1.3}
+  .pc-tags{display:flex;gap:5px;flex-wrap:wrap;margin-top:5px}
+  .pc-tag{font-size:11px;font-weight:600;padding:3px 8px;border-radius:10px;background:var(--green-soft);color:var(--green)}
+  .pc-chev{font-size:22px;color:var(--green);flex:none}
+  .pc-foot{display:flex;justify-content:space-between;align-items:center;padding:0 14px 12px;font-size:13px;color:var(--muted)}
   .pc-skip{border:none;background:none;font:inherit;font-size:13px;color:var(--muted);text-decoration:underline;cursor:pointer;padding:4px}
   .pc-mini{width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;font:inherit;font-weight:600;font-size:14px;color:var(--ink);cursor:pointer}
+  .pc-pulse{animation:pcPulse 1.2s ease-in-out 3}
+  @keyframes pcPulse{0%,100%{box-shadow:0 0 0 0 rgba(193,154,46,0)}50%{box-shadow:0 0 0 6px rgba(193,154,46,.45)}}
+  /* Question au 1er lancement (« Où en es-tu avec la prière ? ») */
+  #nvFond{position:fixed;inset:0;z-index:2147483000;background:rgba(14,42,36,.55);display:flex;align-items:flex-end;justify-content:center;opacity:0;transition:opacity .25s}
+  #nvFond.on{opacity:1}
+  .nv-sheet{background:var(--paper);width:100%;max-width:520px;border-radius:26px 26px 0 0;padding:22px 18px calc(22px + env(safe-area-inset-bottom));transform:translateY(30px);transition:transform .25s}
+  #nvFond.on .nv-sheet{transform:none}
+  .nv-ar{font-family:"Amiri",serif;color:var(--gold);text-align:center;font-size:22px}
+  .nv-sheet h2{font-size:21px;color:var(--ink);text-align:center;margin:4px 0}
+  .nv-sub{font-size:14px;color:var(--muted);text-align:center;margin-bottom:16px;line-height:1.45}
+  .nv-opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;font:inherit;color:var(--text);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:13px;margin-bottom:10px;cursor:pointer}
+  .nv-opt.reco{border-color:var(--green);background:var(--green-soft)}
+  .nv-ic{font-size:24px;width:42px;height:42px;border-radius:12px;background:var(--green-soft);display:grid;place-items:center;flex:none}
+  .nv-opt.reco .nv-ic{background:#fff}
+  .nv-opt b{display:block;font-size:15.5px}
+  .nv-opt small{display:block;font-size:13px;color:var(--muted)}
+  .nv-later{display:block;margin:6px auto 0;border:none;background:none;font:inherit;font-size:14px;color:var(--muted);text-decoration:underline;cursor:pointer;padding:6px}
   .rappel-jour{background:linear-gradient(150deg,var(--ink),var(--ink-2));color:#fff;border-radius:var(--r);padding:16px 18px;margin-bottom:14px;box-shadow:var(--shadow)}
   .rappel-jour .rj-lbl{font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:1px;margin-bottom:6px}
   .rappel-jour .rj-ar{font-family:"Amiri",serif;direction:rtl;text-align:right;font-size:1.35rem;line-height:2;margin-bottom:4px;color:#fff}
@@ -1586,6 +1604,12 @@
   /* Crédits des audios d'invocations : vidéos YouTube publiées sous licence Creative Commons
      Attribution (CC BY), vérifiée vidéo par vidéo le 11/11/2026. Extraits découpés et normalisés. */
   const AUDIO_CREDITS_HTML = `<div class="ayah dua" style="margin-top:22px;font-size:13px;line-height:1.55"><div class="dua-t" style="font-size:15px">🎧 Crédits audio</div><p style="margin:6px 0">Récitations des invocations : <a href="https://www.daralathar.fr" target="_blank" rel="noopener" style="color:var(--green);font-weight:600">Dar Al Athar</a>, utilisées avec leur aimable autorisation.</p><p style="margin:6px 0">« En partant en voyage » : <a href="https://www.youtube.com/watch?v=3r060tOEmDk" target="_blank" rel="noopener" style="color:var(--green);font-weight:600">Chaîne officielle du Cheikh Dr Haytham Sarhan</a>, sous licence <a href="https://creativecommons.org/licenses/by/3.0/deed.fr" target="_blank" rel="noopener" style="color:var(--green);font-weight:600">Creative Commons Attribution (CC BY)</a>, extrait découpé et volume harmonisé.</p></div>`;
+  /* 5 noms d'Allah pour l'invocation (ajout du 25/11/2026, vidéo envoyée par Wassim). */
+  DUAS.push({"cat": "Par les beaux noms d'Allah", "title": "Al-Ghafûr (الغفور), le Pardonneur : pour tes fautes", "virtue": "Allah dit : « Informe Mes serviteurs que c'est Moi le Pardonneur, le Très Miséricordieux » (Al-Hijr 15:49). Allah dit aussi : « C'est à Allah qu'appartiennent les noms les plus beaux. Invoquez-Le par ces noms » (Al-A'râf 7:180).", "when": "Quand le poids de tes fautes te pèse ou te réveille la nuit. On comptait que le Prophète ﷺ la disait cent fois dans une même assise, avant de se lever.", "ar": "رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الْغَفُورُ", "ph": "Rabbi-ghfir lî wa tub 'alayya, innaka anta-t-Tawwâbu-l-Ghafûr", "fr": "Seigneur, pardonne-moi et accepte mon repentir : c'est Toi, certes, Celui qui accueille le repentir, le Pardonneur.", "src": "Hadîth · At-Tirmidhî (n° 3434), d'après Ibn 'Umar · sahîh"});
+  DUAS.push({"cat": "Par les beaux noms d'Allah", "title": "Ar-Razzâq (الرزاق), le Pourvoyeur : pour ta subsistance", "virtue": "Allah dit : « C'est Allah qui est le Grand Pourvoyeur, le Détenteur de la force, l'Inébranlable » (Adh-Dhâriyât 51:58).", "when": "Quand tu t'inquiètes pour demain, pour ton travail ou ton argent. Ajoute avec tes propres mots : une subsistance licite (halâl) et bénie.", "ar": "وَارْزُقْنَا وَأَنْتَ خَيْرُ الرَّازِقِينَ", "ph": "Warzuqnâ wa anta khayru-r-râziqîn", "fr": "Accorde-nous Ta subsistance : Tu es le meilleur des pourvoyeurs.", "src": "Coran · Al-Mâ'ida (5), fin du v. 114 · invocation de 'Îsâ (Jésus)"});
+  DUAS.push({"cat": "Par les beaux noms d'Allah", "title": "Al-Wahhâb (الوهاب), Celui qui donne sans compter : pour un bienfait", "virtue": "C'est l'invocation des gens enracinés dans la science, rapportée par Allah dans le Coran, qui se termine par ce nom.", "when": "Quand tu espères un bienfait, et pour demander de rester ferme dans la foi.", "ar": "رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِنْ لَدُنْكَ رَحْمَةً إِنَّكَ أَنْتَ الْوَهَّابُ", "ph": "Rabbanâ lâ tuzigh qulûbanâ ba'da idh hadaytanâ, wa hab lanâ min ladunka rahmah, innaka anta-l-Wahhâb", "fr": "Seigneur ! Ne laisse pas dévier nos cœurs après que Tu nous as guidés, et accorde-nous Ta miséricorde. C'est Toi, certes, le Grand Donateur !", "src": "Coran · Âl 'Imrân (3), v. 8", "s": 3, "a": 8});
+  DUAS.push({"cat": "Par les beaux noms d'Allah", "title": "Ash-Shâfî (الشافي), le Guérisseur : pour la guérison", "virtue": "Le Prophète ﷺ disait cette invocation sur un proche malade, en passant sur lui sa main droite.", "when": "Quand ton corps ou ton cœur a mal, ou sur un malade. Pour toi-même, tu peux dire « ishfinî » (guéris-moi) à la place de « ishfihi » (guéris-le).", "ar": "اللَّهُمَّ رَبَّ النَّاسِ أَذْهِبِ الْبَأْسَ، اشْفِهِ وَأَنْتَ الشَّافِي، لَا شِفَاءَ إِلَّا شِفَاؤُكَ، شِفَاءً لَا يُغَادِرُ سَقَمًا", "ph": "Allâhumma rabba-n-nâs, adhhibi-l-ba's, ishfihi wa anta-sh-Shâfî, lâ shifâ'a illâ shifâ'uk, shifâ'an lâ yughâdiru saqamâ", "fr": "Ô Allah, Seigneur des hommes, fais disparaître le mal. Guéris-le, c'est Toi le Guérisseur. Il n'y a de guérison que la Tienne, une guérison qui ne laisse aucune maladie.", "src": "Hadîth · Al-Bukhârî (n° 5743), d'après 'Âïcha"});
+  DUAS.push({"cat": "Par les beaux noms d'Allah", "title": "Al-Fattâh (الفتاح), Celui qui ouvre : pour une issue", "virtue": "Allah dit : « C'est Lui Al-Fattâh, Celui qui ouvre et tranche avec la vérité, l'Omniscient » (Saba' 34:26).", "when": "Quand toutes les portes semblent fermées. Il n'existe pas d'invocation prophétique précise avec ce nom : appelle-Le par Son nom, puis demande avec tes propres mots, comme le permet le verset 7:180. Par exemple : « ouvre-moi une issue que je ne vois pas encore ».", "ar": "يَا فَتَّاحُ", "ph": "Yâ Fattâh", "fr": "Ô Toi qui ouvres (les portes fermées)…, puis ta demande, dans ta langue.", "src": "Nom tiré du Coran · Saba' (34), v. 26 · invocation personnelle"});
   function renderDuas(){
     const box=$("#duasContent"); if(!box) return;
     /* Une invocation peut relever de plusieurs rubriques : `cat` accepte
@@ -1643,6 +1667,8 @@
       src:"Conditions du repentir (fiqh) · hadith : Sahîh Muslim"
     }
   ];
+  /* Les sunnas du quotidien (ajout du 25/11/2026, liste TikTok vérifiée hadith par hadith). */
+  RAPPELS.push({"ic": "🌿", "title": "Les sunnas du quotidien", "intro": "29 gestes simples du Prophète ﷺ pour la vie de tous les jours : repas, sommeil, paroles, maison, prière. Chacun avec sa source.", "blocks": [{"h": "1. 🍽️ Mange et bois avec la main droite", "x": "« Mange de ta main droite et bois de ta main droite, car le diable mange et boit de sa main gauche. » <i>(Muslim 2020)</i>"}, {"h": "2. 🍽️ Un tiers pour la nourriture, un tiers pour la boisson, un tiers pour le souffle", "x": "« L'homme ne remplit pas de pire récipient que son ventre. Quelques bouchées lui suffisent ; sinon, un tiers pour la nourriture, un tiers pour la boisson et un tiers pour le souffle. » <i>(Tirmidhî 2380 · sahîh)</i>"}, {"h": "3. 🍽️ Ne critique pas la nourriture", "x": "Le Prophète ﷺ n'a jamais critiqué un plat : s'il l'aimait, il en mangeait, sinon il le laissait. <i>(Bukhârî 5409 · Muslim 2064)</i>"}, {"h": "4. 🍽️ Lèche tes doigts après avoir mangé", "x": "Ne t'essuie pas la main avant de l'avoir léchée, car tu ne sais pas dans quelle partie du repas se trouve la bénédiction. <i>(Muslim 2033)</i>"}, {"h": "5. 🍽️ Mange avec les autres plutôt que seul", "x": "Des compagnons mangeaient sans être rassasiés. Il leur dit : « Peut-être mangez-vous séparément ? Réunissez-vous autour de votre repas et mentionnez le nom d'Allah, il sera béni pour vous. » C'est une recommandation : manger seul reste permis (Coran 24:61). <i>(Abû Dâwûd 3764 · hasan)</i>"}, {"h": "6. 🍽️ Bois de préférence assis", "x": "Le Prophète ﷺ a déconseillé de boire debout, mais il lui est aussi arrivé de boire debout (l'eau de Zamzam). Boire assis est donc préférable, boire debout reste permis. <i>(Muslim 2024 · Bukhârî 1637)</i>"}, {"h": "7. 🌙 Ne dors pas avant 'Ichâ et évite de veiller après", "x": "Le Prophète ﷺ n'aimait pas dormir avant la prière de 'Ichâ, ni discuter après. <i>(Bukhârî 568)</i>"}, {"h": "8. 🌙 Dors sur le côté droit", "x": "« Quand tu vas te coucher, fais tes ablutions comme pour la prière, puis allonge-toi sur le côté droit » et récite l'invocation du coucher. <i>(Bukhârî 247 · Muslim 2710)</i>"}, {"h": "9. 🌙 Invoque Allah durant le dernier tiers de la nuit", "x": "« Notre Seigneur descend chaque nuit au ciel le plus proche quand il reste le dernier tiers de la nuit, et dit : Qui M'invoque, que Je lui réponde ? » <i>(Bukhârî 1145 · Muslim 758)</i>"}, {"h": "10. 🗣️ Dis du bien ou tais-toi", "x": "« Que celui qui croit en Allah et au Jour dernier dise du bien ou se taise. » <i>(Bukhârî 6018 · Muslim 47)</i>"}, {"h": "11. 😊 Accueille les autres avec le sourire", "x": "« Ne méprise aucune bonne action, même celle d'accueillir ton frère avec un visage souriant. » Et : « Ton sourire à ton frère est une aumône. » <i>(Muslim 2626 · Tirmidhî 1956)</i>"}, {"h": "12. 🙈 Ne cherche pas les défauts des autres", "x": "« N'espionnez pas » (Coran 49:12). Celui qui cherche les défauts des musulmans, Allah cherchera les siens. <i>(Abû Dâwûd 4880 · Bukhârî 6064)</i>"}, {"h": "13. 🧒 Salue les enfants", "x": "Anas passa près d'enfants et les salua, en disant que le Prophète ﷺ faisait ainsi. <i>(Bukhârî 6247 · Muslim 2168)</i>"}, {"h": "14. 🤒 Rends visite aux malades", "x": "« Nourrissez l'affamé, visitez le malade et libérez le captif. » Visiter le malade fait partie des droits du musulman sur le musulman. <i>(Bukhârî 5649 · Bukhârî 1240)</i>"}, {"h": "15. 📢 Transmets ce que tu as appris, même un seul verset", "x": "« Transmettez de ma part, ne serait-ce qu'un verset. » Le même hadith met en garde : celui qui ment sur le Prophète ﷺ prend sa place en Enfer. On transmet donc avec exactitude. <i>(Bukhârî 3461)</i>"}, {"h": "16. 🏠 Dis « Salam » en entrant chez toi", "x": "« Quand vous entrez dans des maisons, saluez-vous d'une salutation venant d'Allah, bénie et agréable » (Coran 24:61). Celui qui entre chez lui en saluant est sous la garantie d'Allah. <i>(Abû Dâwûd 2494 · sahîh)</i>"}, {"h": "17. 👟 Mets d'abord la chaussure droite, enlève d'abord la gauche", "x": "« Quand tu te chausses, commence par le pied droit, et quand tu te déchausses, commence par le gauche. » <i>(Bukhârî 5855 · Muslim 2097)</i>"}, {"h": "18. 🪥 Utilise le siwak, surtout avant la prière", "x": "« Si je n'avais pas craint de trop charger ma communauté, je lui aurais ordonné le siwak à chaque prière. » <i>(Bukhârî 887 · Muslim 252)</i>"}, {"h": "19. 🥱 Couvre ta bouche quand tu bâilles", "x": "« Quand l'un de vous bâille, qu'il mette sa main sur sa bouche », et qu'il retienne le bâillement autant qu'il peut. <i>(Muslim 2995 · Bukhârî 6223)</i>"}, {"h": "20. 💧 Ne gaspille pas l'eau, même pour les ablutions", "x": "« Allah n'aime pas ceux qui commettent des excès » (Coran 7:31). Le Prophète ﷺ faisait ses ablutions avec très peu d'eau (un mudd, environ deux poignées). <i>(Bukhârî 201)</i>"}, {"h": "21. 🚻 En entrant aux toilettes, dis l'invocation", "x": "Le Prophète ﷺ disait : « Allâhumma innî a'ûdhu bika mina-l-khubuthi wa-l-khabâ'ith » (Ô Allah, je cherche refuge auprès de Toi contre les démons mâles et femelles). Entrer du pied gauche est recommandé par les savants, par analogie : ce n'est pas un hadith explicite. <i>(Bukhârî 142)</i>"}, {"h": "22. 🤐 Ne parle pas pendant que tu fais tes besoins", "x": "Un homme salua le Prophète ﷺ pendant qu'il urinait, et il ne lui rendit pas le salut tout de suite : il n'aimait pas mentionner Allah sans être en état de pureté. <i>(Muslim 370 · Abû Dâwûd 17)</i>"}, {"h": "23. ⛰️ « Allahou akbar » en montant, « Subhân Allah » en descendant", "x": "Jâbir rapporte : « Quand nous montions, nous disions Allahou akbar, et quand nous descendions, Subhân Allah. » Le hadith parle des montées et descentes en voyage. <i>(Bukhârî 2993)</i>"}, {"h": "24. 🕌 Fais tes prières surérogatoires chez toi", "x": "« La meilleure prière d'une personne est celle qu'elle fait chez elle, sauf les prières obligatoires. » Et : « Ne faites pas de vos maisons des tombes. » <i>(Bukhârî 731 · Bukhârî 432)</i>"}, {"h": "25. 🧳 En rentrant de voyage, prie deux rak'ât à la mosquée", "x": "Quand il rentrait de voyage, le Prophète ﷺ allait d'abord à la mosquée et y priait deux rak'ât avant de s'asseoir. <i>(Bukhârî 3088 · Muslim 716)</i>"}, {"h": "26. 🌗 Jeûne trois jours chaque mois", "x": "« Mon ami ﷺ m'a recommandé trois choses : jeûner trois jours par mois, prier les deux rak'ât de Duhâ, et faire le witr avant de dormir. » <i>(Bukhârî 1981 · Muslim 721)</i>"}, {"h": "27. 🤲 Demande à Allah tout ce dont tu as besoin", "x": "« Votre Seigneur a dit : Invoquez-Moi, Je vous répondrai » (Coran 40:60). Et : « Si tu demandes, demande à Allah. » <i>(Tirmidhî 2516 · hasan)</i>"}, {"h": "28. 🧭 Fais la prière d'Istikhâra quand tu hésites", "x": "Le Prophète ﷺ enseignait l'Istikhâra pour toute affaire comme il enseignait une sourate : deux rak'ât surérogatoires, puis l'invocation pour demander à Allah de choisir le bien. <i>(Bukhârî 1166 · Bukhârî 6382)</i>"}, {"h": "29. 🌍 Tes invocations personnelles peuvent être dans ta langue", "x": "Il n'y a pas de hadith précis sur ce point : c'est l'avis des savants pour l'invocation libre, en dehors de la prière (dans la prière, ils divergent). Allah comprend toutes les langues. <i>(Avis des savants)</i>"}], "note": "📚 Chaque conseil a été vérifié dans les recueils de hadiths (sunnah.com, grades d'al-Albânî et de Darussalam). Quand une liste qui circule déformait le hadith, la phrase a été corrigée. Les deux points qui reposent sur un avis des savants (le pied gauche aux toilettes, la langue de l'invocation) le disent clairement.", "src": "Bukhârî, Muslim, Abû Dâwûd, Tirmidhî · Coran (traduction Hamidullah)"});
   function renderRappels(){
     const box=document.querySelector("#rappelsContent"); if(!box) return;
     box.innerHTML=RAPPELS.map(function(r){
@@ -2612,6 +2638,15 @@
     "27#13":"رَضِيْتُ بِاللهِ رَبًّا، وبالإسْلامِ دِيْناً، وبِمُحَمَّدٍ نَبيًّا",
   };
   const CIT_PH={
+    /* Chapitre 25 (Après le salut), ajouté le 25/11/2026 (demande d'Aminata : phonétique des invocations après la prière). */
+    "25#0":"Astaghfirou-llâh, astaghfirou-llâh, astaghfirou-llâh. Allâhoumma anta-s-salâm, wa minka-s-salâm, tabârakta yâ dha-l-jalâli wa-l-ikrâm.",
+    "25#1":"Lâ ilâha illa-llâhou wahdahou lâ sharîka lah, lahou-l-moulkou wa lahou-l-hamdou, wa houwa 'alâ koulli shay'in qadîr. Allâhoumma lâ mâni'a limâ a'tayta, wa lâ mou'tiya limâ mana'ta, wa lâ yanfa'ou dha-l-jaddi minka-l-jadd.",
+    "25#2":"Lâ ilâha illa-llâhou wahdahou lâ sharîka lah, lahou-l-moulkou wa lahou-l-hamdou, wa houwa 'alâ koulli shay'in qadîr. Lâ hawla wa lâ qouwwata illâ billâh. Lâ ilâha illa-llâhou, wa lâ na'boudou illâ iyyâh, lahou-n-ni'matou wa lahou-l-fadlou wa lahou-th-thanâ'ou-l-hasan. Lâ ilâha illa-llâhou moukhlisîna lahou-d-dîna wa law kariha-l-kâfiroûn.",
+    "25#3":"Soubhâna-llâh (×33), al-hamdou lillâh (×33), Allâhou akbar (×33). Puis, pour faire 100 : Lâ ilâha illa-llâhou wahdahou lâ sharîka lah, lahou-l-moulkou wa lahou-l-hamdou, wa houwa 'alâ koulli shay'in qadîr.",
+    "25#4":"Qoul houwa-llâhou ahad. Allâhou-s-samad. Lam yalid wa lam yoûlad. Wa lam yakoun lahou koufouwan ahad. — Qoul a'oûdhou bi-rabbi-l-falaq. Min sharri mâ khalaq. Wa min sharri ghâsiqin idhâ waqab. Wa min sharri-n-naffâthâti fi-l-'ouqad. Wa min sharri hâsidin idhâ hasad. — Qoul a'oûdhou bi-rabbi-n-nâs. Maliki-n-nâs. Ilâhi-n-nâs. Min sharri-l-waswâsi-l-khannâs. Alladhî youwaswisou fî soudoûri-n-nâs. Mina-l-jinnati wa-n-nâs.",
+    "25#5":"Allâhou lâ ilâha illâ houwa-l-Hayyou-l-Qayyoûm, lâ ta'khoudhouhou sinatoun wa lâ nawm, lahou mâ fi-s-samâwâti wa mâ fi-l-ard, man dha-lladhî yashfa'ou 'indahou illâ bi-idhnih, ya'lamou mâ bayna aydîhim wa mâ khalfahoum, wa lâ youhîtoûna bi-shay'in min 'ilmihi illâ bimâ shâ', wasi'a koursiyyouhou-s-samâwâti wa-l-ard, wa lâ ya'oûdouhou hifdhouhoumâ, wa houwa-l-'Aliyyou-l-'Adhîm.",
+    "25#6":"Lâ ilâha illa-llâhou wahdahou lâ sharîka lah, lahou-l-moulkou wa lahou-l-hamdou, youhyî wa youmîtou, wa houwa 'alâ koulli shay'in qadîr. (×10, après Maghrib et Fajr)",
+    "25#7":"Allâhoumma innî as'alouka 'ilman nâfi'â, wa rizqan tayyibâ, wa 'amalan moutaqabbalâ. (après le salâm du Fajr)",
     /* Chapitre 27 (matin et soir), ajouté le 08/11/2026 à la demande de Wassim. */
     "27#0":"A'oûdhou billâhi mina-sh-shaytâni-r-rajîm. Allâhou lâ ilâha illâ houwa-l-Hayyou-l-Qayyoûm, lâ ta'khoudhouhou sinatoun wa lâ nawm, lahou mâ fi-s-samâwâti wa mâ fi-l-ard, man dha-lladhî yashfa'ou 'indahou illâ bi-idhnih, ya'lamou mâ bayna aydîhim wa mâ khalfahoum, wa lâ youhîtoûna bi-shay'in min 'ilmihi illâ bimâ shâ', wasi'a koursiyyouhou-s-samâwâti wa-l-ard, wa lâ ya'oûdouhou hifdhouhoumâ, wa houwa-l-'Aliyyou-l-'Adhîm.",
     "27#1":"Qoul houwa-llâhou ahad. Allâhou-s-samad. Lam yalid wa lam yoûlad. Wa lam yakoun lahou koufouwan ahad. — Qoul a'oûdhou bi-rabbi-l-falaq. Min sharri mâ khalaq. Wa min sharri ghâsiqin idhâ waqab. Wa min sharri-n-naffâthâti fi-l-'ouqad. Wa min sharri hâsidin idhâ hasad. — Qoul a'oûdhou bi-rabbi-n-nâs. Maliki-n-nâs. Ilâhi-n-nâs. Min sharri-l-waswâsi-l-khannâs. Alladhî youwaswisou fî soudoûri-n-nâs. Mina-l-jinnati wa-n-nâs.",
@@ -3794,56 +3829,104 @@
     else if(b.dataset.cit) gotoCitChapter(+b.dataset.cit);   // n'importe quel chapitre (33 = après le Witr…)
     else gotoLesson(b.dataset.lesson);
   });
-  /* ---------- Parcours « Je débute » ---------- */
+  /* ---------- Parcours « Je débute » (refait le 25/11/2026, maquette validée par Wassim) ----------
+     4 étapes qui OUVRENT directement ce qui existe déjà. Demande d'Aminata : phonétique, audio,
+     la prière du début au salâm, les invocations après la prière. */
   var PARCOURS=[
-    {id:"ablutions",ic:"💧",titre:"Les ablutions",txt:"Se purifier avant de prier : les gestes un par un.",p:"wudu"},
-    {id:"priere",ic:"🕌",titre:"Comment prier",txt:"Le déroulé complet. Appuie sur « ▶ Suivre pas à pas » pour être guidé.",p:"salat"},
-    {id:"fatiha",ic:"📖",titre:"Al-Fâtiha",txt:"La sourate qu'on récite à chaque rak'ah.",p:"fatiha"},
-    {id:"sourates",ic:"✦",titre:"Les petites sourates",txt:"Les sourates courtes à réciter après Al-Fâtiha.",p:"surah"},
-    {id:"premiere",ic:"✅",titre:"Ta 1re prière",txt:"Coche-la dans « Mes 5 prières » quand tu l'as faite.",p:"home"}
+    {id:"ablutions",titre:"Faire ses ablutions",tags:["💧 Étape par étape"]},
+    {id:"priere",titre:"Suivre la prière pas à pas",tags:["🔤 Phonétique","De l'intention au salâm"]},
+    {id:"auto",titre:"Écouter et répéter (mode auto)",tags:["🔊 Audio","Sans toucher l'écran"]},
+    {id:"apres",titre:"Les invocations après la prière",tags:["🔤 Phonétique","🔊 Audio"]}
   ];
-  var pcOuvert=false, pcMem=null;   // pcMem : repli si localStorage indisponible
+  var pcMem=null;   // repli si localStorage indisponible
   function parcoursEtat(){
-    try{ var e=JSON.parse(localStorage.getItem("dc_parcours")||"null"); if(e&&Array.isArray(e.done)) return {done:e.done, replie:!!e.replie}; }catch(x){}
+    try{ var e=JSON.parse(localStorage.getItem("dc_parcours")||"null"); if(e&&Array.isArray(e.done)) return {done:e.done.filter(function(id){return PARCOURS.some(function(s){return s.id===id;});}), replie:!!e.replie}; }catch(x){}
     return pcMem||{done:[],replie:false};
   }
   function parcoursSave(e){ pcMem=e; try{ localStorage.setItem("dc_parcours",JSON.stringify(e)); }catch(x){} }
   function renderParcours(){
     var box=$("#parcours"); if(!box) return;
     var e=parcoursEtat(), n=PARCOURS.filter(function(s){return e.done.indexOf(s.id)>=0;}).length;
-    if((e.replie||n===PARCOURS.length) && !pcOuvert){
-      box.className="parcours";
+    box.className="parcours";
+    if(e.replie||n===PARCOURS.length){
       box.innerHTML='<button class="pc-mini" data-pc="ouvrir">🌱 Mon parcours débutant ('+n+'/'+PARCOURS.length+') ›</button>';
       return;
     }
-    box.className="parcours"+(pcOuvert?" open":"");
-    box.innerHTML='<button class="pc-go" data-pc="ouvrir" aria-expanded="'+pcOuvert+'"><span class="pc-ic">🌱</span><span><b>Je débute — apprendre à prier, pas à pas</b><small>5 étapes, dans l\'ordre, avec ce qui est déjà dans l\'appli</small></span><span class="pc-chev">›</span></button>'
+    var suivante=PARCOURS.find(function(s){return e.done.indexOf(s.id)<0;});
+    box.innerHTML='<div class="pc-card"><div class="pc-head"><div class="pc-k">🌱 Ton parcours débutant</div>'
+      +'<b>Apprendre la prière en '+PARCOURS.length+' étapes</b><small>Tout est en phonétique française, avec l\'audio. Pas besoin de lire l\'arabe.</small>'
+      +'<div class="pc-bar"><i style="width:'+Math.round(100*n/PARCOURS.length)+'%"></i></div></div>'
       +'<div class="pc-steps">'+PARCOURS.map(function(s,i){
         var ok=e.done.indexOf(s.id)>=0;
-        return '<div class="pc-step'+(ok?' done':'')+'"><span class="pc-n" data-pc-coche="'+s.id+'" role="checkbox" aria-checked="'+ok+'" title="Cocher / décocher">'+(ok?'✓':(i+1))+'</span>'
-          +'<span class="pc-t"><b>'+s.ic+' '+s.titre+'</b><span>'+s.txt+'</span></span>'
-          +'<button class="pc-open" data-pc-etape="'+s.id+'">Ouvrir</button></div>';
-      }).join("")
+        return '<div class="pc-step'+(ok?' done':'')+(s===suivante?' next':'')+'" data-pc-etape="'+s.id+'" role="button" tabindex="0">'
+          +'<span class="pc-n" data-pc-coche="'+s.id+'" role="checkbox" aria-checked="'+ok+'" title="Cocher / décocher">'+(ok?'✓':(i+1))+'</span>'
+          +'<span class="pc-t"><b>'+s.titre+'</b><span class="pc-tags">'+s.tags.map(function(t){return '<span class="pc-tag">'+t+'</span>';}).join("")+'</span></span>'
+          +'<span class="pc-chev">›</span></div>';
+      }).join("")+'</div>'
       +'<div class="pc-foot"><span>'+n+' / '+PARCOURS.length+' faites</span><button class="pc-skip" data-pc="replier">Je connais déjà</button></div></div>';
   }
+  function pcAllerOnglet(p){ var tab=document.querySelector('.tab[data-p="'+p+'"]'); if(tab) tab.click(); window.scrollTo({top:0}); }
   function ouvrirEtape(id){
     var s=PARCOURS.find(function(x){return x.id===id;}); if(!s) return;
     var e=parcoursEtat(); if(e.done.indexOf(id)<0){ e.done.push(id); parcoursSave(e); }
     var g=$("#prayerGuide"); if(g&&g.classList.contains("show")) closeGuide();
-    var tab=document.querySelector('.tab[data-p="'+s.p+'"]'); if(tab) tab.click();
     renderParcours();
-    if(s.p==="home"){ var l=$("#salatList"); if(l) l.scrollIntoView({behavior:"smooth",block:"center"}); }
-    else window.scrollTo({top:0});
+    if(id==="ablutions") pcAllerOnglet("wudu");
+    else if(id==="priere"){ pcAllerOnglet("salat"); openGuide(); }
+    else if(id==="auto"){
+      pcAllerOnglet("salat");
+      var bt=$("#startAuto");
+      if(bt){ bt.scrollIntoView({behavior:"smooth",block:"center"}); bt.classList.remove("pc-pulse"); void bt.offsetWidth; bt.classList.add("pc-pulse"); }
+    }
+    else if(id==="apres") gotoCitChapter(25);
   }
   document.addEventListener("click",function(ev){
     var b=ev.target.closest("[data-pc],[data-pc-etape],[data-pc-coche]"); if(!b) return;
-    if(b.dataset.pcEtape){ ouvrirEtape(b.dataset.pcEtape); return; }
     var e=parcoursEtat();
     if(b.dataset.pcCoche){ var k=e.done.indexOf(b.dataset.pcCoche); if(k>=0) e.done.splice(k,1); else e.done.push(b.dataset.pcCoche); parcoursSave(e); renderParcours(); return; }
-    if(b.dataset.pc==="ouvrir"){ if(e.replie){ e.replie=false; parcoursSave(e); pcOuvert=true; } else pcOuvert=!pcOuvert; renderParcours(); }
-    else if(b.dataset.pc==="replier"){ e.replie=true; parcoursSave(e); pcOuvert=false; renderParcours(); }
+    if(b.dataset.pcEtape){ ouvrirEtape(b.dataset.pcEtape); return; }
+    if(b.dataset.pc==="ouvrir"){ e.replie=false; if(e.done.length>=PARCOURS.length) e.done=[]; parcoursSave(e); renderParcours(); }
+    else if(b.dataset.pc==="replier"){ e.replie=true; parcoursSave(e); renderParcours(); }
+  });
+  document.addEventListener("keydown",function(ev){
+    if(ev.key!=="Enter"&&ev.key!==" ") return;
+    var b=ev.target.closest&&ev.target.closest("[data-pc-etape]"); if(!b||ev.target!==b) return;
+    ev.preventDefault(); ouvrirEtape(b.dataset.pcEtape);
   });
   renderParcours();
+
+  /* ---------- Question au 1er lancement : « Où en es-tu avec la prière ? » ----------
+     Une seule fois (clé dc_niveau). « Je débute » : le parcours reste ouvert en haut de l'Accueil.
+     « Je connais les bases » / « Je prie déjà » : le parcours est replié. « Plus tard » : on ne
+     redemande pas, le parcours reste visible. Attend la fin de l'animation iOS et des autres fenêtres. */
+  (function(){
+    var CLE="dc_niveau";
+    try{ if(localStorage.getItem(CLE)) return; }catch(x){ return; }
+    function occupe(){ return !!document.querySelector("#dcIntro, .pg.show, .sheet.show, #drFond, #majBar.on, #prayerGuide.show"); }
+    function choisir(v){
+      try{ localStorage.setItem(CLE,v); }catch(x){}
+      var e=parcoursEtat();
+      if(v==="bases"||v==="prie"){ e.replie=true; parcoursSave(e); }
+      else if(v==="debute"){ e.replie=false; parcoursSave(e); }
+      renderParcours();
+      var f=$("#nvFond"); if(f){ f.classList.remove("on"); setTimeout(function(){ if(f.parentNode) f.parentNode.removeChild(f); },260); }
+      if(v==="debute"){ var h=$(".tab[data-p=\"home\"]"); if(h) h.click(); window.scrollTo({top:0}); var p=$("#parcours"); if(p){ p.classList.add("pc-pulse"); } }
+    }
+    function montrer(){
+      if(occupe()){ setTimeout(montrer,700); return; }
+      var f=document.createElement("div"); f.id="nvFond"; f.setAttribute("role","dialog"); f.setAttribute("aria-modal","true"); f.setAttribute("aria-labelledby","nvTitre");
+      f.innerHTML='<div class="nv-sheet"><div class="nv-ar">السلام عليكم</div>'
+        +'<h2 id="nvTitre">Où en es-tu avec la prière ?</h2><div class="nv-sub">On t\'emmène directement là où tu en as besoin.</div>'
+        +'<button class="nv-opt reco" data-nv="debute"><span class="nv-ic">🌱</span><span><b>Je débute</b><small>Je ne lis pas encore l\'arabe</small></span></button>'
+        +'<button class="nv-opt" data-nv="bases"><span class="nv-ic">📘</span><span><b>Je connais les bases</b><small>Je veux réviser et compléter</small></span></button>'
+        +'<button class="nv-opt" data-nv="prie"><span class="nv-ic">🕌</span><span><b>Je prie déjà</b><small>Horaires, Qibla, Coran</small></span></button>'
+        +'<button class="nv-later" data-nv="plus-tard">Plus tard</button></div>';
+      f.addEventListener("click",function(ev){ var b=ev.target.closest("[data-nv]"); if(b) choisir(b.dataset.nv); });
+      document.body.appendChild(f);
+      requestAnimationFrame(function(){ f.classList.add("on"); });
+    }
+    setTimeout(montrer,1200);
+  })();
 
   function gotoLesson(id){
     var tab=document.querySelector('.tab[data-p="apprendre"]');
