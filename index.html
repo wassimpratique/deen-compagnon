@@ -418,6 +418,18 @@
   .sx-b{border:1.5px solid var(--line);background:var(--card);color:var(--text);border-radius:999px;padding:8px 14px;font:inherit;font-weight:700;font-size:14px;cursor:pointer}
   .sx-b.on{border-color:var(--green);background:var(--green);color:#fff}
   .sx-audio{display:block;font-size:12.5px;color:var(--muted,#6b7280);margin-top:6px}
+  .cit-v{padding:10px 8px;border-top:1px dashed var(--line);border-radius:8px}
+  .cit-v:first-child{border-top:0}
+  .cit-v.on{background:var(--green-soft)}
+  .cit-v .ar{font-size:1.4rem;text-align:right;line-height:2}
+  .cit-qd summary{cursor:pointer;font-weight:700;color:var(--green);margin:8px 0;font-size:14px}
+  .cit-rep{display:flex;gap:8px;margin-top:12px}
+  .cit-rep-b{flex:1;display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:1px solid var(--ink);background:var(--ink);color:#fff;font:inherit;font-weight:700;font-size:15px;padding:12px 14px;border-radius:12px;cursor:pointer;text-align:left;font-variant-numeric:tabular-nums;transition:.1s}
+  .cit-rep-b b{font-size:20px}
+  .cit-rep-b small{font-weight:500;font-size:12px;opacity:.75}
+  .cit-rep-b:active{transform:scale(.98);background:var(--green)}
+  .cit-rep-b.done{background:var(--green-soft);color:var(--green);border-color:var(--green)}
+  .cit-rep-r{border:1px solid var(--line);background:var(--card);color:var(--muted,#6b7280);font:inherit;font-size:18px;padding:0 14px;border-radius:12px;cursor:pointer}
   .cit-note{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.5;margin-bottom:14px}
   .tloading2{color:var(--muted);text-align:center;padding:24px 12px;font-size:14px}
   /* Chargement : squelettes avec reflet (choix B de Wassim, 13/11) */
@@ -2655,6 +2667,21 @@
     "27#13":"رَضِيْتُ بِاللهِ رَبًّا، وبالإسْلامِ دِيْناً، وبِمُحَمَّدٍ نَبيًّا",
   };
   const CIT_PH={
+    /* Chapitres 1 (réveil) et 28 (coucher), ajoutés le 27/11/2026 (demande d'Asfaenti). */
+    "1#0":"Al-hamdou lillâhi-lladhî ahyânâ ba'da mâ amâtanâ, wa ilayhi-n-noushoûr.",
+    "1#1":"Lâ ilâha illa-llâhou wahdahou lâ sharîka lah, lahou-l-moulkou wa lahou-l-hamdou, wa houwa 'alâ koulli shay'in qadîr. Soubhâna-llâh, wa-l-hamdou lillâh, wa lâ ilâha illa-llâhou wa-llâhou akbar, wa lâ hawla wa lâ qouwwata illâ billâhi-l-'aliyyi-l-'adhîm. Rabbi-ghfir lî.",
+    "1#2":"Al-hamdou lillâhi-lladhî 'âfânî fî jasadî, wa radda 'alayya roûhî, wa adhina lî bi-dhikrih.",
+    "28#0":"Qoul houwa-llâhou ahad. Allâhou-s-samad. Lam yalid wa lam yoûlad. Wa lam yakoun lahou koufouwan ahad. — Qoul a'oûdhou bi-rabbi-l-falaq. Min sharri mâ khalaq. Wa min sharri ghâsiqin idhâ waqab. Wa min sharri-n-naffâthâti fi-l-'ouqad. Wa min sharri hâsidin idhâ hasad. — Qoul a'oûdhou bi-rabbi-n-nâs. Maliki-n-nâs. Ilâhi-n-nâs. Min sharri-l-waswâsi-l-khannâs. Alladhî youwaswisou fî soudoûri-n-nâs. Mina-l-jinnati wa-n-nâs. (×3)",
+    "28#1":"Allâhou lâ ilâha illâ houwa-l-Hayyou-l-Qayyoûm, lâ ta'khoudhouhou sinatoun wa lâ nawm, lahou mâ fi-s-samâwâti wa mâ fi-l-ard, man dha-lladhî yashfa'ou 'indahou illâ bi-idhnih, ya'lamou mâ bayna aydîhim wa mâ khalfahoum, wa lâ youhîtoûna bi-shay'in min 'ilmihi illâ bimâ shâ', wasi'a koursiyyouhou-s-samâwâti wa-l-ard, wa lâ ya'oûdouhou hifdhouhoumâ, wa houwa-l-'Aliyyou-l-'Adhîm.",
+    "28#3":"Bismika rabbî wada'tou janbî, wa bika arfa'ouh, fa-in amsakta nafsî fa-rhamhâ, wa in arsaltahâ fa-hfadhhâ, bimâ tahfadhou bihi 'ibâdaka-s-sâlihîn.",
+    "28#4":"Allâhoumma innaka khalaqta nafsî wa anta tawaffâhâ, laka mamâtouhâ wa mahyâhâ, in ahyaytahâ fa-hfadhhâ, wa in amattahâ fa-ghfir lahâ. Allâhoumma innî as'alouka-l-'âfiyah.",
+    "28#5":"Allâhoumma qinî 'adhâbaka yawma tab'athou 'ibâdak. (×3)",
+    "28#6":"Bismika-llâhoumma amoûtou wa ahyâ.",
+    "28#7":"Soubhâna-llâh (×33), al-hamdou lillâh (×33), Allâhou akbar (×34).",
+    "28#8":"Allâhoumma rabba-s-samâwâti-s-sab'i, wa rabba-l-ard, wa rabba-l-'arshi-l-'adhîm, rabbanâ wa rabba koulli shay', fâliqa-l-habbi wa-n-nawâ, wa mounzila-t-tawrâti wa-l-injîli wa-l-fourqân, a'oûdhou bika min sharri koulli shay'in anta âkhidhoun bi-nâsiyatih. Allâhoumma anta-l-awwalou fa-laysa qablaka shay', wa anta-l-âkhirou fa-laysa ba'daka shay', wa anta-dh-dhâhirou fa-laysa fawqaka shay', wa anta-l-bâtinou fa-laysa dounaka shay'. Iqdi 'anna-d-dayna, wa aghninâ mina-l-faqr.",
+    "28#9":"Al-hamdou lillâhi-lladhî at'amanâ wa saqânâ, wa kafânâ, wa âwânâ, fa-kam mimman lâ kâfiya lahou wa lâ mou'wî.",
+    "28#10":"Allâhoumma 'âlima-l-ghaybi wa-sh-shahâdah, fâtira-s-samâwâti wa-l-ard, rabba koulli shay'in wa malîkah, ash-hadou an lâ ilâha illâ ant, a'oûdhou bika min sharri nafsî, wa min sharri-sh-shaytâni wa shirkih, wa an aqtarifa 'alâ nafsî soû'an, aw ajourrahou ilâ mouslim.",
+    "28#13":"Allâhoumma aslamtou nafsî ilayk, wa fawwadtou amrî ilayk, wa wajjahtou wajhî ilayk, wa alja'tou dhahrî ilayk, raghbatan wa rahbatan ilayk, lâ malja'a wa lâ manjâ minka illâ ilayk, âmantou bi-kitâbika-lladhî anzalt, wa bi-nabiyyika-lladhî arsalt.",
     /* Chapitre 25 (Après le salut), ajouté le 25/11/2026 (demande d'Aminata : phonétique des invocations après la prière). */
     "25#0":"Astaghfirou-llâh, astaghfirou-llâh, astaghfirou-llâh. Allâhoumma anta-s-salâm, wa minka-s-salâm, tabârakta yâ dha-l-jalâli wa-l-ikrâm.",
     "25#1":"Lâ ilâha illa-llâhou wahdahou lâ sharîka lah, lahou-l-moulkou wa lahou-l-hamdou, wa houwa 'alâ koulli shay'in qadîr. Allâhoumma lâ mâni'a limâ a'tayta, wa lâ mou'tiya limâ mana'ta, wa lâ yanfa'ou dha-l-jaddi minka-l-jadd.",
@@ -2754,6 +2781,69 @@
       <div class="cit-hint">Après « Subhâna rabbiya-l-a'lâ », répète-la autant que tu veux. La version longue ci-dessous se fait en du'a, après la prière.</div>
     </div>`;
   }
+  /* ---------- Coran dans la Citadelle : récitation Al-Husary verset par verset ----------
+     Demande d'Asfaenti (27/11/2026) : dans les chapitres réveil / coucher, les longs passages
+     du Coran étaient lus par un autre récitateur que le reste de l'appli, sur un ton jugé trop
+     émotif pour apprendre. On les fait lire par Cheikh Al-Husary (récitation d'enseignement,
+     la même que l'onglet Coran), verset par verset, avec l'arabe + phonétique + français. */
+  const CIT_QA={ "1#3":"3:190-200", "28#0":"112:1-4,113:1-5,114:1-6", "28#1":"2:255",
+                 "28#2":"2:285-286", "28#11":"32:1-30", "28#12":"67:1-30" };
+  const CIT_QV={
+    "1#3":"Réciter les versets 190 à 200 de la sourate Âl 'Imrân (3), la fin de la sourate.",
+    "28#2":"Réciter les deux derniers versets de la sourate Al-Baqara (2:285-286).",
+    "28#11":"Sourate As-Sajda (n°32, « La Prosternation »), complète.",
+    "28#12":"Sourate Al-Mulk (n°67, « La Royauté »), complète."
+  };
+  const QCACHE={};
+  function qParse(q){ const out=[]; q.split(",").forEach(p=>{ const [s,r]=p.split(":"), [a,b]=r.split("-").map(Number); for(let i=a;i<=(b||a);i++) out.push([+s,i]); }); return out; }
+  async function citQPrefetch(n,items){
+    const need=new Set();
+    items.forEach((it,i)=>{ const k=n+"#"+i; if(CIT_QV[k]) qParse(CIT_QA[k]).forEach(([s])=>need.add(s)); });
+    await Promise.all([...need].filter(s=>!QCACHE[s]).map(s=>fetch("quran/"+s+".json").then(r=>r.json()).then(d=>{QCACHE[s]=d;}).catch(()=>{})));
+  }
+  function citQHas(k){ return qParse(CIT_QA[k]).every(([s])=>QCACHE[s]); }
+  function citQVerses(k){
+    const Q=qParse(CIT_QA[k]);
+    const rows=Q.map(([s,a])=>{ const v=(QCACHE[s]||[]).find(x=>x.n===a)||{};
+      return `<div class="cit-v"><div class="ar">${v.ar||""} <span class="num">${a}</span></div>${v.ph?`<div class="ph">${v.ph}</div>`:""}${v.fr?`<div class="fr">${v.fr}</div>`:""}</div>`; }).join("");
+    return Q.length>5?`<details class="cit-qd"><summary>📖 Afficher les ${Q.length} versets (arabe, phonétique, français)</summary>${rows}</details>`:rows;
+  }
+
+  /* ---------- Compteur intégré aux invocations à répéter ----------
+     Demande d'Asfaenti (27/11/2026) : compter les « ×3 / ×33 / ×100 » sans quitter la page
+     d'invocation pour aller au tasbîh. Nombre = celui déjà indiqué dans le texte de l'appli. */
+  const CIT_REP={
+    "25#3":[["Soubhâna-llâh",33],["Al-hamdou lillâh",33],["Allâhou akbar",33],["Lâ ilâha illa-llâhou wahdahou… (la 100ᵉ)",1]],
+    "25#6":10,
+    "27#1":3, "27#9":7, "27#12":3, "27#13":3, "27#17":100, "27#18":10, "27#19":100,
+    "27#20":3, "27#22":100, "27#23":3, "27#24":10,
+    "28#0":3, "28#5":3,
+    "28#7":[["Soubhâna-llâh",33],["Al-hamdou lillâh",33],["Allâhou akbar",34]]
+  };
+  const REP_ST={};
+  function repSeq(k){ const r=CIT_REP[k]; return Array.isArray(r)?r:[[null,r]]; }
+  function repInner(k){
+    const q=repSeq(k), st=REP_ST[k]||(REP_ST[k]={i:0,c:0,done:false});
+    const tot=q.reduce((t,x)=>t+x[1],0);
+    if(st.done) return `<button type="button" class="cit-rep-b done" data-k="${k}">✓ Terminé · ${tot}/${tot}</button><button type="button" class="cit-rep-r" data-k="${k}" aria-label="Remettre à zéro">↺</button>`;
+    const [lbl,t]=q[st.i];
+    return `<button type="button" class="cit-rep-b" data-k="${k}"><span>📿 ${lbl?lbl+" · ":""}<b>${st.c}</b> / ${t}</span><small>Appuie à chaque fois que tu la dis</small></button><button type="button" class="cit-rep-r" data-k="${k}" aria-label="Remettre à zéro">↺</button>`;
+  }
+  function repHtml(k){ return CIT_REP[k]?`<div class="cit-rep" data-k="${k}">${repInner(k)}</div>`:""; }
+  document.addEventListener("click",e=>{
+    const b=e.target.closest(".cit-rep-b,.cit-rep-r"); if(!b) return;
+    const k=b.dataset.k, q=repSeq(k), st=REP_ST[k]||(REP_ST[k]={i:0,c:0,done:false});
+    if(b.classList.contains("cit-rep-r")){ st.i=0; st.c=0; st.done=false; }
+    else if(!st.done){
+      st.c++;
+      if(st.c>=q[st.i][1]){
+        if(st.i+1<q.length){ st.i++; st.c=0; try{navigator.vibrate&&navigator.vibrate(80);}catch(_){} }
+        else { st.done=true; try{navigator.vibrate&&navigator.vibrate([60,60,140]);}catch(_){} }
+      }
+    }
+    const box=b.closest(".cit-rep"); if(box) box.innerHTML=repInner(k);
+  });
+
   function frFor(n,i,fr){ return (fr&&fr.trim())?fr:(CIT_FR_OVERRIDE[n+"#"+i]||""); }
 
   // Chapitres descriptifs (sans du'a à réciter) que le parseur renvoie vides
@@ -2883,6 +2973,7 @@
       const isDeath=DEATH_CHAPS.includes(+n);
       const isMS=(+n===27);
       let mom=isMS?(citMoment||momentParDefaut()):null; citMoment=null;
+      await citQPrefetch(n,items);
       const render=()=>{
         if(seqIn(c)) seqHalt();
         const fem=isDeath && defuntSexe()==="f";
@@ -2895,13 +2986,15 @@
             if(isMS && CIT27_QUAND[i] && CIT27_QUAND[i]!==mom) return "";
             const key=n+"#"+i, F=fem?CIT_FEM[key]:null, V=isMS&&CIT27_VAR[i]?CIT27_VAR[i][mom]:null;
             const ar=F?F.ar:V?V.ar:(CIT_AR[key]||it.ar), ph=F?F.ph:V?V.ph:CIT_PH[key], fr=F?F.fr:V?V.fr:((isMS&&CIT27_FR[i])||frFor(n,i,it.fr));
+            const QV=!!(CIT_QV[key]&&citQHas(key)), QA=CIT_QA[key];
             return `<div class="ayah">
             ${isMS?`<div class="cit-tag">${tag27(i)}</div>`:""}
             ${key==="55#0"?'<div class="cit-tag">🤲 Version longue — en du\'a, après la prière</div>':""}
-            ${ar?`<div class="ar" style="font-size:1.5rem;text-align:right;margin-bottom:6px">${ar}</div>`:""}
-            ${ph?`<div class="ph">${ph}</div>`:""}
-            ${fr?`<div class="fr">${fr}</div>`:""}
-            ${V&&mom==="s"?'<span class="sx-audio">🔇 Pas encore d\'audio pour la version du soir : lis le texte ci-dessus.</span>':it.audio?`<button class="play" data-url="${it.audio}">▶ Écouter</button>${F?'<span class="sx-audio">L\'audio est récité au masculin (lahou…) : lis le texte au féminin ci-dessus.</span>':""}`:""}
+            ${QV?"":ar?`<div class="ar" style="font-size:1.5rem;text-align:right;margin-bottom:6px">${ar}</div>`:""}
+            ${QV?"":ph?`<div class="ph">${ph}</div>`:""}
+            ${QV?`<div class="fr">${CIT_QV[key]}</div>${citQVerses(key)}`:fr?`<div class="fr">${fr}</div>`:""}
+            ${QA?`<button class="play" data-q="${QA}">▶ Écouter</button><span class="sx-audio">🎧 Cheikh Al-Husary, récitation d'enseignement, verset par verset (comme le Coran dans l'appli).</span>`:V&&mom==="s"?'<span class="sx-audio">🔇 Pas encore d\'audio pour la version du soir : lis le texte ci-dessus.</span>':it.audio?`<button class="play" data-url="${it.audio}">▶ Écouter</button>${F?'<span class="sx-audio">L\'audio est récité au masculin (lahou…) : lis le texte au féminin ci-dessus.</span>':""}`:""}
+            ${repHtml(key)}
           </div>`;}).join(""):'<p class="tloading2">Chapitre vide.</p>');
         const pb=[...c.querySelectorAll(".play")];
         if(pb.length>=4) pb[0].closest(".ayah").before(seqMake(pb,"▶ Tout écouter · "+pb.length+" invocations"));
@@ -3972,7 +4065,20 @@
   const RECITER="Husary_Muallim_128kbps";
   const audioUrl=(s,a)=>`https://everyayah.com/data/${RECITER}/${String(s).padStart(3,"0")}${String(a).padStart(3,"0")}.mp3`;
   const player=new Audio(); let playingBtn=null;
-  function resetBtn(b){ if(b){ b.innerHTML="▶ Écouter"; b.closest(".ayah,.step")?.classList.remove("playing"); } }
+  function resetBtn(b){ if(b){ b.innerHTML=(b.dataset.q&&b._qi>0)?"▶ Reprendre · "+(b._qi+1)+"/"+qParse(b.dataset.q).length:"▶ Écouter"; b.closest(".ayah,.step")?.classList.remove("playing"); } }
+  /* Bouton data-q="s:a-b,…" : lit une suite de versets (Al-Husary) avec un seul bouton. */
+  function qGo(b){
+    const Q=qParse(b.dataset.q), [s,a]=Q[b._qi];
+    player.src=audioUrl(s,a); b.innerHTML="⏸ Pause · "+(b._qi+1)+"/"+Q.length;
+    const box=b.closest(".ayah"); if(box) box.querySelectorAll(".cit-v").forEach((v,i)=>v.classList.toggle("on",i===b._qi));
+    player.play().catch(()=>{ b.innerHTML="⚠️ indispo"; if(seqBtns && seqBtns[seqIdx]===b) setTimeout(()=>seqPlay(seqIdx+1),700); });
+  }
+  function qClick(b){
+    if(playingBtn===b && !player.paused){ player.pause(); resetBtn(b); playingBtn=null; return; }
+    resetBtn(playingBtn);
+    if(!(b._qi>0 && b._qi<qParse(b.dataset.q).length)) b._qi=0;
+    playingBtn=b; b.closest(".ayah,.step")?.classList.add("playing"); qGo(b);
+  }
 
   /* ---------- TOUT ÉCOUTER : enchaîne les ▶ d'un bloc ----------
      Citadelle (chapitres de 4 invocations et plus), Al-Kahf, Al-Mulk, petites
@@ -4009,13 +4115,16 @@
   document.addEventListener("click",e=>{
     const b=e.target.closest(".play"); if(!b) return;
     if(e.isTrusted && seqBtns) seqStop();
+    if(b.dataset.q){ qClick(b); return; }
     if(playingBtn===b && !player.paused){ player.pause(); resetBtn(b); playingBtn=null; return; }
     resetBtn(playingBtn);
     player.src = b.dataset.url ? b.dataset.url : audioUrl(b.dataset.s,b.dataset.a);
     player.play().catch(()=>{ b.innerHTML="⚠️ indispo"; if(seqBtns && seqBtns[seqIdx]===b) setTimeout(()=>seqPlay(seqIdx+1),700); });
     b.innerHTML="⏸ Pause"; b.closest(".ayah,.step")?.classList.add("playing"); playingBtn=b;
   });
-  player.onended=()=>{ const was=playingBtn; resetBtn(playingBtn); playingBtn=null; if(seqBtns && was && seqBtns[seqIdx]===was) seqPlay(seqIdx+1); };
+  player.onended=()=>{ const was=playingBtn;
+    if(was && was.dataset.q){ if(was._qi+1<qParse(was.dataset.q).length){ was._qi++; qGo(was); return; } was._qi=0; was.closest(".ayah")?.querySelectorAll(".cit-v.on").forEach(v=>v.classList.remove("on")); }
+    resetBtn(playingBtn); playingBtn=null; if(seqBtns && was && seqBtns[seqIdx]===was) seqPlay(seqIdx+1); };
 
   /* ================= HORAIRES DE PRIÈRE =================================
      Trois sources possibles, choisies par l'utilisateur dans l'écran « Lieu » :
