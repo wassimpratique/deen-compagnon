@@ -509,7 +509,7 @@ DC_I18N.content("en", "salat", [
  {
   "n": "Opening supplication (istiftâh)",
   "d": "Hands on the chest (the right over the left). Recite the opening supplication:",
-  "x": "<span class=\"tr-fr\" lang=\"fr\">« Gloire et louange à Toi ô Allah ; béni soit Ton Nom, élevée Ta Majesté, nulle divinité hormis Toi »</span>"
+  "x": "“Glory be to You, O Allah, and praise. Blessed is Your name, exalted is Your greatness, and there is nothing worthy of worship but You”"
  },
  {
   "n": "Isti'âdha (A'oûdhu) + Al-Fâtiha + surah",
@@ -524,7 +524,7 @@ DC_I18N.content("en", "salat", [
  {
   "n": "Standing up again (I'tidâl)",
   "d": "Stand up again, raising your hands and saying, then once standing:",
-  "x": "<span class=\"tr-fr\" lang=\"fr\">« Allah entend qui Le loue — Seigneur, à Toi la louange »</span>"
+  "x": "“Allah listens to he who praises Him; praise be to You, Our Lord!”"
  },
  {
   "n": "Soujoûd (prostration)",

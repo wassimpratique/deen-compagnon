@@ -60,56 +60,56 @@ DC_I18N.content("en", "rappels_jour", [
   "_chk": {
    "src": "Hadith · Al-Bukhârî"
   },
-  "fr": "@fr",
+  "fr": "“Verily, the reward of deeds depends on intentions…”",
   "src": "Hadith · Al-Bukhârî"
  },
  {
   "_chk": {
    "src": "Hadith · Muslim"
   },
-  "fr": "@fr",
+  "fr": "“Religion is sincerity.”",
   "src": "Hadith · Muslim"
  },
  {
   "_chk": {
    "src": "Hadith · Al-Bukhârî & Muslim"
   },
-  "fr": "@fr",
+  "fr": "“Whoever believes in Allah and the Last Day should say what is good or keep silent.”",
   "src": "Hadith · Al-Bukhârî & Muslim"
  },
  {
   "_chk": {
    "src": "Hadith · Al-Bukhârî & Muslim"
   },
-  "fr": "@fr",
+  "fr": "“None of you believes until he loves for his brother what he loves for himself.”",
   "src": "Hadith · Al-Bukhârî & Muslim"
  },
  {
   "_chk": {
    "src": "Hadith · At-Tirmidhî"
   },
-  "fr": "@fr",
+  "fr": "“Fear Allah wherever you are…”",
   "src": "Hadith · At-Tirmidhî"
  },
  {
   "_chk": {
    "src": "Hadith · Muslim"
   },
-  "fr": "@fr",
+  "fr": "“Purity is half of faith…”",
   "src": "Hadith · Muslim"
  },
  {
   "_chk": {
    "src": "Hadith · Abû Dâwûd & At-Tirmidhî"
   },
-  "fr": "@fr",
+  "fr": "“He who does not thank people in fact does not thank Allah.”",
   "src": "Hadith · Abû Dâwûd & At-Tirmidhî"
  },
  {
   "_chk": {
    "src": "Hadith · Al-Bukhârî"
   },
-  "fr": "@fr",
+  "fr": "“A Muslim is the one from whose tongue and hand Muslims are safe…”",
   "src": "Hadith · Al-Bukhârî"
  },
  {

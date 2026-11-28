@@ -6,7 +6,7 @@ DC_I18N.content("en", "duas", [
   },
   "cat": "Daily life",
   "title": "Asking forgiveness (istighfâr)",
-  "virtue": "The Prophet ﷺ said: <span class=\"tr-fr\" lang=\"fr\">« Par Allah, je demande pardon à Allah et je me repens à Lui plus de soixante-dix fois par jour. »</span> He, whose past and future sins were forgiven.",
+  "virtue": "The Prophet ﷺ said: “By Allah! I ask Allah for forgiveness and repent to Him more than seventy times a day.” He, whose past and future sins were forgiven.",
   "when": "<b>About 100 times a day</b> — the Prophet ﷺ said: <span class=\"tr-fr\" lang=\"fr\">« Ô gens, repentez-vous à Allah et demandez-Lui pardon, car moi je me repens à Lui cent fois par jour »</span> (Muslim n° 2702). Spread them over the day: while walking, on public transport, before sleeping. After a sin, and even without any particular reason.",
   "fr": "@fr",
   "src": "Hadîth · reported by Al-Bukhârî (n° 6307), narrated by Abû Hurayra"

@@ -552,6 +552,8 @@
   .hd-no{display:inline-block;background:var(--ink);color:#fff;font-weight:700;font-size:12.5px;padding:3px 11px;border-radius:999px;margin-bottom:8px}
   .hd-ar{font-family:"Amiri",serif;direction:rtl;text-align:right;font-size:1.5rem;color:var(--ink);line-height:2;margin-bottom:8px}
   .hd-fr{color:var(--text);font-size:14.5px;line-height:1.65}
+  .hd-ref{color:var(--muted);font-size:12.5px;margin-top:8px}
+  .hd-credit{color:var(--muted);font-size:12px;font-style:italic;line-height:1.5;margin:6px 4px 18px}
   /* comprendre les sourates de la priere */
   .sens-box{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--green);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;margin-bottom:12px;font-size:14.5px;line-height:1.6;color:var(--text)}
   .sens-box .lbl{display:block;font-weight:700;color:var(--green);font-size:13px;margin-bottom:4px}
@@ -2025,10 +2027,17 @@
   function renderHadiths(){
     if(hadithsLoaded) return;
     var box=document.querySelector("#hadithsContent"); if(!box) return;
-    fetch("hadiths/nawawi.json").then(function(r){return r.json();}).then(function(list){
+    /* Texte arabe, français et anglais de HadeethEnc.com (tools/build_nawawi.py), affichés tels quels :
+       leurs conditions interdisent toute modification et demandent de citer la source et la version. */
+    fetch("hadiths/nawawi.json").then(function(r){return r.json();}).then(function(data){
+      var list=Array.isArray(data)?data:data.hadiths, en=(I18N.lang==="en"), info=data.info||{}, ver=(info.versions||{})[en?"en":"fr"]||"";
+      var hesc=function(t){ return String(t==null?"":t).replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c];}).replace(/\n/g,"<br>"); };
       box.innerHTML=list.map(function(h){
-        return '<div class="hd"><span class="hd-no">Hadith '+h.n+'</span><div class="hd-ar">'+h.ar+'</div><div class="hd-fr'+I18N.pendingClass()+'">'+h.fr+'</div></div>';
-      }).join("");
+        var t=en&&h.en?h.en:h.fr, ref=h.ref?(en?h.ref.en:h.ref.fr):"";
+        return '<div class="hd"><span class="hd-no">Hadith '+h.n+'</span><div class="hd-ar">'+hesc(h.ar)+'</div><div class="hd-fr" data-noi18n>'+hesc(t)+'</div>'+(ref?'<div class="hd-ref" data-noi18n>'+hesc(ref)+'</div>':'')+'</div>';
+      }).join("")+(info.source?'<p class="hd-credit" data-noi18n>'+(en
+        ?'Translation: <a href="https://hadeethenc.com/en" target="_blank" rel="noopener">HadeethEnc.com</a> (Encyclopedia of Translated Prophetic Hadiths), English '+ver+'. Published text, unmodified.'
+        :'Traduction : <a href="https://hadeethenc.com/fr" target="_blank" rel="noopener">HadeethEnc.com</a> (Encyclopédie des hadiths prophétiques traduits), version française '+ver+'. Texte publié, non modifié.')+'</p>':"");
       hadithsLoaded=true;
     }).catch(function(){ box.innerHTML='<p class="lead">Impossible de charger les hadiths (vérifie ta connexion).</p>'; });
   }

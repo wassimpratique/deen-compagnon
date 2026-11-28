@@ -8,7 +8,7 @@ DC_I18N.content("en", "lessons_a", {
   "sections": [
    {
     "h": "Where do they come from?",
-    "b": "The Prophet ﷺ said: <span class=\"tr-fr\" lang=\"fr\">« L'Islam est bâti sur cinq (piliers). »</span> These are the five acts on which a Muslim's life is founded."
+    "b": "The Prophet ﷺ said: “Islam is built on five…” These are the five acts on which a Muslim's life is founded."
    },
    {
     "h": "1. The Shahâda — the testimony of faith",
@@ -164,7 +164,7 @@ DC_I18N.content("en", "lessons_a", {
   "sections": [
    {
     "h": "Why learn them?",
-    "b": "“And to Allāh belong the best names, so invoke Him by them…” (Quran 7:180). The Prophet ﷺ said: <span class=\"tr-fr\" lang=\"fr\">« Allah a <b>99 noms</b>, cent moins un ; quiconque les <b>assimile</b> (les apprend, les comprend et agit selon leur sens) entre au Paradis. »</span> (Bukhârî, Muslim)"
+    "b": "“And to Allāh belong the best names, so invoke Him by them…” (Quran 7:180). The Prophet ﷺ said: “Verily, Allah has ninety-nine names, one-hundred minus one. Whoever memorizes them all will enter Paradise.” (Bukhârî, Muslim)"
    },
    {
     "h": "The 99 names",
@@ -272,7 +272,7 @@ DC_I18N.content("en", "lessons_a", {
    },
    {
     "h": "Sincerity (Ikhlâs)",
-    "b": "Acting <b>for Allah alone</b>, not to be seen. <span class=\"tr-fr\" lang=\"fr\">« Les actes ne valent que par les intentions. »</span> (Bukhârî)"
+    "b": "Acting <b>for Allah alone</b>, not to be seen. “Verily, the reward of deeds depends on intentions…” (Bukhârî)"
    },
    {
     "h": "Truthfulness (Sidq)",

@@ -100,7 +100,7 @@ DC_I18N.content("en", "lessons_b", {
    },
    {
     "h": "Extra sunna (not regular)",
-    "b": "<b>4 rak'ât before 'Asr</b>: <span class=\"tr-fr\" lang=\"fr\">« Qu'Allah fasse miséricorde à celui qui prie quatre rak'ât avant 'Asr. »</span> <i>(Abû Dâwûd 1271, at-Tirmidhî 430, hadith hasan)</i><br><b>2 rak'ât before Maghrib</b>: the Prophet ﷺ said three times <span class=\"tr-fr\" lang=\"fr\">« Priez avant Maghrib »</span>, and the third time: <span class=\"tr-fr\" lang=\"fr\">« <b>pour qui le veut</b> »</span> <i>(Bukhârî 1183)</i>.<br><b>Between the adhân and the iqâma</b> of every prayer: <span class=\"tr-fr\" lang=\"fr\">« Entre les deux appels, il y a une prière… pour qui le veut. »</span> <i>(Bukhârî 624)</i><br><br>These are bonuses: good, but without the regularity of the 12."
+    "b": "<b>4 rak'ât before 'Asr</b>: “May Allah have mercy on whoever offers four Rak‘ahs before the ‘Asr prayer.” <i>(Abû Dâwûd 1271, at-Tirmidhî 430, hadith hasan)</i><br><b>2 rak'ât before Maghrib</b>: the Prophet ﷺ said three times <span class=\"tr-fr\" lang=\"fr\">« Priez avant Maghrib »</span>, and the third time: <span class=\"tr-fr\" lang=\"fr\">« <b>pour qui le veut</b> »</span> <i>(Bukhârî 1183)</i>.<br><b>Between the adhân and the iqâma</b> of every prayer: <span class=\"tr-fr\" lang=\"fr\">« Entre les deux appels, il y a une prière… pour qui le veut. »</span> <i>(Bukhârî 624)</i><br><br>These are bonuses: good, but without the regularity of the 12."
    },
    {
     "h": "How to pray them",
@@ -164,7 +164,7 @@ DC_I18N.content("en", "lessons_b", {
    },
    {
     "h": "2. Dust off your bed",
-    "b": "<span class=\"tr-fr\" lang=\"fr\">« Quand l'un de vous va se coucher, qu'il <b>secoue son lit</b>, car il ne sait pas ce qui s'y est posé après lui. »</span> Then he says: <i>Bismika rabbî wada'tu janbî, wa bika arfa'uh. In amsakta nafsî fa-rhamhâ, wa in arsaltahâ fa-hfazhâ bimâ tahfazu bihi 'ibâdaka-s-sâlihîn</i> — <span class=\"tr-fr\" lang=\"fr\">« En Ton nom, mon Seigneur, je pose mon flanc et par Toi je le relève. Si Tu reprends mon âme, fais-lui miséricorde ; si Tu la renvoies, protège-la comme Tu protèges Tes serviteurs vertueux. »</span> <i>(Bukhârî 6320)</i>"
+    "b": "“When any one of you goes to his bed, let him dust off his bed … for indeed he does not know what came unto it after he had left it.” Then he says: <i>Bismika rabbî wada'tu janbî, wa bika arfa'uh. In amsakta nafsî fa-rhamhâ, wa in arsaltahâ fa-hfazhâ bimâ tahfazu bihi 'ibâdaka-s-sâlihîn</i> — “In Your Name, O my Lord, I place my side (on the bed), and by You I will lift it. If You take my soul, then have mercy on it, and if You send it, then protect it as You protect Your righteous slaves.” <i>(Bukhârî 6320)</i>"
    },
    {
     "h": "3. Ayat al-Kursi",
@@ -252,7 +252,7 @@ DC_I18N.content("en", "lessons_b", {
    },
    {
     "h": "The merit of the one who learns",
-    "b": "<span class=\"tr-fr\" lang=\"fr\">« <b>Celui qui emprunte un chemin par lequel il recherche un savoir, Allah lui facilite par cela un chemin vers le Paradis.</b> »</span> (Muslim 2699)<br><br>This hadith is first about religious knowledge. But what turns secular study into worship is <b>the intention</b>: learning a trade to feed your family without depending on anyone, to heal people, to build something useful — that is a rewarded intention. The same revision, with or without that intention, doesn't carry the same weight."
+    "b": "“<b>Whoever treads a path seeking knowledge, Allah will make easy for him a path to Paradise.</b>” (Muslim 2699)<br><br>This hadith is first about religious knowledge. But what turns secular study into worship is <b>the intention</b>: learning a trade to feed your family without depending on anyone, to heal people, to build something useful — that is a rewarded intention. The same revision, with or without that intention, doesn't carry the same weight."
    },
    {
     "h": "At school: a grade is worth nothing without honesty",
@@ -280,11 +280,11 @@ DC_I18N.content("en", "lessons_b", {
    },
    {
     "h": "The prophets worked with their hands",
-    "b": "<span class=\"tr-fr\" lang=\"fr\">« <b>Personne n'a jamais mangé de meilleure nourriture que celle qu'il gagne du travail de sa main. Le prophète Dâwûd — David — mangeait du travail de sa main.</b> »</span> (al-Bukhârî 2072): he was a <b>blacksmith</b>, even though he was a king.<br><br>• <b>Mûsâ</b> ﷺ worked eight years as a shepherd to pay for his marriage (Quran 28:27).<br>• <span class=\"tr-fr\" lang=\"fr\">« Aucun prophète n'a été envoyé sans avoir gardé les moutons. »</span> (al-Bukhârî 2262)<br>• The Prophet ﷺ himself was a shepherd, then a <b>merchant</b>, to the point of leading the caravans of Khadîja رضي الله عنها.<br><br>If work took people away from Allah, the best of men would not have done it."
+    "b": "“<b>No one has ever eaten food better than that which his hands have earned. Indeed, Prophet Dawūd (peace be upon him) used to eat from the earnings of his own hands.</b>” (al-Bukhârî 2072): he was a <b>blacksmith</b>, even though he was a king.<br><br>• <b>Mûsâ</b> ﷺ worked eight years as a shepherd to pay for his marriage (Quran 28:27).<br>• <span class=\"tr-fr\" lang=\"fr\">« Aucun prophète n'a été envoyé sans avoir gardé les moutons. »</span> (al-Bukhârî 2262)<br>• The Prophet ﷺ himself was a shepherd, then a <b>merchant</b>, to the point of leading the caravans of Khadîja رضي الله عنها.<br><br>If work took people away from Allah, the best of men would not have done it."
    },
    {
     "h": "Tawakkul isn't sitting still",
-    "b": "<span class=\"tr-fr\" lang=\"fr\">« <b>Si vous placiez votre confiance en Allah comme il se doit, Il vous accorderait votre subsistance comme Il l'accorde aux oiseaux : ils partent le matin le ventre vide et reviennent le soir repus.</b> »</span> (at-Tirmidhî 2344 — authentic)<br><br>Read carefully: <b>the bird goes out</b>. It doesn't receive its food in its nest. Tawakkul means doing what depends on you <b>then</b> relying on Allah for the result — not replacing effort with a supplication.<br><br>A man asked: <span class=\"tr-fr\" lang=\"fr\">« Dois-je attacher ma chamelle ou m'en remettre à Allah ? »</span> He ﷺ replied: <span class=\"tr-fr\" lang=\"fr\">« <b>Attache-la, et place ta confiance en Allah.</b> »</span> (at-Tirmidhî 2517)"
+    "b": "“<b>If only you rely upon Allah the way you should, He will provide for you as He provides for birds: They set out hungry in the morning and return with full bellies in the evening.</b>” (at-Tirmidhî 2344 — authentic)<br><br>Read carefully: <b>the bird goes out</b>. It doesn't receive its food in its nest. Tawakkul means doing what depends on you <b>then</b> relying on Allah for the result — not replacing effort with a supplication.<br><br>A man asked: <span class=\"tr-fr\" lang=\"fr\">« Dois-je attacher ma chamelle ou m'en remettre à Allah ? »</span> He ﷺ replied: <span class=\"tr-fr\" lang=\"fr\">« <b>Attache-la, et place ta confiance en Allah.</b> »</span> (at-Tirmidhî 2517)"
    },
    {
     "h": "What really counts: the source, not the amount",
@@ -320,7 +320,7 @@ DC_I18N.content("en", "lessons_b", {
    },
    {
     "h": "So where is the real danger?",
-    "b": "Listen to what he ﷺ feared for us: <span class=\"tr-fr\" lang=\"fr\">« <b>Ce n'est pas la pauvreté que je crains pour vous. Ce que je crains, c'est que la dounia vous soit ouverte largement comme elle l'a été à ceux d'avant vous, que vous rivalisiez pour elle comme ils ont rivalisé, et qu'elle vous détruise comme elle les a détruits.</b> »</span> (al-Bukhârî 3158, Muslim 2961)<br><br>The danger isn't having. It's the <b>race</b> — always wanting more because someone else has more. And: <span class=\"tr-fr\" lang=\"fr\">« <b>Sois dans ce monde comme un étranger, ou un voyageur de passage.</b> »</span> (al-Bukhârî 6416). Note well: a traveller <b>prepares his journey</b> with care — he doesn't stop living, he simply doesn't forget where he is going."
+    "b": "Listen to what he ﷺ feared for us: <span class=\"tr-fr\" lang=\"fr\">« <b>Ce n'est pas la pauvreté que je crains pour vous. Ce que je crains, c'est que la dounia vous soit ouverte largement comme elle l'a été à ceux d'avant vous, que vous rivalisiez pour elle comme ils ont rivalisé, et qu'elle vous détruise comme elle les a détruits.</b> »</span> (al-Bukhârî 3158, Muslim 2961)<br><br>The danger isn't having. It's the <b>race</b> — always wanting more because someone else has more. And: “<b>Be in this world as if you are a stranger or a wayfarer.</b>” (al-Bukhârî 6416). Note well: a traveller <b>prepares his journey</b> with care — he doesn't stop living, he simply doesn't forget where he is going."
    },
    {
     "h": "Building, until the last day",
@@ -348,7 +348,7 @@ DC_I18N.content("en", "lessons_b", {
    },
    {
     "h": "Doing well what you do (al-itqân)",
-    "b": "The Prophet ﷺ defined <b>ihsân</b>: <span class=\"tr-fr\" lang=\"fr\">« adorer Allah comme si tu Le voyais ; car si tu ne Le vois pas, Lui te voit. »</span> (al-Bukhârî, Muslim — hadith of Jibrîl). This awareness doesn't stop at the prayer mat: it applies to your work, even when nobody is checking.<br><br>People often quote: <span class=\"tr-fr\" lang=\"fr\">« Allah aime, lorsque l'un de vous fait un travail, qu'il le fasse avec <b>maîtrise</b>. »</span> (al-Bayhaqî). <i>⚠️ Honestly: its chain is disputed</i> — al-Albânî graded it authentic through its supporting narrations, other scholars graded it weak. But its <b>meaning</b> is confirmed by the ihsân above. Work well: your client may not see it, nor your boss — Allah does."
+    "b": "The Prophet ﷺ defined <b>ihsân</b>: “…to worship Allah as if you see Him, for if you do not see Him, He sees you.” (al-Bukhârî, Muslim — hadith of Jibrîl). This awareness doesn't stop at the prayer mat: it applies to your work, even when nobody is checking.<br><br>People often quote: <span class=\"tr-fr\" lang=\"fr\">« Allah aime, lorsque l'un de vous fait un travail, qu'il le fasse avec <b>maîtrise</b>. »</span> (al-Bayhaqî). <i>⚠️ Honestly: its chain is disputed</i> — al-Albânî graded it authentic through its supporting narrations, other scholars graded it weak. But its <b>meaning</b> is confirmed by the ihsân above. Work well: your client may not see it, nor your boss — Allah does."
    },
    {
     "h": "You become who you spend time with",

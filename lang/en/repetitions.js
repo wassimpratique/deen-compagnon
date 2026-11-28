@@ -25,7 +25,7 @@ DC_I18N.content("en", "repetitions", [
   "g": "During the day",
   "t": "Subhânallâhi wa bihamdih",
   "fr": "@fr",
-  "src": "<span class=\"tr-fr\" lang=\"fr\">« Celui qui la dit cent fois dans la journée, ses péchés sont effacés, seraient-ils comme l'écume de la mer »</span> — Al-Bukhârî and Muslim."
+  "src": "“Whoever says ‘subhān Allah wa bihamdih (glory be to Allah, and praise be to Him)’ one hundred times a day, his sins will be erased, even if they were as much as the foam of the sea.” — Al-Bukhârî and Muslim."
  },
  {
   "_chk": {

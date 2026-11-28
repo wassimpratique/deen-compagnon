@@ -40,7 +40,7 @@ DC_I18N.content("en", "rappels", [
    },
    {
     "h": "2. 🍽️ A third for food, a third for drink, a third for breath",
-    "x": "<span class=\"tr-fr\" lang=\"fr\">« L'homme ne remplit pas de pire récipient que son ventre. Quelques bouchées lui suffisent ; sinon, un tiers pour la nourriture, un tiers pour la boisson et un tiers pour le souffle. »</span> <i>(Tirmidhî 2380 · sahîh)</i>"
+    "x": "“The son of Adam does not fill any vessel worse than his stomach. It is enough for the son of Adam to eat a few mouthfuls to straighten his back, but if he must (fill his stomach), then one-third for his food, one-third for his drink, and one-third for his breath.” <i>(Tirmidhî 2380 · sahîh)</i>"
    },
    {
     "h": "3. 🍽️ Don't criticise food",
@@ -68,11 +68,11 @@ DC_I18N.content("en", "rappels", [
    },
    {
     "h": "9. 🌙 Call upon Allah during the last third of the night",
-    "x": "<span class=\"tr-fr\" lang=\"fr\">« Notre Seigneur descend chaque nuit au ciel le plus proche quand il reste le dernier tiers de la nuit, et dit : Qui M'invoque, que Je lui réponde ? »</span> <i>(Bukhârî 1145 · Muslim 758)</i>"
+    "x": "“Our Lord, Glorified and Exalted, descends every night to the lowest heaven when the last third of the night remains and says: ‘Who supplicates Me so that I may answer him?…” <i>(Bukhârî 1145 · Muslim 758)</i>"
    },
    {
     "h": "10. 🗣️ Speak good or stay silent",
-    "x": "<span class=\"tr-fr\" lang=\"fr\">« Que celui qui croit en Allah et au Jour dernier dise du bien ou se taise. »</span> <i>(Bukhârî 6018 · Muslim 47)</i>"
+    "x": "“Whoever believes in Allah and the Last Day should say what is good or keep silent.” <i>(Bukhârî 6018 · Muslim 47)</i>"
    },
    {
     "h": "11. 😊 Greet others with a smile",
@@ -92,7 +92,7 @@ DC_I18N.content("en", "rappels", [
    },
    {
     "h": "15. 📢 Pass on what you have learned, even a single verse",
-    "x": "<span class=\"tr-fr\" lang=\"fr\">« Transmettez de ma part, ne serait-ce qu'un verset. »</span> The same hadith warns: whoever lies about the Prophet ﷺ takes his place in Hellfire. So we pass things on accurately. <i>(Bukhârî 3461)</i>"
+    "x": "“Convey from me even if one verse…” The same hadith warns: whoever lies about the Prophet ﷺ takes his place in Hellfire. So we pass things on accurately. <i>(Bukhârî 3461)</i>"
    },
    {
     "h": "16. 🏠 Say “Salam” when entering your home",
@@ -116,7 +116,7 @@ DC_I18N.content("en", "rappels", [
    },
    {
     "h": "21. 🚻 When entering the toilet, say the supplication",
-    "x": "The Prophet ﷺ used to say: “Allâhumma innî a'ûdhu bika mina-l-khubuthi wa-l-khabâ'ith” (<span class=\"tr-fr\" lang=\"fr\">Ô Allah, je cherche refuge auprès de Toi contre les démons mâles et femelles</span>). Entering with the left foot is recommended by the scholars, by analogy: it is not an explicit hadith. <i>(Bukhârî 142)</i>"
+    "x": "The Prophet ﷺ used to say: “Allâhumma innî a'ûdhu bika mina-l-khubuthi wa-l-khabâ'ith” (O Allah, I seek refuge in You from the male and female devils). Entering with the left foot is recommended by the scholars, by analogy: it is not an explicit hadith. <i>(Bukhârî 142)</i>"
    },
    {
     "h": "22. 🤐 Don't talk while relieving yourself",
@@ -128,7 +128,7 @@ DC_I18N.content("en", "rappels", [
    },
    {
     "h": "24. 🕌 Do your voluntary prayers at home",
-    "x": "<span class=\"tr-fr\" lang=\"fr\">« La meilleure prière d'une personne est celle qu'elle fait chez elle, sauf les prières obligatoires. »</span> And: <span class=\"tr-fr\" lang=\"fr\">« Ne faites pas de vos maisons des tombes. »</span> <i>(Bukhârî 731 · Bukhârî 432)</i>"
+    "x": "“…a person’s best prayer is the one he offers at his home except the obligatory prayer.” And: “Do not turn your houses like graves…” <i>(Bukhârî 731 · Bukhârî 432)</i>"
    },
    {
     "h": "25. 🧳 When returning from a journey, pray two rak'ât at the mosque",

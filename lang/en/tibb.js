@@ -106,7 +106,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Explicit remedies",
   "name": "Vinegar",
-  "q": "<span class=\"tr-fr\" lang=\"fr\">« Quel bon condiment que le vinaigre. »</span>",
+  "q": "“What an excellent dip vinegar is!”",
   "agit": "Digestion, appetite — a blessed food.",
   "src": "Muslim"
  },
@@ -116,7 +116,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Explicit remedies",
   "name": "Cool water",
-  "q": "<span class=\"tr-fr\" lang=\"fr\">« La fièvre vient de la chaleur de l'Enfer, alors refroidissez-la avec l'eau. »</span>",
+  "q": "“Fever is from the searing heat of Hell, so cool it off with water.”",
   "agit": "Fever, hydration.",
   "src": "Bukhârî & Muslim"
  },
@@ -136,7 +136,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Explicit remedies",
   "name": "Sidr leaves (lote tree)",
-  "q": "<span class=\"tr-fr\" lang=\"fr\">« Lavez-le avec de l'eau et du sidr. »</span>",
+  "q": "“Wash him with water and Sidr…”",
   "agit": "Roqya & purification, skin and hair (in water).",
   "src": "Bukhârî & Muslim"
  },
@@ -356,7 +356,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Foods & remedies of the Sunna",
   "name": "Siwak / arak",
-  "q": "<span class=\"tr-fr\" lang=\"fr\">« Le siwak purifie la bouche et agrée le Seigneur. »</span>",
+  "q": "“The tooth-stick purifies the mouth and pleases the Lord.”",
   "agit": "Teeth, gums, breath.",
   "src": "Bukhârî · Nasâ'î"
  },
@@ -406,7 +406,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Spiritual remedies",
   "name": "Blowing with saliva & earth",
-  "q": "<span class=\"tr-fr\" lang=\"fr\">« Bismillâh, terre de notre terre, avec la salive de certains d'entre nous : notre malade guérira, par la permission de notre Seigneur. »</span>",
+  "q": "“In the name of Allah, the dust of our earth along with the saliva of some of us will cure our ailing people, with the permission of our Lord.”",
   "agit": "Wounds, injuries, localised pain.",
   "src": "Bukhârî & Muslim"
  },
@@ -436,7 +436,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Prophetic foods & practices",
   "name": "Tharîd (bread crumbled in broth)",
-  "q": "<span class=\"tr-fr\" lang=\"fr\">« La supériorité de ‘Âïcha sur les femmes est comme celle du tharîd sur les autres mets. »</span>",
+  "q": "“…the superiority of ‘Ā'ishah to other women is like the superiority of Tharīd to other meals.”",
   "agit": "A complete and nourishing meal — strength, convalescence.",
   "src": "Bukhârî & Muslim"
  },
@@ -486,7 +486,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Prophetic foods & practices",
   "name": "The rule of thirds (not overeating)",
-  "q": "<span class=\"tr-fr\" lang=\"fr\">« Le fils d'Adam ne remplit pas de récipient pire que son ventre... un tiers pour sa nourriture, un tiers pour sa boisson, un tiers pour son souffle. »</span>",
+  "q": "“The son of Adam does not fill any vessel worse than his stomach. … one-third for his food, one-third for his drink, and one-third for his breath.”",
   "agit": "THE prevention — digestion, weight, heart, energy. The pillar of health.",
   "src": "Tirmidhî · Ibn Mâjah"
  },
@@ -496,7 +496,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Prophetic foods & practices",
   "name": "The adab of the meal",
-  "q": "<span class=\"tr-fr\" lang=\"fr\">« Dis Bismillâh, mange de ta main droite, et mange de ce qui est devant toi. »</span>",
+  "q": "“O boy, mention Allah's name, eat with your right hand, and eat from what is nearer to you.”",
   "agit": "Baraka + hygiene — do not criticise any food.",
   "src": "Bukhârî & Muslim"
  },
@@ -516,7 +516,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Prophetic foods & practices",
   "name": "Sharing food",
-  "q": "<span class=\"tr-fr\" lang=\"fr\">« La nourriture d'un seul suffit à deux, celle de deux à quatre, et celle de quatre à huit. »</span>",
+  "q": "“Food for one person suffices for two, and food for two persons suffices for four, and food for four persons suffices for eight.”",
   "agit": "The baraka of food, moderation, social bonds.",
   "src": "Bukhârî & Muslim"
  }

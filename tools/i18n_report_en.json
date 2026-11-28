@@ -19,7 +19,7 @@
   ],
   "salat": [
    0,
-   6
+   4
   ],
   "pose_label": [
    0,
@@ -75,15 +75,15 @@
   ],
   "duas": [
    29,
-   12
+   11
   ],
   "lessons_a": [
    0,
-   10
+   7
   ],
   "lessons_b": [
    0,
-   51
+   43
   ],
   "quiz": [
    0,
@@ -91,19 +91,19 @@
   ],
   "rappels": [
    0,
-   20
+   13
   ],
   "rappels_jour": [
-   8,
+   0,
    0
   ],
   "repetitions": [
    9,
-   6
+   5
   ],
   "sens": [
    0,
-   9
+   8
   ],
   "tasbih": [
    0,
@@ -111,7 +111,7 @@
   ],
   "tibb": [
    0,
-   38
+   29
   ]
  },
  "ui": {
@@ -174,32 +174,114 @@
   ]
  },
  "hardcoded": [
+  "Ô Allah, Créateur des cieux et de la terre, Connaisseur de l'invisible et du visible, Seigneur et Souverain de toute chose : j'atteste qu'il n'y a de divinité que Toi. Je cherche refuge auprès de Toi contre le mal de mon âme, et contre le mal du Shaytan et de ce à quoi il appelle.",
+  "Réparer les liens entre les gens (islâh dhât al-bayn), le Prophète ﷺ l'a placé au-dessus du jeûne, de la prière et de l'aumône surérogatoires — cela sur un hadîth authentique. Le Coran l'ordonne dès le premier verset d'Al-Anfâl : « Craignez Allah et réconciliez-vous entre vous. »",
+  "Le Prophète ﷺ prit la main de Muʿâdh ibn Jabal et lui dit : « Ô Muʿâdh, par Allah je t'aime. » Puis il lui recommanda de ne jamais délaisser ces mots à la fin de chaque prière. On y demande l'aide d'Allah pour trois choses : Le mentionner, Le remercier, et L'adorer correctement.",
+  "Abû Bakr as-Siddîq demanda au Prophète ﷺ de lui enseigner quelque chose à dire matin et soir. Ce sont ces mots qu'il reçut. On y cherche refuge contre deux choses distinctes : le mal du Shaytan, et le mal de sa propre âme — celle qui commande le mal depuis l'intérieur.",
+  "📿 Rappel prophétique : « Si vous ne commettiez pas de péchés, Allah vous ferait disparaître et amènerait un peuple qui pécherait puis Lui demanderait pardon, et Il leur pardonnerait. » (Muslim) — Allah nous a créés faillibles pour qu'on revienne toujours à Lui.",
+  "Le Prophète ﷺ enseignait ces mots comme l'invocation de celui qui est en détresse. La demande y est très précise : ne pas être abandonné à son propre nafs, même le temps d'un clignement d'œil — parce que c'est souvent en quelques secondes que tout bascule.",
+  "À multiplier librement : aucun nombre n'est fixé pour cette formule, contrairement à l'istighfâr. Devant une difficulté, une fatigue, une tâche qui te dépasse. C'est la reconnaissance que ni le pouvoir d'agir ni la force ne viennent de toi.",
+  "Ce sont les mots par lesquels Allah conclut sourate At-Tawba, et qu'Il met dans la bouche de Son Prophète ﷺ. Il est rapporté que celui qui les dit sept fois le matin et sept fois le soir, Allah lui suffit pour ce qui le préoccupe.",
+  "Formule conforme à l'ordre du Coran (Al-Ahzâb 33:56) : « priez sur lui et adressez-lui vos salutations ». Mérite : Sahîh Muslim. La formule complète enseignée pour la prière est la Salât Ibrâhîmiyya — voir l'onglet « La prière ».",
+  "Ô Allah, je cherche refuge en Toi contre le souci et la tristesse, contre l'incapacité et la paresse, contre l'avarice et la lâcheté, et contre le poids de la dette et la domination des hommes.",
+  "Au nom d'Allah je fais sur toi la roqya, contre tout ce qui te nuit, contre le mal de toute âme ou de tout œil envieux. Qu'Allah te guérisse. Au nom d'Allah je fais sur toi la roqya.",
+  "Quand une affaire le préoccupait, le Prophète ﷺ disait ces mots. Tu ne demandes pas une chose précise : tu t'en remets entièrement à Celui qui ne meurt pas et qui ne dort pas.",
+  "Quand un lien se dégrade : dans le couple, la famille, entre proches, dans la communauté. À dire pour soi et pour les siens, sans attendre que l'autre fasse le premier pas.",
+  "Ô Allah, je cherche refuge en Toi contre la pauvreté, le manque et l'humiliation, et je cherche refuge en Toi contre le fait de commettre une injustice ou d'en subir une.",
+  "La description que le Coran fait des serviteurs du Tout Miséricordieux : ils demandent un foyer qui soit la joie de leurs yeux. C'est la du'â coranique du mariage.",
+  "Ô Allah, c'est Ta miséricorde que j'espère : ne me confie pas à moi-même le temps d'un clignement d'œil. Améliore toute ma situation. Il n'y a de divinité que Toi.",
+  "Le Prophète ﷺ invoqua ainsi pour Anas ibn Mâlik, qui devint l'un des plus riches des Ansâr avec une immense descendance. (Ici adaptée à la 1re personne pour soi.)",
+  "La roqya que l'ange Jibrîl récita sur le Prophète ﷺ lorsqu'il était souffrant. Contre tout mal, le mauvais œil et l'envie (hasad) — ce qui inclut la sorcellerie.",
+  "À tout moment de la journée, et particulièrement chaque fois que le nom du Prophète ﷺ est mentionné. Le vendredi est un moment recommandé pour la multiplier.",
+  "Et par miséricorde, abaisse pour eux l'aile de l'humilité, et dis : « Ô mon Seigneur, fais-leur à tous deux miséricorde comme ils m'ont élevé tout petit. »",
   "Apprendre la prière et les bases de l'Islam : Coran complet, prière étape par étape, ablutions, du'as, Citadelle du Musulman, horaires de prière.",
+  "Quand une situation te dépasse, que tu as fait ce que tu pouvais et que le reste ne dépend plus de toi. Sept fois le matin, sept fois le soir.",
+  "Ô Allah, suffis-moi par ce que Tu as rendu licite face à l'illicite, et enrichis-moi par Ta grâce au point de me passer de tout autre que Toi.",
+  "Le Prophète ﷺ cherchait refuge par ces mots contre la pauvreté et l'humiliation qui l'accompagne, et contre l'injustice dans les deux sens.",
+  "Le Prophète ﷺ l'a enseignée à ʿAlî : « des mots qui, si tu les dis, Allah acquittera ta dette même si elle était comme une montagne d'or. »",
+  "Le Prophète ﷺ la répétait souvent : un refuge contre le poids des dettes et l'oppression des hommes, en plus du souci et de la tristesse.",
+  "Le Prophète ﷺ a dit à Abû Mûsâ : « Ne t'indiquerai-je pas un trésor parmi les trésors du Paradis ? Lâ hawla wa lâ quwwata illâ billâh. »",
+  "« Le maître des demandes de pardon. » Qui la dit le jour avec conviction et meurt avant le soir entre au Paradis (et de même la nuit).",
+  "Umm Salama rapporte que le Prophète ﷺ la disait après le salâm de la prière du matin : trois demandes qui tiennent toute une vie.",
+  "Allah me suffit. Il n'y a de divinité que Lui. C'est en Lui que je place ma confiance, et Il est le Seigneur du Trône immense.",
   "Coran complet, prière étape par étape, ablutions, du'as et horaires de prière. Gratuit, sans publicité, fonctionne hors-ligne.",
+  "Au moment où tu sens que tu vas céder : une colère, une envie, une faiblesse. Aussi le matin et le soir, et avant de dormir.",
+  "Seigneur, accorde-nous, en nos épouses et notre descendance, la joie des yeux, et fais de nous un modèle pour les pieux.",
+  "À la fin de chaque prière obligatoire. Cinq rappels par jour, à heure fixe — la régularité compte plus que l'intensité.",
   "Coran complet, prière étape par étape, ablutions, du'as et horaires de prière. Gratuit, sans publicité, hors-ligne.",
+  "L'invocation que le Coran nous enseigne pour nos parents — à ne jamais oublier, qu'ils soient vivants ou décédés.",
+  "Le matin, le soir, et au moment de dormir. Aussi dès que tu sens que l'envie vient de toi et de personne d'autre.",
+  "Pour demander l'accroissement des biens et de la famille, et la bénédiction (baraka) dans ce qu'on possède déjà.",
+  "Contre les dettes, pour une subsistance licite (halâl) et l'aisance. À dire régulièrement, avec confiance.",
+  "Pour demander un conjoint pieux, un foyer apaisé et une descendance droite — avant l'istikhâra, et après.",
+  "Hadîth · Abû Dâwûd (n° 5090) et Ahmad (n° 27898) d'après Abû Bakrah — jugé hasan (bon) par al-Albani",
+  "Stress, angoisse, épreuve, décision difficile, examen, travail. Quand tu ne sais plus quoi faire.",
+  "Il n'y a de divinité que Toi ! Gloire et pureté à Toi ! J'ai certes été du nombre des injustes.",
+  "Traduction : HadeethEnc.com (Encyclopédie des hadiths prophétiques traduits), version française",
+  "À dire dès qu'on ouvre les yeux : le sommeil est une petite mort, le réveil un retour à la vie.",
+  "Ô Allah, unis nos cœurs, répare ce qui est entre nous, et guide-nous vers les voies de la paix.",
+  "Ô Allah, je Te demande une science utile, une subsistance pure et licite, et une œuvre agréée.",
+  "Louange à Allah qui m'a nourri de ceci et me l'a accordé sans force ni puissance de ma part.",
+  "Hadîth · rapporté par Al-Bukhârî (n° 4205) et Muslim (n° 2704), d'après Abû Mûsâ al-Ashʿarî",
+  "Au nom d'Allah. (Et si on oublie au début : « Au nom d'Allah, pour son début et sa fin. »)",
   "° depuis le Nord : la Kaaba sur le cadran montre la direction si le N pointe vers le Nord.",
+  "Hadîth · rapporté par At-Tirmidhî (n° 3524) d'après Anas — jugé hasan (bon) par al-Albani",
+  "Invoquée par Mûsâ juste avant qu'Allah ne lui accorde un abri, du travail et le mariage.",
+  "La dernière parole avant de fermer les yeux : on remet son âme entre les mains d'Allah.",
+  "Hadîth · At-Tirmidhî (n° 3392, hasan sahîh) et Abû Dâwûd (n° 5067) d'après Abû Hurayra",
+  "Pour faciliter le mariage et demander une subsistance (rizq) ou un bien qu'on espère.",
+  "Hadîth · Abû Dâwûd (n° 1522) et An-Nasâ'î (n° 1303) d'après Muʿâdh ibn Jabal — sahîh",
+  "Ô Allah, aide-moi à T'évoquer, à Te remercier et à T'adorer de la meilleure manière.",
   "). Tiens le téléphone à plat. Si ça dérive, fais un 8 dans l'air pour calibrer.",
+  "Ô Allah, multiplie mes biens et ma descendance, et bénis ce que Tu m'as donné.",
   ">L'audio est récité au masculin (lahou…) : lis le texte au féminin ci-dessus.",
+  "Avant chaque repas. Si tu oublies au début, dis-le dès que tu t'en souviens.",
+  "Coran · At-Tawba (9), v. 129 — la pratique des 7 fois : Abû Dâwûd (n° 5081)",
+  "Juste après le salâm du Fajr, avant de commencer ta journée de travail.",
+  "Nommer Allah avant de manger attire la bénédiction dans la nourriture.",
+  "Pour se protéger et guérir. Se récite sur le malade (ou sur soi-même).",
+  "Seigneur, j'ai grand besoin du bien que Tu feras descendre vers moi.",
+  "D'après un hadith · Al-Bukhârî (invocation du Prophète ﷺ pour Anas)",
+  "Quand les dettes et les soucis t'écrasent — à ancrer matin et soir.",
   "* Il existe une divergence concernant l'authenticité de ce hadith.",
+  "Ô Allah, prie sur notre Prophète Muhammad et accorde-lui le salut.",
+  "Qui la dit après le repas, ses péchés passés lui sont pardonnés.",
   "Retour Impossible de charger la sourate (verifie ta connexion).",
   ", dans le cœur — sans la prononcer. Récitation à voix basse .",
+  "Ô Vivant, ô Subsistant, par Ta miséricorde j'implore secours.",
+  "C'est en Ton Nom, ô Allah, que je meurs et que je vis.",
+  "Conditions du repentir (fiqh) · hadith : Sahîh Muslim",
+  "Sunna · Ibn Mâjah (n° 925) d'après Umm Salama — sahîh",
   "📖 Afficher les versets (arabe, phonétique, français)",
   "Ce téléphone ne donne pas le Nord à l'app. Qibla à",
   ", dans le cœur — sans la prononcer. Récitation",
+  "Il n'y a de force ni de puissance qu'en Allah.",
+  "Sunna · Sahîh Muslim 2186 (roqya de Jibrîl)",
   "dans les 2 premières rak'ât.\":\"🔇 Récitation",
   "Invocations du matin : dès l'aube (Fajr).",
+  "Régulièrement, pour ton père et ta mère.",
   "L'intention de prier les 2 rak'ât sunna",
+  "À chaque fois que tu franchis ta porte.",
+  "Une fois le matin et une fois le soir.",
   "dès l'aube (Fajr).\":\"Invocations du",
   "Deen Compagnon — apprendre à prier",
+  "Chaque matin, en te réveillant.",
   "← Retour Erreur de chargement.",
+  ". Texte publié, non modifié.",
+  "Chaque soir, en te couchant.",
   "estimation (latitude élevée)",
   "Aucune ville trouvée pour «",
   "invocation pour le défunt\")",
+  "An-Nâs (les Hommes) — 114",
   "jour absent du calendrier",
   "🌱 Mon parcours débutant (",
+  "À multiplier librement",
+  "Protection & guérison",
   "[rappels] programmés",
   "#surahList .sur-grp",
   ">▶ Écouter `).join(",
+  "Après chaque repas.",
+  "Détresse & angoisse",
   "d'après ta position",
   "Al-Fâtiha — verset",
   "rappels programmés",
@@ -210,11 +292,13 @@
   "dua-avant-manger",
   "tu regardes vers",
   "° depuis le Nord",
+  "dua-avant-salam",
   "[adhan] erreur",
   "vers la droite",
   "vers la gauche",
   "sunna \"+quand",
   "✓ Terminé · /",
+  "Au quotidien",
   "rappels_jour",
   "PG_SUR_HTML",
   "Sunna après",
@@ -227,6 +311,7 @@
   "dc_tj_sur",
   "Qibla à",
   "has-sur",
-  "sur-grp"
+  "sur-grp",
+  "`:SA?`"
  ]
 }

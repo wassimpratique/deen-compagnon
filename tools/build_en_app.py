@@ -62,10 +62,10 @@ out["wudu"] = [
 S = [
     ("Niyya (intention)", "In the heart: the intention to perform this particular prayer. Nothing to say. Your gaze fixed on the place of prostration.", ""),
     ("Takbîrat al-ihrâm", "Standing, raise your hands (palms towards the Qibla, at shoulder or ear height) and say:", FR("« Allah est le plus grand »")),
-    ("Opening supplication (istiftâh)", "Hands on the chest (the right over the left). Recite the opening supplication:", FR("« Gloire et louange à Toi ô Allah ; béni soit Ton Nom, élevée Ta Majesté, nulle divinité hormis Toi »")),
+    ("Opening supplication (istiftâh)", "Hands on the chest (the right over the left). Recite the opening supplication:", "“Glory be to You, O Allah, and praise. Blessed is Your name, exalted is Your greatness, and there is nothing worthy of worship but You”"),  # HadeethEnc.com EN v1.25.0, hadith 10905
     ("Isti'âdha (A'oûdhu) + Al-Fâtiha + surah", "Seek refuge with Allah — this formula is called the Isti'âdha —, then recite Al-Fâtiha, then a surah (in the first 2 rak'ât). <b>If you don't know which one → recite Al-Ikhlâs</b> (قُلْ هُوَ اللَّهُ أَحَدٌ): a surah that <b>the Prophet ﷺ used to recite</b> (reported in his prayers), short and always valid.", "Al-Fâtiha, then a surah — by default: Al-Ikhlâs (recited by the Prophet ﷺ)"),
     ("Roukoû' (bowing)", "Say « Allâhou akbar » as you bow (back straight, hands on the knees). Then say ×3:", "×3 — " + FR("« Gloire à mon Seigneur, l'Immense »")),
-    ("Standing up again (I'tidâl)", "Stand up again, raising your hands and saying, then once standing:", FR("« Allah entend qui Le loue — Seigneur, à Toi la louange »")),
+    ("Standing up again (I'tidâl)", "Stand up again, raising your hands and saying, then once standing:", "“Allah listens to he who praises Him; praise be to You, Our Lord!”"),  # HadeethEnc.com EN v1.25.0, hadith 3727
     ("Soujoûd (prostration)", "« Allâhou akbar » as you go down. 7 points touch the ground (forehead, nose, hands, knees, toes). Say ×3:", "×3 — " + FR("« Gloire à mon Seigneur, le Très-Haut »")),
     ("Jalsa (sitting)", "Sit up (« Allâhou akbar »), sit on the left foot and say ×2:", "×2 — " + FR("« Seigneur, pardonne-moi »")),
     ("2nd Soujoûd", "Prostrate again (« Allâhou akbar », same formula ×3). → This completes one rak'ah.", "×3"),

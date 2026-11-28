@@ -272,7 +272,7 @@ DC_I18N.content("en", "sens", {
   ],
   "contexte": null,
   "merite": {
-   "txt": "About the night this surah speaks of, the Prophet ﷺ said: <span class=\"tr-fr\" lang=\"fr\">« Celui qui passe la nuit d'Al-Qadr en prière, avec foi et en espérant la récompense d'Allah, ses péchés passés lui sont pardonnés. »</span>",
+   "txt": "About the night this surah speaks of, the Prophet ﷺ said: “Whoever performs Qiyām (night prayer) in the Night of Decree, out of faith and in pursuit of reward, his past sins will be forgiven.”",
    "src": "Bukhârî, 1901"
   },
   "priere": "By reciting it, I remember the value of the Quran I read in my prayer: it came down in the best of nights. It makes me want to seek this night every Ramadan, in the last ten nights."
