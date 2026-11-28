@@ -8,6 +8,9 @@
 DC_I18N.add("en", {
  "strings": {
   "traduction à venir": "FR · translation coming soon",
+  "🛠️ Traduction en cours.": "🛠️ Translation in progress.",
+  "Cette version est en pleine traduction : certains textes religieux (hadiths, invocations) sont encore affichés en français. Nous n'utilisons que des traductions reconnues et autorisées, et nous les ajoutons au fur et à mesure. Merci de ta patience.": "The English version is still being translated: some religious texts (hadiths, supplications) are still shown in French. We only use recognised, licensed translations, and we are adding them as they become available. Thank you for your patience.",
+  "J'ai compris": "Got it",
   "Chapitre": "Chapter",
   "Notes du traducteur": "Translator's notes",
   "Traduction du sens : {src}. Texte publié sans modification ; les notes font partie de la traduction.": "Translation of the meanings: {src}. Published text, unmodified; the notes are part of the translation.",
