@@ -1,0 +1,10 @@
+# Fichiers de travail : jamais en ligne (ils étaient servis publiquement avant le 28/11/2026).
+docs/
+tools/
+node_modules/
+*.md
+*.py
+*.ps1
+*.log
+promo-deen-v0.mp4
+__pycache__/
