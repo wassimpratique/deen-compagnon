@@ -1870,9 +1870,9 @@
     var si=document.querySelector("#coranSearch");
     if(si && !si._bound){ si._bound=true; si.oninput=function(){ renderCoran(this.value); }; }
   }
-  var surAudio=new Audio(), spOn=false, spIdx=0, spVerses=null, spN=null;
+  var surAudio=new Audio(), spOn=false, spIdx=0, spVerses=null, spN=null, spPaused=false;
   function spClear(){ var a=document.querySelectorAll("#coranContent .ayah.playing"); for(var i=0;i<a.length;i++) a[i].classList.remove("playing"); }
-  function spStop(){ spOn=false; try{surAudio.pause();}catch(e){} var b=document.querySelector("#surPlayBtn"); if(b)b.innerHTML="&#9654; \u00c9couter la sourate"; spClear(); }
+  function spStop(){ spOn=false; spPaused=false; try{surAudio.pause();}catch(e){} var b=document.querySelector("#surPlayBtn"); if(b)b.innerHTML="&#9654; \u00c9couter la sourate"; spClear(); }
   function spNext(){
     if(!spOn||!spVerses||spIdx>=spVerses.length){ spStop(); return; }
     spClear();
@@ -1882,7 +1882,14 @@
     surAudio.play().catch(function(){ spStop(); });
     surAudio.onended=function(){ spIdx++; spNext(); };
   }
-  function surahPlayAll(){ if(spOn){ spStop(); return; } spOn=true; spIdx=0; var b=document.querySelector("#surPlayBtn"); if(b)b.innerHTML="&#10073;&#10073; Arr\u00eater"; spNext(); }
+  /* Pause = on garde le verset ET la seconde o\u00f9 l'on s'est arr\u00eat\u00e9 (demande d'Asfaenti,
+     28/11/2026 : avant, \u00ab Arr\u00eater \u00bb faisait tout recommencer au verset 1). */
+  function surahPlayAll(){
+    var b=document.querySelector("#surPlayBtn");
+    if(spOn && !spPaused){ spPaused=true; try{surAudio.pause();}catch(e){} if(b) b.innerHTML="&#9654; Reprendre &middot; verset "+(spVerses&&spVerses[spIdx]?spVerses[spIdx].n:""); return; }
+    if(spOn && spPaused){ spPaused=false; if(b) b.innerHTML="&#10073;&#10073; Pause"; surAudio.play().catch(function(){ spStop(); }); return; }
+    spOn=true; spPaused=false; spIdx=0; if(b)b.innerHTML="&#10073;&#10073; Pause"; spNext();
+  }
   function surahMemo(){ var c=document.querySelector("#coranContent"); c.classList.toggle("memo-hide"); var b=document.querySelector("#surMemoBtn"); if(b) b.innerHTML=c.classList.contains("memo-hide")?"&#128065; Afficher trad.":"&#128065; Masquer trad."; }
   function surahFav(n){ coranToggleFav(n); var b=document.querySelector("#surFavBtn"); var f=coranFavs().indexOf(n)>=0; if(b) b.innerHTML=f?"&#9733; Favori":"&#9734; Favori"; }
   function openSurah(n){
@@ -4072,8 +4079,20 @@
   /* ---------- AUDIO (récitation par verset, Cheikh Al-Husary) ---------- */
   const RECITER="Husary_Muallim_128kbps";
   const audioUrl=(s,a)=>`https://everyayah.com/data/${RECITER}/${String(s).padStart(3,"0")}${String(a).padStart(3,"0")}.mp3`;
-  const player=new Audio(); let playingBtn=null;
+  const player=new Audio(); let playingBtn=null, pausedBtn=null;
   function resetBtn(b){ if(b){ b.innerHTML=(b.dataset.q&&b._qi>0)?"▶ Reprendre · "+(b._qi+1)+"/"+qParse(b.dataset.q).length:"▶ Écouter"; b.closest(".ayah,.step")?.classList.remove("playing"); } }
+  /* PAUSE / REPRISE au même endroit (demande d'Asfaenti, 28/11/2026).
+     Avant, un 2e appui sur ⏸ remettait le bouton à zéro et le suivant rechargeait
+     l'audio : on repartait du début de l'invocation (ou du verset). Désormais le
+     bouton en pause garde l'audio chargé et sa position ; on le relance tel quel.
+     Toucher un AUTRE bouton abandonne la pause (comportement normal d'un lecteur). */
+  function qLbl(b,ico){ const Q=b.dataset.q?qParse(b.dataset.q):null; return ico+(Q&&Q.length>1?" · "+(b._qi+1)+"/"+Q.length:""); }
+  function pauseBtn(b){ player.pause(); pausedBtn=b; playingBtn=null; b.innerHTML=qLbl(b,"▶ Reprendre"); b.closest(".ayah,.step")?.classList.remove("playing"); }
+  function resumeBtn(b){
+    pausedBtn=null; playingBtn=b; b.innerHTML=qLbl(b,"⏸ Pause"); b.closest(".ayah,.step")?.classList.add("playing");
+    player.play().catch(()=>{ b.innerHTML="⚠️ indispo"; if(seqBtns && seqBtns[seqIdx]===b) setTimeout(()=>seqPlay(seqIdx+1),700); });
+  }
+  function dropPaused(){ if(pausedBtn){ const p=pausedBtn; pausedBtn=null; resetBtn(p); } }
   /* Bouton data-q="s:a-b,…" : lit une suite de versets (Al-Husary) avec un seul bouton. */
   function qGo(b){
     const Q=qParse(b.dataset.q), [s,a]=Q[b._qi];
@@ -4082,7 +4101,6 @@
     player.play().catch(()=>{ b.innerHTML="⚠️ indispo"; if(seqBtns && seqBtns[seqIdx]===b) setTimeout(()=>seqPlay(seqIdx+1),700); });
   }
   function qClick(b){
-    if(playingBtn===b && !player.paused){ player.pause(); resetBtn(b); playingBtn=null; return; }
     resetBtn(playingBtn);
     if(!(b._qi>0 && b._qi<qParse(b.dataset.q).length)) b._qi=0;
     playingBtn=b; b.closest(".ayah,.step")?.classList.add("playing"); qGo(b);
@@ -4097,7 +4115,7 @@
      sur n'importe quel ▶ arrête l'enchaînement (e.isTrusted). */
   let seqBtns=null, seqIdx=0, seqCtl=null;
   function seqStop(){ if(seqCtl){ seqCtl.innerHTML=seqCtl.dataset.lbl; seqCtl.classList.remove("on"); } seqBtns=null; seqCtl=null; }
-  function seqHalt(){ const was=seqBtns; seqStop(); if(was){ player.pause(); resetBtn(playingBtn); playingBtn=null; } }
+  function seqHalt(){ const was=seqBtns; seqStop(); if(was){ player.pause(); resetBtn(playingBtn); playingBtn=null; dropPaused(); } }
   function seqPlay(i){
     if(!seqBtns || i>=seqBtns.length){ seqStop(); return; }
     seqIdx=i; const b=seqBtns[i];
@@ -4109,11 +4127,17 @@
     const c=document.createElement("button");
     c.type="button"; c.className="play-all"; c.dataset.lbl=lbl; c.innerHTML=lbl;
     c.onclick=()=>{
-      if(seqCtl===c){ seqHalt(); return; }
+      if(seqCtl===c){
+        if(playingBtn && !player.paused){ pauseBtn(playingBtn); c.innerHTML="▶ Reprendre la lecture"; return; }
+        if(pausedBtn){ c.innerHTML="⏸ Pause"; resumeBtn(pausedBtn); return; }
+        seqHalt(); return;
+      }
       seqHalt();
+      if(playingBtn){ player.pause(); resetBtn(playingBtn); playingBtn=null; }
+      dropPaused();
       const list=btns.filter(b=>b.isConnected && b.offsetParent!==null);
       if(!list.length) return;
-      seqBtns=list; seqCtl=c; c.innerHTML="⏸ Arrêter la lecture"; c.classList.add("on");
+      seqBtns=list; seqCtl=c; c.innerHTML="⏸ Pause"; c.classList.add("on");
       seqPlay(0);
     };
     return c;
@@ -4123,8 +4147,10 @@
   document.addEventListener("click",e=>{
     const b=e.target.closest(".play"); if(!b) return;
     if(e.isTrusted && seqBtns) seqStop();
+    if(playingBtn===b && !player.paused){ pauseBtn(b); return; }
+    if(pausedBtn===b){ resumeBtn(b); return; }
+    dropPaused();
     if(b.dataset.q){ qClick(b); return; }
-    if(playingBtn===b && !player.paused){ player.pause(); resetBtn(b); playingBtn=null; return; }
     resetBtn(playingBtn);
     player.src = b.dataset.url ? b.dataset.url : audioUrl(b.dataset.s,b.dataset.a);
     player.play().catch(()=>{ b.innerHTML="⚠️ indispo"; if(seqBtns && seqBtns[seqIdx]===b) setTimeout(()=>seqPlay(seqIdx+1),700); });
