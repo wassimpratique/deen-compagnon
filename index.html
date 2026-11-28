@@ -555,6 +555,11 @@
   .pc-foot{display:flex;justify-content:space-between;align-items:center;padding:0 14px 12px;font-size:13px;color:var(--muted)}
   .pc-skip{border:none;background:none;font:inherit;font-size:13px;color:var(--muted);text-decoration:underline;cursor:pointer;padding:4px}
   .pc-mini{width:100%;text-align:left;border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 14px;font:inherit;font-weight:600;font-size:14px;color:var(--ink);cursor:pointer}
+  .coran-cta{width:100%;display:flex;align-items:center;gap:12px;text-align:left;border:2px solid var(--gold);background:var(--card);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;margin:0 0 14px;font:inherit;color:var(--text);cursor:pointer}
+  .coran-cta .cc-ic{flex:0 0 42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:var(--gold-soft)}
+  .coran-cta .cc-t{flex:1;min-width:0}
+  .coran-cta b{display:block;font-size:17px;line-height:1.3;color:var(--ink)}
+  .coran-cta small{display:block;font-size:13px;color:var(--muted);line-height:1.4;margin-top:2px}
   .pc-pulse{animation:pcPulse 1.2s ease-in-out 3}
   @keyframes pcPulse{0%,100%{box-shadow:0 0 0 0 rgba(193,154,46,0)}50%{box-shadow:0 0 0 6px rgba(193,154,46,.45)}}
   /* Question au 1er lancement (« Où en es-tu avec la prière ? ») */
@@ -612,6 +617,8 @@
     <!-- HOME / TRACKER -->
     <section class="panel on" id="home">
       <div class="parcours" id="parcours"></div>
+      <!-- 28/11 : les suggestions demandent sans cesse « apprendre à lire le Coran » : accès direct sous le parcours -->
+      <button class="coran-cta" id="coranCta" type="button"><span class="cc-ic" aria-hidden="true">📖</span><span class="cc-t"><b>Lire le Coran</b><small>Les 114 sourates, avec la phonétique française et l'audio verset par verset</small></span><span class="pc-chev" aria-hidden="true">›</span></button>
       <div class="rappel-jour" id="rappelJour"></div>
       <div class="times-card">
         <div class="times-head">
@@ -4007,6 +4014,7 @@
     ev.preventDefault(); ouvrirEtape(b.dataset.pcEtape);
   });
   renderParcours();
+  (function(){ var b=$("#coranCta"); if(b) b.addEventListener("click",function(){ pcAllerOnglet("coran"); }); })();
 
   /* ---------- Question au 1er lancement : « Où en es-tu avec la prière ? » ----------
      Une seule fois (clé dc_niveau). « Je débute » : le parcours reste ouvert en haut de l'Accueil.
