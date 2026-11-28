@@ -51,9 +51,17 @@ module.exports = async function handler(req, res) {
       res.status(400).json({ error: "Identifiant de mosquée invalide" });
       return;
     }
+    // 28/11 (audit) : délai max 5 s ; une mosquée inconnue = 404 MIS EN CACHE (sinon chaque slug inventé
+    // relance un fetch vers Mawaqit : coût Vercel + risque de blocage de notre IP par Mawaqit)
     const r = await fetch("https://mawaqit.net/en/" + slug, {
-      headers: { "User-Agent": "Mozilla/5.0 (compatible; DeenCompagnon/1.0)" }
+      headers: { "User-Agent": "Mozilla/5.0 (compatible; DeenCompagnon/1.0)" },
+      signal: AbortSignal.timeout(5000)
     });
+    if (r.status === 404) {
+      res.setHeader("Cache-Control", "s-maxage=21600, stale-while-revalidate=86400");
+      res.status(404).json({ error: "Mosquée introuvable" });
+      return;
+    }
     if (!r.ok) throw new Error("Mawaqit HTTP " + r.status);
     const html = await r.text();
     const c = extractConfData(html);
@@ -68,6 +76,9 @@ module.exports = async function handler(req, res) {
       source: "Mawaqit — " + (c.name || slug)
     });
   } catch (e) {
-    res.status(502).json({ error: String(e && e.message || e) });
+    // erreur détaillée dans les logs seulement ; erreurs mises en cache 5 min (anti-rafale)
+    console.error("times :", e && e.message);
+    res.setHeader("Cache-Control", "s-maxage=300");
+    res.status(502).json({ error: "Horaires indisponibles pour le moment" });
   }
 };

@@ -6,6 +6,14 @@ const cheerio = require("cheerio");
 const BASE = "https://www.daralathar.fr";
 const INDEX = BASE + "/la-citadelle-du-musulman/";
 
+// 28/11 (audit) : le texte vient d'un site tiers et l'app l'insère avec innerHTML.
+// On échappe tout ici (protège aussi les anciennes versions de l'app déjà installées)
+// et on n'accepte que des mp3 hébergés par daralathar.fr.
+const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (c) =>
+  ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const AUDIO_OK = /^https:\/\/(www\.)?daralathar\.fr\/[\w\/.\-%]+\.mp3$/i;
+const audioSur = (u) => (AUDIO_OK.test(String(u || "")) ? String(u) : "");
+
 async function getHtml(url) {
   const r = await fetch(url, {
     headers: { "User-Agent": "Mozilla/5.0 (compatible; DeenCompagnon/1.0)" }
@@ -77,7 +85,8 @@ module.exports = async function handler(req, res) {
       if (started && (cur.ar || cur.fr)) items.push(cur);
 
       res.setHeader("Cache-Control", "s-maxage=86400, stale-while-revalidate=604800");
-      return res.status(200).json({ title, items });
+      const propres = items.map((it) => ({ ar: esc(it.ar), fr: esc(it.fr), audio: audioSur(it.audio) }));
+      return res.status(200).json({ title: esc(title), items: propres });
     }
 
     // --- liste des chapitres ---
@@ -91,13 +100,15 @@ module.exports = async function handler(req, res) {
       const m = href.match(/\/hisnul_muslim\/(p[\w-]+)\/?$/);
       if (m && /chapitre/i.test(t) && !seen.has(m[1])) {
         seen.add(m[1]);
-        chapters.push({ id: m[1], title: t });
+        chapters.push({ id: m[1], title: esc(t) });
       }
     });
 
     res.setHeader("Cache-Control", "s-maxage=86400, stale-while-revalidate=604800");
     return res.status(200).json({ chapters });
   } catch (e) {
-    res.status(502).json({ error: String((e && e.message) || e) });
+    console.error("citadelle :", e && e.message);
+    res.setHeader("Cache-Control", "s-maxage=300");
+    res.status(502).json({ error: "Citadelle indisponible pour le moment" });
   }
 };

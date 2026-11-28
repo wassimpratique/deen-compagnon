@@ -17,11 +17,29 @@ const FENETRE_MS = 60 * 60 * 1000;
 const envoisParIp = new Map();
 let envoisGlobaux = [];
 
+/* 28/11 (audit) : x-forwarded-for peut être rempli par le client (une fausse IP par
+   requête = limite contournée). Vercel ÉCRASE x-vercel-forwarded-for et x-real-ip
+   avec la vraie IP : on lit ceux-là. La vraie barrière partagée entre instances est
+   la règle de limitation du Firewall Vercel sur /api/suggestion. */
 function ipDe(req) {
-  const xff = (req.headers && req.headers["x-forwarded-for"]) || "";
-  if (typeof xff === "string" && xff.trim()) return xff.split(",")[0].trim();
+  const h = req.headers || {};
+  const v = h["x-vercel-forwarded-for"] || h["x-real-ip"] || "";
+  if (typeof v === "string" && v.trim()) return v.split(",")[0].trim();
   return (req.socket && req.socket.remoteAddress) || "inconnue";
 }
+
+/* Origines autorisées : le site web et les applis (Capacitor Android = https://localhost,
+   iOS = capacitor://localhost). Un autre site ne peut plus faire envoyer une suggestion
+   depuis le navigateur de ses visiteurs. Sans en-tête Origin (outil, script), la limite
+   de débit s'applique. */
+const ORIGINES = new Set([
+  "https://deen-compagnon.vercel.app",
+  "https://localhost",
+  "http://localhost",
+  "capacitor://localhost",
+  "ionic://localhost",
+]);
+const MAX_CORPS = 20000; // octets
 
 /* Renvoie le nombre de secondes à attendre, ou 0 si l'envoi est autorisé. */
 function attenteRequise(ip) {
@@ -65,11 +83,21 @@ function adresseValide(v) {
 }
 
 module.exports = async (req, res) => {
-  res.setHeader("Access-Control-Allow-Origin", "*");
+  const origine = (req.headers && req.headers.origin) || "";
+  if (origine && !ORIGINES.has(origine)) {
+    return res.status(403).json({ erreur: "Origine non autorisée" });
+  }
+  if (origine) {
+    res.setHeader("Access-Control-Allow-Origin", origine);
+    res.setHeader("Vary", "Origin");
+  }
   res.setHeader("Access-Control-Allow-Headers", "Content-Type");
   res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
   if (req.method === "OPTIONS") return res.status(204).end();
   if (req.method !== "POST") return res.status(405).json({ erreur: "POST attendu" });
+  if (Number((req.headers && req.headers["content-length"]) || 0) > MAX_CORPS) {
+    return res.status(413).json({ erreur: "Message trop long." });
+  }
 
   let corps = req.body;
   if (typeof corps === "string") {
