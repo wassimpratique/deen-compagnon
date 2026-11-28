@@ -1,7 +1,7 @@
 ﻿/* Deen Compagnon — service worker (offline)
    © 2026 Wassim Seddiki.
    Bump CACHE à chaque déploiement de contenu pour invalider l'ancien cache. */
-const CACHE = "deen-v40";
+const CACHE = "deen-v41";
 
 /* Le strict minimum pour que l'app s'ouvre hors ligne. Le reste (sourates,
    audio, poses…) se met en cache tout seul au fur et à mesure de la navigation. */
@@ -9,6 +9,22 @@ const PRECACHE = [
   "/index.html",
   "/app-quiz.js",
   "/app-shell.js",
+  /* Langues (i18n.js + lang/) : sans elles, l'app hors ligne retomberait en français.
+     Ajouter ici les fichiers de toute nouvelle langue (voir lang/README.md). */
+  "/i18n.js",
+  "/lang/en.js",
+  "/lang/en/lessons_a.js",
+  "/lang/en/lessons_b.js",
+  "/lang/en/sens.js",
+  "/lang/en/rappels.js",
+  "/lang/en/rappels_jour.js",
+  "/lang/en/duas.js",
+  "/lang/en/tibb.js",
+  "/lang/en/repetitions.js",
+  "/lang/en/tasbih.js",
+  "/lang/en/adhkar.js",
+  "/lang/en/quiz.js",
+  "/lang/en/app.js",
   "/manifest.json",
   "/icons/icon-192.png",
   "/icons/icon-512.png"

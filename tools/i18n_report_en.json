@@ -1,0 +1,231 @@
+{
+ "lang": "en",
+ "files_errors": [],
+ "forbidden": [],
+ "missing": [],
+ "stale": [],
+ "fr_kept": {
+  "adhkar": [
+   8,
+   0
+  ],
+  "qsurahs": [
+   0,
+   0
+  ],
+  "wudu": [
+   0,
+   0
+  ],
+  "salat": [
+   0,
+   6
+  ],
+  "pose_label": [
+   0,
+   0
+  ],
+  "prayers": [
+   0,
+   0
+  ],
+  "sunna_priere": [
+   0,
+   0
+  ],
+  "witr_meta": [
+   0,
+   0
+  ],
+  "pg_isti": [
+   1,
+   0
+  ],
+  "pg_takbir": [
+   1,
+   0
+  ],
+  "pg_basmala": [
+   0,
+   0
+  ],
+  "fatiha": [
+   0,
+   0
+  ],
+  "surahs": [
+   0,
+   0
+  ],
+  "adhkar_shortcuts": [
+   0,
+   0
+  ],
+  "parcours": [
+   0,
+   0
+  ],
+  "cit_qv": [
+   0,
+   0
+  ],
+  "cit_titles": [
+   0,
+   0
+  ],
+  "duas": [
+   29,
+   12
+  ],
+  "lessons_a": [
+   0,
+   10
+  ],
+  "lessons_b": [
+   0,
+   51
+  ],
+  "quiz": [
+   0,
+   13
+  ],
+  "rappels": [
+   0,
+   20
+  ],
+  "rappels_jour": [
+   8,
+   0
+  ],
+  "repetitions": [
+   9,
+   6
+  ],
+  "sens": [
+   0,
+   9
+  ],
+  "tasbih": [
+   0,
+   3
+  ],
+  "tibb": [
+   0,
+   38
+  ]
+ },
+ "ui": {
+  "translated": 2659,
+  "missing": 5,
+  "religious_pending": 0,
+  "coverage_units": 99.8,
+  "coverage_chars": 99.8,
+  "missing_list": [
+   {
+    "k": "107. Al-Maa'un — Small Kindnesses (7 v.)",
+    "views": [
+     "premier-lancement",
+     "accueil",
+     "lieu"
+    ],
+    "tag": "OPTION",
+    "cls": ""
+   },
+   {
+    "k": "20. Taa-Haa — Ta-Ha (135 v.)",
+    "views": [
+     "premier-lancement",
+     "accueil",
+     "lieu"
+    ],
+    "tag": "OPTION",
+    "cls": ""
+   },
+   {
+    "k": "<span class=\"sur-no\">107</span><span class=\"sur-tx\"><span class=\"sur-fr\">Al-Maa'un · Small Kindnesses</span><span class=\"sur-meta\">7 verses · Meccan</span></span><span class=\"sur-ar\">سُورَةُ المَاعُونِ</span>",
+    "views": [
+     "onglet-comprendre",
+     "onglet-coran",
+     "onglet-kahf"
+    ],
+    "tag": "BUTTON",
+    "cls": "sur-card"
+   },
+   {
+    "k": "<span class=\"sur-no\">20</span><span class=\"sur-tx\"><span class=\"sur-fr\">Taa-Haa · Ta-Ha</span><span class=\"sur-meta\">135 verses · Meccan</span></span><span class=\"sur-ar\">سُورَةُ طه</span>",
+    "views": [
+     "onglet-coran",
+     "onglet-kahf",
+     "onglet-mulk"
+    ],
+    "tag": "BUTTON",
+    "cls": "sur-card"
+   },
+   {
+    "k": "[46] Allāh (subḥānahu wa taʿālā) alone.",
+    "views": [
+     "sourate",
+     "sourate-memo",
+     "comprendre-1"
+    ],
+    "tag": "P",
+    "cls": ""
+   }
+  ]
+ },
+ "hardcoded": [
+  "Apprendre la prière et les bases de l'Islam : Coran complet, prière étape par étape, ablutions, du'as, Citadelle du Musulman, horaires de prière.",
+  "Coran complet, prière étape par étape, ablutions, du'as et horaires de prière. Gratuit, sans publicité, fonctionne hors-ligne.",
+  "Coran complet, prière étape par étape, ablutions, du'as et horaires de prière. Gratuit, sans publicité, hors-ligne.",
+  "° depuis le Nord : la Kaaba sur le cadran montre la direction si le N pointe vers le Nord.",
+  "). Tiens le téléphone à plat. Si ça dérive, fais un 8 dans l'air pour calibrer.",
+  ">L'audio est récité au masculin (lahou…) : lis le texte au féminin ci-dessus.",
+  "* Il existe une divergence concernant l'authenticité de ce hadith.",
+  "Retour Impossible de charger la sourate (verifie ta connexion).",
+  ", dans le cœur — sans la prononcer. Récitation à voix basse .",
+  "📖 Afficher les versets (arabe, phonétique, français)",
+  "Ce téléphone ne donne pas le Nord à l'app. Qibla à",
+  ", dans le cœur — sans la prononcer. Récitation",
+  "dans les 2 premières rak'ât.\":\"🔇 Récitation",
+  "Invocations du matin : dès l'aube (Fajr).",
+  "L'intention de prier les 2 rak'ât sunna",
+  "dès l'aube (Fajr).\":\"Invocations du",
+  "Deen Compagnon — apprendre à prier",
+  "← Retour Erreur de chargement.",
+  "estimation (latitude élevée)",
+  "Aucune ville trouvée pour «",
+  "invocation pour le défunt\")",
+  "jour absent du calendrier",
+  "🌱 Mon parcours débutant (",
+  "[rappels] programmés",
+  "#surahList .sur-grp",
+  ">▶ Écouter `).join(",
+  "d'après ta position",
+  "Al-Fâtiha — verset",
+  "rappels programmés",
+  "° depuis le Nord (",
+  "l o tu t es arr t",
+  "[rappels] erreur",
+  "dua-avant-manger",
+  "tu regardes vers",
+  "° depuis le Nord",
+  "[adhan] erreur",
+  "vers la droite",
+  "vers la gauche",
+  "sunna \"+quand",
+  "✓ Terminé · /",
+  "rappels_jour",
+  "PG_SUR_HTML",
+  "Sunna après",
+  "Sunna avant",
+  "déclinaison",
+  "rappel-jour",
+  ">▶ Écouter",
+  "Répétition",
+  "Tourne-toi",
+  "dc_tj_sur",
+  "Qibla à",
+  "has-sur",
+  "sur-grp"
+ ]
+}

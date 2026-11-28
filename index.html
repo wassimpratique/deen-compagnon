@@ -9,6 +9,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Langue (FR par défaut, EN…) : doit passer AVANT tout le reste — voir i18n.js et lang/README.md -->
+<script src="i18n.js"></script>
 <meta name="author" content="Wassim Seddiki">
 <title>Deen Compagnon — Apprendre à prier</title>
 <meta name="description" content="Apprendre la prière et les bases de l'Islam : Coran complet, prière étape par étape, ablutions, du'as, Citadelle du Musulman, horaires de prière.">
@@ -532,6 +534,21 @@
   .ayah .sens-ex{border-top:1px dashed var(--line);margin-top:8px;padding-top:8px;color:var(--text);font-size:14.5px;line-height:1.6}
   #comprendreContent .ayah .fr{color:var(--ink);font-style:italic;font-size:14.5px}
   .sens-foot{color:var(--muted);font-size:12.5px;text-align:center;margin:6px 0 18px}
+/* ---- i18n (28/11/2026) : sélecteur de langue, réglages, textes en attente de traduction ---- */
+.lang-pill{position:absolute;top:10px;left:10px;z-index:2;display:inline-flex;align-items:center;gap:4px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:600 12px "Inter",system-ui,sans-serif;border-radius:999px;padding:5px 10px;cursor:pointer}
+.lang-pill span{letter-spacing:.5px}
+.reglages{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 18px;margin:18px 0 14px}
+.reglages h3{margin:0 0 10px;color:var(--ink);font-size:18px}
+.rg-row{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.rg-lbl{font-weight:600;font-size:14.5px;color:var(--text)}
+.rg-row .pzsel{min-width:150px;flex:0 1 auto}
+.rg-note{color:var(--muted);font-size:12.5px;line-height:1.5;margin:10px 0 0}
+.tr-fr::after,.tr-pending::before{content:var(--dc-soon,"");display:inline-block;margin-left:6px;padding:1px 7px;border-radius:999px;background:var(--gold-soft);color:#7a5d12;font:600 10.5px/1.6 "Inter",system-ui,sans-serif;font-style:normal;letter-spacing:.2px;vertical-align:middle;white-space:nowrap}
+.tr-pending::before{margin:0 6px 4px 0}
+.q-fn{margin-top:6px;font-size:12.5px;color:var(--muted);font-style:normal}
+.q-fn summary{cursor:pointer;font-weight:600;color:var(--green)}
+.q-fn p{margin:4px 0;line-height:1.45}
+.q-credit{color:var(--muted);font-size:12px;line-height:1.5;margin:16px 2px 6px;font-style:italic}
 .sur-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}.sur-toolbar .tool-btn{flex:1;min-width:110px}.memo-hide .fr{display:none}
   /* Parcours « Je débute » */
   .parcours{margin-bottom:14px}
@@ -588,6 +605,7 @@
   <header>
     <div class="crest">۞</div>
     <h1>Deen Compagnon</h1>
+    <button class="lang-pill" id="langPill" type="button" aria-label="Langue / Language" data-noi18n>🌐 <span>FR</span></button>
     <p>Apprendre à prier, pas à pas · بسم الله</p>
   </header>
 
@@ -644,6 +662,15 @@
       <div class="salat" id="salatList"></div>
       <div class="note">🌙 <b>Astuce :</b> commence par <b>une</b> prière bien faite plutôt que de viser les 5 d'un coup. La régularité d'abord, la quantité ensuite. Onglet <b>La prière</b> pour le guide complet. Pas encore à l'aise ? Suis le parcours <b>🌱 Je débute</b> en haut de l'accueil.</div>
     
+      <!-- Réglages : langue (i18n.js). Détection automatique + choix manuel mémorisé. -->
+      <div class="reglages" id="reglages">
+        <h3>⚙️ Réglages</h3>
+        <label class="rg-row" for="langSel"><span class="rg-lbl">🌐 Langue de l'application</span>
+          <select id="langSel" class="pzsel" data-noi18n aria-label="Langue / Language"><option value="fr">Français</option></select></label>
+        <p class="rg-note">Choisie d'après la langue de ton téléphone ; tu peux la changer ici. L'arabe et la phonétique ne changent jamais. Les textes religieux ne sont affichés que dans des traductions reconnues : en attendant, ils restent en français.</p>
+        <p class="rg-note" id="langCredit" hidden></p>
+      </div>
+
       <!-- Soutien (sadaqa) + suggestions -->
       <div class="sout">
         <div id="soutienDon" style="display:none">
@@ -1301,6 +1328,14 @@
 <script>
   const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 
+  /* Langue de l'interface (i18n.js). Repli si le fichier manque (ex. build natif
+     pas encore resynchronisé) : tout reste en français, sans erreur. */
+  var I18N = window.DC_I18N || { lang:"fr", isDefault:true, locale:"fr-FR", langs:{fr:{name:"Français"}},
+    t:function(s,v){ s=String(s); if(v) s=s.replace(/\{(\w+)\}/g,function(m,k){return v[k]!=null?v[k]:m;}); return s; },
+    overlay:function(x){ return x; }, get:function(){ return null; }, has:function(){ return false; },
+    pendingClass:function(){ return ""; }, setLang:function(){} };
+  if(!window.tt) window.tt = I18N.t;
+
   /* Base des fonctions serveur : vide sur le web (same-origin Vercel),
      URL absolue quand l'app tourne en natif (Capacitor → origine localhost). */
   const API_BASE = location.hostname.endsWith("vercel.app") ? "" : "https://deen-compagnon.vercel.app";
@@ -1643,7 +1678,7 @@
           <div class="ar" style="font-size:1.7rem;text-align:right;margin:12px 0 6px">${d.ar}</div>
           <div class="ph">${d.ph}</div>
           <div class="fr">${d.fr}</div>
-          ${d.when?`<div class="dua-when">🕊️ <b>Quand la dire :</b> ${d.when}</div>`:""}
+          ${d.when?`<div class="dua-when">🕊️ <b>${tt("Quand la dire :")}</b> ${d.when}</div>`:""}
           <div class="dua-src">${d.src}</div>
           ${(d.s&&d.a)?`<button class="play" data-s="${d.s}" data-a="${d.a}">▶ Écouter</button>`:(d.audio?`<button class="play" data-url="${d.audio}">▶ Écouter</button>`:"")}
         </div>`).join("");
@@ -1667,6 +1702,7 @@
     src: "Formule conforme à l'ordre du Coran (Al-Ahzâb 33:56) : « priez sur lui et adressez-lui vos salutations ». Mérite : Sahîh Muslim. La formule complète enseignée pour la prière est la Salât Ibrâhîmiyya — voir l'onglet « La prière »."
   });
 
+  I18N.overlay(DUAS,"duas");
   renderDuas();
 
   /* ---------- RAPPELS & CONSEILS (extensible) ----------
@@ -1695,6 +1731,7 @@
       return '<div class="rap"><div class="rap-t">'+(r.ic||"")+' '+r.title+'</div><div class="rap-intro">'+r.intro+'</div>'+blocks+(r.note?'<div class="rap-note">'+r.note+'</div>':"")+(r.src?'<div class="rap-src">'+r.src+'</div>':"")+'</div>';
     }).join("");
   }
+  I18N.overlay(RAPPELS,"rappels");
   renderRappels();
 
   /* ---------- MÉDECINE PROPHÉTIQUE (Tibb an-Nabawî) — extensible ----------
@@ -1768,13 +1805,14 @@
         return '<div class="card">'
           +'<div class="dua-t">'+t.name+ar+w+'</div>'
           +(t.q?'<div class="dua-v">📖 '+t.q+'</div>':"")
-          +'<div class="fr" style="margin-top:6px"><b>Agit sur :</b> '+t.agit+'</div>'
+          +'<div class="fr" style="margin-top:6px"><b>'+tt("Agit sur :")+'</b> '+t.agit+'</div>'
           +'<div class="dua-src">'+t.src+'</div>'
           +'</div>';
       }).join("");
       return '<div class="dua-cat"><p class="sec-title" style="margin-top:20px">'+cat+'</p>'+items+'</div>';
     }).join("");
   }
+  I18N.overlay(TIBB,"tibb");
   renderTibb();
 
   /* ---------- APPRENDRE — hub de lecons (extensible) ---------- */
@@ -1813,6 +1851,7 @@
   LESSONS.push({"id": "rizq-licite", "cat": "Le savoir & la dounia", "ic": "🌾", "title": "Chercher le rizq — le travail licite", "summary": "Travailler, gagner de l'argent : est-ce que ça m'éloigne d'Allah ? Le Coran répond directement.", "sections": [{"h": "La réponse est dans le Coran, juste après la prière", "ar": "فَإِذَا قُضِيَتِ الصَّلَاةُ فَانتَشِرُوا فِي الأَرْضِ", "b": "« <b>Puis quand la prière est achevée, dispersez-vous sur la terre et recherchez la grâce d'Allah</b> » (Coran 62:10). Ce verset est descendu à propos de la prière du vendredi : à peine sortis de la mosquée, on nous <b>ordonne</b> d'aller travailler.<br><br>Et ailleurs : « C'est Lui qui vous a soumis la terre : parcourez donc ses grandes étendues et mangez de Sa subsistance. » (67:15)<br><br>Chercher le rizq n'est pas toléré du bout des lèvres. C'est commandé."}, {"h": "Les prophètes travaillaient de leurs mains", "b": "« <b>Personne n'a jamais mangé de meilleure nourriture que celle qu'il gagne du travail de sa main. Le prophète Dâwûd — David — mangeait du travail de sa main.</b> » (al-Bukhârî 2072) : il était <b>forgeron</b>, alors qu'il était roi.<br><br>• <b>Mûsâ</b> ﷺ a travaillé huit années comme berger pour payer son mariage (Coran 28:27).<br>• « Aucun prophète n'a été envoyé sans avoir gardé les moutons. » (al-Bukhârî 2262)<br>• Le Prophète ﷺ lui-même fut berger, puis <b>commerçant</b> jusqu'à conduire les caravanes de Khadîja رضي الله عنها.<br><br>Si le travail éloignait d'Allah, les meilleurs des hommes ne l'auraient pas fait."}, {"h": "Le tawakkul, ce n'est pas rester assis", "b": "« <b>Si vous placiez votre confiance en Allah comme il se doit, Il vous accorderait votre subsistance comme Il l'accorde aux oiseaux : ils partent le matin le ventre vide et reviennent le soir repus.</b> » (at-Tirmidhî 2344 — authentique)<br><br>Lis bien : <b>l'oiseau sort</b>. Il ne reçoit pas sa nourriture dans son nid. Le tawakkul, c'est faire ce qui dépend de toi <b>puis</b> t'en remettre à Allah pour le résultat — pas remplacer l'effort par une invocation.<br><br>Un homme demanda : « Dois-je attacher ma chamelle ou m'en remettre à Allah ? » Il ﷺ répondit : « <b>Attache-la, et place ta confiance en Allah.</b> » (at-Tirmidhî 2517)"}, {"h": "Ce qui compte vraiment : la source, pas le montant", "b": "Ce n'est jamais la <b>quantité</b> d'argent qui est jugée — c'est <b>d'où il vient</b> et <b>où il va</b>. Le travail devient adoration quand il est propre :<br><br>• pas de mensonge sur la marchandise ou sur ton CV ;<br>• tenir sa parole et ses délais ;<br>• ne pas voler le temps de son employeur — c'est un contrat, donc une <i>amâna</i> ;<br>• pas de <i>ribâ</i> (intérêt), pas de tromperie, pas de bien illicite ;<br>• payer sa <b>Zakât</b> quand on atteint le seuil.<br><br>« <b>Le commerçant véridique et digne de confiance sera avec les prophètes, les véridiques et les martyrs.</b> » (at-Tirmidhî 1209 — bon) — le rang le plus haut, pour un métier tout à fait ordinaire."}, {"h": "La dignité de ne dépendre de personne", "b": "Un homme des Ansâr vint mendier auprès du Prophète ﷺ. Il lui demanda ce qu'il possédait : une couverture et un bol. Il les fit vendre aux enchères pour deux dirhams, lui dit d'en garder un pour nourrir sa famille, et avec l'autre lui fit acheter une <b>hache</b> : « <b>Va couper du bois et vends-le, et que je ne te revoie pas avant quinze jours.</b> » L'homme revint avec dix dirhams. (Abû Dâwûd 1641 — bon)<br><br>Il ne lui a pas donné l'aumône : il lui a donné un <b>outil</b>. Et : « <b>La main du dessus est meilleure que la main du dessous</b> » (al-Bukhârî 1429) — celle qui donne vaut mieux que celle qui reçoit."}, {"h": "« Mon rizq est déjà écrit, alors pourquoi travailler ? »", "b": "Parce que <b>les moyens font partie du décret</b>. Ta nourriture est écrite — mais le fait que tu te lèves pour aller la chercher est écrit aussi. Tu ne connais pas ton destin ; tu ne connais que ton <b>devoir</b>. Alors fais ta part, et laisse le résultat à Celui qui l'a écrit.<br><br>Et n'oublie pas : <b>le rizq n'est pas que l'argent</b>. La santé, un savoir, une épouse pieuse, un enfant, un ami sincère, la paix du cœur — tout cela est du rizq, et une partie ne s'achète pas."}], "src": "Coran 62:10 · 67:15 · 28:27 · al-Bukhârî 2072, 2262, 1429 · at-Tirmidhî 2344, 2517, 1209 · Abû Dâwûd 1641"});
   LESSONS.push({"id": "construire-dounia", "cat": "Le savoir & la dounia", "ic": "🏗️", "title": "Construire sa dounia sans s'y perdre", "summary": "Réussir ici-bas n'est pas un péché. Le danger n'est pas dans ta main — il est dans ton cœur.", "sections": [{"h": "Le verset qui règle la question", "ar": "وَابْتَغِ فِيمَا آتَاكَ اللَّهُ الدَّارَ الآخِرَةَ وَلَا تَنسَ نَصِيبَكَ مِنَ الدُّنْيَا", "b": "« <b>Et recherche à travers ce qu'Allah t'a donné la Demeure dernière, et n'oublie pas ta part en ce bas monde.</b> » (Coran 28:77)<br><br>Ces mots ont été adressés à Qârûn, l'homme le plus riche de son époque. On ne lui a pas dit de tout jeter : on lui a dit de <b>viser l'au-delà avec</b> ce qu'il avait, sans oublier sa part ici. L'Islam ne demande pas de tourner le dos à la dounia — il demande de ne pas la prendre pour destination."}, {"h": "Moyen, ou but ? Toute la différence est là", "b": "La dounia est comme la mer sous un bateau : tant que l'eau reste <b>sous</b> le bateau, elle le porte et le fait avancer. Dès qu'elle entre <b>dedans</b>, elle le coule.<br><br>L'argent dans ta main te porte : il nourrit ta famille, te rend indépendant, te permet de donner. L'argent dans ton cœur te coule : il décide à ta place, te fait manquer la prière, te fait mentir, te rend jaloux.<br><br>La question n'est donc jamais « combien j'ai ? », mais « <b>qu'est-ce que ça a pris de moi ?</b> »"}, {"h": "La richesse n'est pas blâmée — la preuve", "b": "Le Prophète ﷺ a dit à 'Amr ibn al-'Âs : « <b>Quel excellent bien que le bien licite entre les mains d'un homme de bien !</b> » (Ahmad — authentifié)<br><br>Et regarde qui étaient les plus riches de sa génération : <b>Abû Bakr</b>, qui a dépensé toute sa fortune pour l'Islam ; <b>'Uthmân</b>, qui a acheté le puits de Rawma et équipé une armée entière ; <b>'Abd ar-Rahmân ibn 'Awf</b>, commerçant hors pair. Trois hommes annoncés au Paradis de leur vivant — et trois hommes riches.<br><br>Leur richesse n'était pas un obstacle : c'était leur <b>outil</b>."}, {"h": "Où est le vrai danger, alors ?", "b": "Écoute ce qu'il ﷺ a craint pour nous : « <b>Ce n'est pas la pauvreté que je crains pour vous. Ce que je crains, c'est que la dounia vous soit ouverte largement comme elle l'a été à ceux d'avant vous, que vous rivalisiez pour elle comme ils ont rivalisé, et qu'elle vous détruise comme elle les a détruits.</b> » (al-Bukhârî 3158, Muslim 2961)<br><br>Le danger n'est pas d'avoir. C'est la <b>course</b> — vouloir toujours plus parce que l'autre a plus. Et : « <b>Sois dans ce monde comme un étranger, ou un voyageur de passage.</b> » (al-Bukhârî 6416). Note bien : un voyageur <b>prépare son voyage</b> avec soin — il ne s'arrête pas de vivre, il n'oublie simplement pas où il va."}, {"h": "Bâtir, jusqu'au dernier jour", "b": "« <b>Si l'Heure survient alors que l'un de vous tient en main un jeune plant, qu'il le plante s'il en a la capacité avant qu'elle ne se dresse.</b> » (Ahmad · al-Adab al-Mufrad — authentifié par al-Albânî)<br><br>Même si le monde s'arrête dans une minute : <b>plante</b>. Il n'existe pas de texte plus clair contre l'idée qu'un musulman devrait cesser de construire ici-bas."}, {"h": "Le test, en trois questions", "b": "Pour savoir si ta dounia te sert ou te possède :<br><br><b>1.</b> Est-ce qu'elle te fait manquer tes prières ?<br><b>2.</b> Est-ce qu'elle t'oblige à mentir, tricher, ou prendre de l'illicite ?<br><b>3.</b> Est-ce que tu donnes, sur ce que tu gagnes ?<br><br>Si tes réponses sont non, non, oui — alors ce que tu construis ici-bas est <b>déjà devenu ton au-delà</b>. Une maison où l'on prie, un salaire dont on fait l'aumône, un métier qui soulage les gens : ce n'est plus de la dounia, c'est de l'âkhira déguisée en travail."}], "src": "Coran 28:77 · 18:46 · al-Bukhârî 3158, 6416 · Muslim 2961 · Ahmad · al-Adab al-Mufrad"});
   LESSONS.push({"id": "se-construire", "cat": "Le savoir & la dounia", "ic": "🌱", "title": "Se construire — force, temps et entourage", "summary": "Le développement personnel du musulman, tel qu'il est déjà dans la Sunna.", "sections": [{"h": "Le hadith qui résume tout", "b": "« <b>Le croyant fort est meilleur et plus aimé d'Allah que le croyant faible — et en chacun il y a un bien. Recherche avec ardeur ce qui t'est utile, demande l'aide d'Allah, et ne faiblis pas. Et s'il t'arrive quelque chose, ne dis pas : « si j'avais fait ceci, il serait arrivé cela », mais dis : « Allah a décrété, et ce qu'Il veut, Il le fait » — car « si » ouvre la porte au diable.</b> » (Muslim 2664)<br><br>Tout y est : vise ce qui est <b>utile</b>, agis avec <b>ardeur</b>, appuie-toi sur Allah, ne lâche rien — et une fois que c'est joué, ne te ronge pas avec les regrets. La force ici est celle de la foi, du corps, du caractère et de la résolution."}, {"h": "Ton capital, c'est le temps", "b": "« <b>Deux bienfaits dont beaucoup de gens sont dupés : la santé et le temps libre.</b> » (al-Bukhârî 6412)<br><br>« Dupés » : ils les ont entre les mains, et ils ne s'en rendent compte qu'une fois perdus.<br><br>Et ce conseil : « <b>Saisis cinq choses avant cinq : ta jeunesse avant ta vieillesse, ta santé avant ta maladie, ta richesse avant ta pauvreté, ton temps libre avant ton occupation, ta vie avant ta mort.</b> » (al-Hâkim — authentifié)"}, {"h": "Faire bien ce que tu fais (al-itqân)", "b": "Le Prophète ﷺ a défini l'<b>ihsân</b> : « adorer Allah comme si tu Le voyais ; car si tu ne Le vois pas, Lui te voit. » (al-Bukhârî, Muslim — hadith de Jibrîl). Cette conscience ne s'arrête pas au tapis de prière : elle s'applique à ton travail, même quand personne ne vérifie.<br><br>On cite souvent : « Allah aime, lorsque l'un de vous fait un travail, qu'il le fasse avec <b>maîtrise</b>. » (al-Bayhaqî). <i>⚠️ Honnêtement : sa chaîne est discutée</i> — al-Albânî l'a authentifié par ses témoignages, d'autres savants l'ont affaibli. Mais le <b>sens</b>, lui, est confirmé par l'ihsân ci-dessus. Travaille bien : ton client ne voit peut-être pas, ton chef non plus — Allah, si."}, {"h": "Tu deviendras qui tu fréquentes", "b": "« <b>L'homme suit la religion de son ami intime : que chacun regarde donc bien qui il prend pour ami.</b> » (Abû Dâwûd 4833 — bon)<br><br>Et l'image la plus parlante : « Le bon compagnon et le mauvais compagnon sont comme le <b>porteur de musc</b> et le <b>souffleur de forge</b>. Du porteur de musc, ou bien il t'en offrira, ou bien tu lui en achèteras, ou bien tu sentiras une bonne odeur. Du souffleur de forge, ou bien il te brûlera tes vêtements, ou bien tu prendras une odeur désagréable. » (al-Bukhârî 5534, Muslim 2628)<br><br>Aucun développement personnel ne tient contre un mauvais entourage."}, {"h": "Peu, mais tous les jours", "b": "« <b>Les actes les plus aimés d'Allah sont les plus constants, même s'ils sont peu.</b> » (al-Bukhârî 6464, Muslim 783)<br><br>Deux pages de Coran chaque jour battent un juz' avalé une fois par mois. Dix minutes de révision quotidienne battent une nuit blanche avant l'examen. C'est la même loi pour ta foi, tes études et ton corps : <b>la régularité gagne contre l'intensité</b>."}, {"h": "Et quand tu tombes ?", "b": "Tu te relèves, sans dramatiser et sans t'installer dans la chute. Allah ﷻ est <i>At-Tawwâb</i> : Il accueille le retour, autant de fois que tu reviens.<br><br>→ Va voir le rappel <b>« Les conditions du repentir »</b> dans l'onglet 💡 Rappels."}], "src": "Muslim 2664, 2628, 783 · al-Bukhârî 6412, 5534, 6464 · Abû Dâwûd 4833 · al-Hâkim · al-Bayhaqî (chaîne discutée)"});
+  I18N.overlay(LESSONS,"lessons_a","lessons_b");
   renderApprendre();
 
   /* ---------- RAPPEL DU JOUR (accueil) ---------- */
@@ -1836,6 +1875,7 @@
     {ar:"وَبَشِّرِ الصَّابِرِينَ",fr:"Et fais la bonne annonce aux patients.",src:"Coran 2:155"},
     {ar:"رَبِّ اشْرَحْ لِي صَدْرِي وَيَسِّرْ لِي أَمْرِي",fr:"Seigneur, ouvre-moi ma poitrine, et facilite ma mission.",src:"Coran 20:25-26"}
   ];
+  I18N.overlay(RAPPELS_JOUR,"rappels_jour");   /* traduction du contenu (i18n.js) — jamais l'arabe ni la phonétique */
   (function(){
     var box=document.querySelector("#rappelJour"); if(!box) return;
     var d=new Date(); var day=Math.floor((d-new Date(d.getFullYear(),0,0))/86400000);
@@ -1845,6 +1885,7 @@
 
   /* ---------- LE CORAN (mushaf complet — 114 sourates chargees a la demande) ---------- */
   const QSURAHS=[{"n":1,"ar":"سُورَةُ ٱلْفَاتِحَةِ","tr":"Al-Faatiha","fr":"L'Ouverture","c":7,"rev":"mecquoise"},{"n":2,"ar":"سُورَةُ البَقَرَةِ","tr":"Al-Baqara","fr":"La Vache","c":286,"rev":"médinoise"},{"n":3,"ar":"سُورَةُ آلِ عِمۡرَانَ","tr":"Aal-i-Imraan","fr":"La Famille d'Imran","c":200,"rev":"médinoise"},{"n":4,"ar":"سُورَةُ النِّسَاءِ","tr":"An-Nisaa","fr":"Les Femmes","c":176,"rev":"médinoise"},{"n":5,"ar":"سُورَةُ المَائـِدَةِ","tr":"Al-Maaida","fr":"La Table servie","c":120,"rev":"médinoise"},{"n":6,"ar":"سُورَةُ الأَنۡعَامِ","tr":"Al-An'aam","fr":"Les Bestiaux","c":165,"rev":"mecquoise"},{"n":7,"ar":"سُورَةُ الأَعۡرَافِ","tr":"Al-A'raaf","fr":"Les Murailles","c":206,"rev":"mecquoise"},{"n":8,"ar":"سُورَةُ الأَنفَالِ","tr":"Al-Anfaal","fr":"Le Butin","c":75,"rev":"médinoise"},{"n":9,"ar":"سُورَةُ التَّوۡبَةِ","tr":"At-Tawba","fr":"Le Repentir","c":129,"rev":"médinoise"},{"n":10,"ar":"سُورَةُ يُونُسَ","tr":"Yunus","fr":"Jonas","c":109,"rev":"mecquoise"},{"n":11,"ar":"سُورَةُ هُودٍ","tr":"Hud","fr":"Hud","c":123,"rev":"mecquoise"},{"n":12,"ar":"سُورَةُ يُوسُفَ","tr":"Yusuf","fr":"Joseph","c":111,"rev":"mecquoise"},{"n":13,"ar":"سُورَةُ الرَّعۡدِ","tr":"Ar-Ra'd","fr":"Le Tonnerre","c":43,"rev":"médinoise"},{"n":14,"ar":"سُورَةُ إِبۡرَاهِيمَ","tr":"Ibrahim","fr":"Abraham","c":52,"rev":"mecquoise"},{"n":15,"ar":"سُورَةُ الحِجۡرِ","tr":"Al-Hijr","fr":"Al-Hijr","c":99,"rev":"mecquoise"},{"n":16,"ar":"سُورَةُ النَّحۡلِ","tr":"An-Nahl","fr":"Les Abeilles","c":128,"rev":"mecquoise"},{"n":17,"ar":"سُورَةُ الإِسۡرَاءِ","tr":"Al-Israa","fr":"Le Voyage nocturne","c":111,"rev":"mecquoise"},{"n":18,"ar":"سُورَةُ الكَهۡفِ","tr":"Al-Kahf","fr":"La Caverne","c":110,"rev":"mecquoise"},{"n":19,"ar":"سُورَةُ مَرۡيَمَ","tr":"Maryam","fr":"Marie","c":98,"rev":"mecquoise"},{"n":20,"ar":"سُورَةُ طه","tr":"Taa-Haa","fr":"Ta-Ha","c":135,"rev":"mecquoise"},{"n":21,"ar":"سُورَةُ الأَنبِيَاءِ","tr":"Al-Anbiyaa","fr":"Les Prophètes","c":112,"rev":"mecquoise"},{"n":22,"ar":"سُورَةُ الحَجِّ","tr":"Al-Hajj","fr":"Le Pèlerinage","c":78,"rev":"médinoise"},{"n":23,"ar":"سُورَةُ المُؤۡمِنُونَ","tr":"Al-Muminoon","fr":"Les Croyants","c":118,"rev":"mecquoise"},{"n":24,"ar":"سُورَةُ النُّورِ","tr":"An-Noor","fr":"La Lumière","c":64,"rev":"médinoise"},{"n":25,"ar":"سُورَةُ الفُرۡقَانِ","tr":"Al-Furqaan","fr":"Le Discernement","c":77,"rev":"mecquoise"},{"n":26,"ar":"سُورَةُ الشُّعَرَاءِ","tr":"Ash-Shu'araa","fr":"Les Poètes","c":227,"rev":"mecquoise"},{"n":27,"ar":"سُورَةُ النَّمۡلِ","tr":"An-Naml","fr":"Les Fourmis","c":93,"rev":"mecquoise"},{"n":28,"ar":"سُورَةُ القَصَصِ","tr":"Al-Qasas","fr":"Le Récit","c":88,"rev":"mecquoise"},{"n":29,"ar":"سُورَةُ العَنكَبُوتِ","tr":"Al-Ankaboot","fr":"L'Araignée","c":69,"rev":"mecquoise"},{"n":30,"ar":"سُورَةُ الرُّومِ","tr":"Ar-Room","fr":"Les Romains","c":60,"rev":"mecquoise"},{"n":31,"ar":"سُورَةُ لُقۡمَانَ","tr":"Luqman","fr":"Luqman","c":34,"rev":"mecquoise"},{"n":32,"ar":"سُورَةُ السَّجۡدَةِ","tr":"As-Sajda","fr":"La Prosternation","c":30,"rev":"mecquoise"},{"n":33,"ar":"سُورَةُ الأَحۡزَابِ","tr":"Al-Ahzaab","fr":"Les Coalisés","c":73,"rev":"médinoise"},{"n":34,"ar":"سُورَةُ سَبَإٍ","tr":"Saba","fr":"Saba","c":54,"rev":"mecquoise"},{"n":35,"ar":"سُورَةُ فَاطِرٍ","tr":"Faatir","fr":"Le Créateur","c":45,"rev":"mecquoise"},{"n":36,"ar":"سُورَةُ يسٓ","tr":"Yaseen","fr":"Ya-Sin","c":83,"rev":"mecquoise"},{"n":37,"ar":"سُورَةُ الصَّافَّاتِ","tr":"As-Saaffaat","fr":"Les Rangés","c":182,"rev":"mecquoise"},{"n":38,"ar":"سُورَةُ صٓ","tr":"Saad","fr":"Sad","c":88,"rev":"mecquoise"},{"n":39,"ar":"سُورَةُ الزُّمَرِ","tr":"Az-Zumar","fr":"Les Groupes","c":75,"rev":"mecquoise"},{"n":40,"ar":"سُورَةُ غَافِرٍ","tr":"Ghafir","fr":"Le Pardonneur","c":85,"rev":"mecquoise"},{"n":41,"ar":"سُورَةُ فُصِّلَتۡ","tr":"Fussilat","fr":"Les Versets détaillés","c":54,"rev":"mecquoise"},{"n":42,"ar":"سُورَةُ الشُّورَىٰ","tr":"Ash-Shura","fr":"La Consultation","c":53,"rev":"mecquoise"},{"n":43,"ar":"سُورَةُ الزُّخۡرُفِ","tr":"Az-Zukhruf","fr":"L'Ornement","c":89,"rev":"mecquoise"},{"n":44,"ar":"سُورَةُ الدُّخَانِ","tr":"Ad-Dukhaan","fr":"La Fumée","c":59,"rev":"mecquoise"},{"n":45,"ar":"سُورَةُ الجَاثِيَةِ","tr":"Al-Jaathiya","fr":"L'Agenouillée","c":37,"rev":"mecquoise"},{"n":46,"ar":"سُورَةُ الأَحۡقَافِ","tr":"Al-Ahqaf","fr":"Al-Ahqaf","c":35,"rev":"mecquoise"},{"n":47,"ar":"سُورَةُ مُحَمَّدٍ","tr":"Muhammad","fr":"Muhammad","c":38,"rev":"médinoise"},{"n":48,"ar":"سُورَةُ الفَتۡحِ","tr":"Al-Fath","fr":"La Victoire éclatante","c":29,"rev":"médinoise"},{"n":49,"ar":"سُورَةُ الحُجُرَاتِ","tr":"Al-Hujuraat","fr":"Les Appartements","c":18,"rev":"médinoise"},{"n":50,"ar":"سُورَةُ قٓ","tr":"Qaaf","fr":"Qaf","c":45,"rev":"mecquoise"},{"n":51,"ar":"سُورَةُ الذَّارِيَاتِ","tr":"Adh-Dhaariyat","fr":"Qui éparpillent","c":60,"rev":"mecquoise"},{"n":52,"ar":"سُورَةُ الطُّورِ","tr":"At-Tur","fr":"Le Mont","c":49,"rev":"mecquoise"},{"n":53,"ar":"سُورَةُ النَّجۡمِ","tr":"An-Najm","fr":"L'Étoile","c":62,"rev":"mecquoise"},{"n":54,"ar":"سُورَةُ القَمَرِ","tr":"Al-Qamar","fr":"La Lune","c":55,"rev":"mecquoise"},{"n":55,"ar":"سُورَةُ الرَّحۡمَٰن","tr":"Ar-Rahmaan","fr":"Le Tout Miséricordieux","c":78,"rev":"médinoise"},{"n":56,"ar":"سُورَةُ الوَاقِعَةِ","tr":"Al-Waaqia","fr":"L'Événement","c":96,"rev":"mecquoise"},{"n":57,"ar":"سُورَةُ الحَدِيدِ","tr":"Al-Hadid","fr":"Le Fer","c":29,"rev":"médinoise"},{"n":58,"ar":"سُورَةُ المُجَادلَةِ","tr":"Al-Mujaadila","fr":"La Discussion","c":22,"rev":"médinoise"},{"n":59,"ar":"سُورَةُ الحَشۡرِ","tr":"Al-Hashr","fr":"L'Exode","c":24,"rev":"médinoise"},{"n":60,"ar":"سُورَةُ المُمۡتَحنَةِ","tr":"Al-Mumtahana","fr":"L'Éprouvée","c":13,"rev":"médinoise"},{"n":61,"ar":"سُورَةُ الصَّفِّ","tr":"As-Saff","fr":"Le Rang","c":14,"rev":"médinoise"},{"n":62,"ar":"سُورَةُ الجُمُعَةِ","tr":"Al-Jumu'a","fr":"Le Vendredi","c":11,"rev":"médinoise"},{"n":63,"ar":"سُورَةُ المُنَافِقُونَ","tr":"Al-Munaafiqoon","fr":"Les Hypocrites","c":11,"rev":"médinoise"},{"n":64,"ar":"سُورَةُ التَّغَابُنِ","tr":"At-Taghaabun","fr":"La Grande Perte","c":18,"rev":"médinoise"},{"n":65,"ar":"سُورَةُ الطَّلَاقِ","tr":"At-Talaaq","fr":"Le Divorce","c":12,"rev":"médinoise"},{"n":66,"ar":"سُورَةُ التَّحۡرِيمِ","tr":"At-Tahrim","fr":"L'Interdiction","c":12,"rev":"médinoise"},{"n":67,"ar":"سُورَةُ المُلۡكِ","tr":"Al-Mulk","fr":"La Royauté","c":30,"rev":"mecquoise"},{"n":68,"ar":"سُورَةُ القَلَمِ","tr":"Al-Qalam","fr":"La Plume","c":52,"rev":"mecquoise"},{"n":69,"ar":"سُورَةُ الحَاقَّةِ","tr":"Al-Haaqqa","fr":"Celle qui montre la vérité","c":52,"rev":"mecquoise"},{"n":70,"ar":"سُورَةُ المَعَارِجِ","tr":"Al-Ma'aarij","fr":"Les Voies d'ascension","c":44,"rev":"mecquoise"},{"n":71,"ar":"سُورَةُ نُوحٍ","tr":"Nooh","fr":"Noé","c":28,"rev":"mecquoise"},{"n":72,"ar":"سُورَةُ الجِنِّ","tr":"Al-Jinn","fr":"Les Djinns","c":28,"rev":"mecquoise"},{"n":73,"ar":"سُورَةُ المُزَّمِّلِ","tr":"Al-Muzzammil","fr":"L'Enveloppé","c":20,"rev":"mecquoise"},{"n":74,"ar":"سُورَةُ المُدَّثِّرِ","tr":"Al-Muddaththir","fr":"Le Revêtu d'un manteau","c":56,"rev":"mecquoise"},{"n":75,"ar":"سُورَةُ القِيَامَةِ","tr":"Al-Qiyaama","fr":"La Résurrection","c":40,"rev":"mecquoise"},{"n":76,"ar":"سُورَةُ الإِنسَانِ","tr":"Al-Insaan","fr":"L'Homme","c":31,"rev":"médinoise"},{"n":77,"ar":"سُورَةُ المُرۡسَلَاتِ","tr":"Al-Mursalaat","fr":"Les Envoyés","c":50,"rev":"mecquoise"},{"n":78,"ar":"سُورَةُ النَّبَإِ","tr":"An-Naba","fr":"La Nouvelle","c":40,"rev":"mecquoise"},{"n":79,"ar":"سُورَةُ النَّازِعَاتِ","tr":"An-Naazi'aat","fr":"Les Anges qui arrachent","c":46,"rev":"mecquoise"},{"n":80,"ar":"سُورَةُ عَبَسَ","tr":"Abasa","fr":"Il s'est renfrogné","c":42,"rev":"mecquoise"},{"n":81,"ar":"سُورَةُ التَّكۡوِيرِ","tr":"At-Takwir","fr":"L'Obscurcissement","c":29,"rev":"mecquoise"},{"n":82,"ar":"سُورَةُ الانفِطَارِ","tr":"Al-Infitaar","fr":"La Rupture","c":19,"rev":"mecquoise"},{"n":83,"ar":"سُورَةُ المُطَفِّفِينَ","tr":"Al-Mutaffifin","fr":"Les Fraudeurs","c":36,"rev":"mecquoise"},{"n":84,"ar":"سُورَةُ الانشِقَاقِ","tr":"Al-Inshiqaaq","fr":"La Déchirure","c":25,"rev":"mecquoise"},{"n":85,"ar":"سُورَةُ البُرُوجِ","tr":"Al-Burooj","fr":"Les Constellations","c":22,"rev":"mecquoise"},{"n":86,"ar":"سُورَةُ الطَّارِقِ","tr":"At-Taariq","fr":"L'Astre nocturne","c":17,"rev":"mecquoise"},{"n":87,"ar":"سُورَةُ الأَعۡلَىٰ","tr":"Al-A'laa","fr":"Le Très-Haut","c":19,"rev":"mecquoise"},{"n":88,"ar":"سُورَةُ الغَاشِيَةِ","tr":"Al-Ghaashiya","fr":"L'Enveloppante","c":26,"rev":"mecquoise"},{"n":89,"ar":"سُورَةُ الفَجۡرِ","tr":"Al-Fajr","fr":"L'Aube","c":30,"rev":"mecquoise"},{"n":90,"ar":"سُورَةُ البَلَدِ","tr":"Al-Balad","fr":"La Cité","c":20,"rev":"mecquoise"},{"n":91,"ar":"سُورَةُ الشَّمۡسِ","tr":"Ash-Shams","fr":"Le Soleil","c":15,"rev":"mecquoise"},{"n":92,"ar":"سُورَةُ اللَّيۡلِ","tr":"Al-Lail","fr":"La Nuit","c":21,"rev":"mecquoise"},{"n":93,"ar":"سُورَةُ الضُّحَىٰ","tr":"Ad-Dhuhaa","fr":"Le Jour montant","c":11,"rev":"mecquoise"},{"n":94,"ar":"سُورَةُ الشَّرۡحِ","tr":"Ash-Sharh","fr":"L'Apaisement","c":8,"rev":"mecquoise"},{"n":95,"ar":"سُورَةُ التِّينِ","tr":"At-Tin","fr":"Le Figuier","c":8,"rev":"mecquoise"},{"n":96,"ar":"سُورَةُ العَلَقِ","tr":"Al-Alaq","fr":"L'Adhérence","c":19,"rev":"mecquoise"},{"n":97,"ar":"سُورَةُ القَدۡرِ","tr":"Al-Qadr","fr":"La Destinée","c":5,"rev":"mecquoise"},{"n":98,"ar":"سُورَةُ البَيِّنَةِ","tr":"Al-Bayyina","fr":"La Preuve","c":8,"rev":"médinoise"},{"n":99,"ar":"سُورَةُ الزَّلۡزَلَةِ","tr":"Az-Zalzala","fr":"La Secousse","c":8,"rev":"médinoise"},{"n":100,"ar":"سُورَةُ العَادِيَاتِ","tr":"Al-Aadiyaat","fr":"Les Coursiers","c":11,"rev":"mecquoise"},{"n":101,"ar":"سُورَةُ القَارِعَةِ","tr":"Al-Qaari'a","fr":"Le Fracas","c":11,"rev":"mecquoise"},{"n":102,"ar":"سُورَةُ التَّكَاثُرِ","tr":"At-Takaathur","fr":"La Course aux richesses","c":8,"rev":"mecquoise"},{"n":103,"ar":"سُورَةُ العَصۡرِ","tr":"Al-Asr","fr":"Le Temps","c":3,"rev":"mecquoise"},{"n":104,"ar":"سُورَةُ الهُمَزَةِ","tr":"Al-Humaza","fr":"Les Calomniateurs","c":9,"rev":"mecquoise"},{"n":105,"ar":"سُورَةُ الفِيلِ","tr":"Al-Fil","fr":"L'Éléphant","c":5,"rev":"mecquoise"},{"n":106,"ar":"سُورَةُ قُرَيۡشٍ","tr":"Quraish","fr":"Les Quraysh","c":4,"rev":"mecquoise"},{"n":107,"ar":"سُورَةُ المَاعُونِ","tr":"Al-Maa'un","fr":"L'Ustensile","c":7,"rev":"mecquoise"},{"n":108,"ar":"سُورَةُ الكَوۡثَرِ","tr":"Al-Kawthar","fr":"L'Abondance","c":3,"rev":"mecquoise"},{"n":109,"ar":"سُورَةُ الكَافِرُونَ","tr":"Al-Kaafiroon","fr":"Les Mécréants","c":6,"rev":"mecquoise"},{"n":110,"ar":"سُورَةُ النَّصۡرِ","tr":"An-Nasr","fr":"Le Secours","c":3,"rev":"médinoise"},{"n":111,"ar":"سُورَةُ المَسَدِ","tr":"Al-Masad","fr":"Les Fibres","c":5,"rev":"mecquoise"},{"n":112,"ar":"سُورَةُ الإِخۡلَاصِ","tr":"Al-Ikhlaas","fr":"Le Monothéisme pur","c":4,"rev":"mecquoise"},{"n":113,"ar":"سُورَةُ الفَلَقِ","tr":"Al-Falaq","fr":"L'Aube naissante","c":5,"rev":"mecquoise"},{"n":114,"ar":"سُورَةُ النَّاسِ","tr":"An-Naas","fr":"Les Hommes","c":6,"rev":"mecquoise"}];
+  I18N.overlay(QSURAHS,"qsurahs");   /* traduction du contenu (i18n.js) — jamais l'arabe ni la phonétique */
   var quranCache={};
   function coranFavs(){ try{ return JSON.parse(localStorage.getItem("coranFavs")||"[]"); }catch(e){ return []; } }
   function coranToggleFav(n){ var f=coranFavs(); var i=f.indexOf(n); if(i>=0)f.splice(i,1); else f.push(n); localStorage.setItem("coranFavs",JSON.stringify(f)); }
@@ -1885,6 +1926,19 @@
   function surahPlayAll(){ if(spOn){ spStop(); return; } spOn=true; spIdx=0; var b=document.querySelector("#surPlayBtn"); if(b)b.innerHTML="&#10073;&#10073; Arr\u00eater"; spNext(); }
   function surahMemo(){ var c=document.querySelector("#coranContent"); c.classList.toggle("memo-hide"); var b=document.querySelector("#surMemoBtn"); if(b) b.innerHTML=c.classList.contains("memo-hide")?"&#128065; Afficher trad.":"&#128065; Masquer trad."; }
   function surahFav(n){ coranToggleFav(n); var b=document.querySelector("#surFavBtn"); var f=coranFavs().indexOf(n)>=0; if(b) b.innerHTML=f?"&#9733; Favori":"&#9734; Favori"; }
+  /* Traduction du sens d'un verset. En français : Hamidullah (inchangé). Dans une autre
+     langue (i18n.js) : la traduction sous licence de QuranEnc, affichée TELLE QUELLE
+     (appels de note compris) avec ses notes, et créditée sous la sourate. */
+  function quranFrHtml(v){
+    if(!v.frx) return '<div class="fr">'+v.fr+'</div>';
+    var e=function(x){ return String(x).replace(/&/g,"&amp;").replace(/</g,"&lt;"); };
+    var notes=v.fn ? '<details class="q-fn"><summary>'+tt("Notes du traducteur")+'</summary>'+String(v.fn).split(/\n+/).map(function(l){ return '<p>'+e(l)+'</p>'; }).join("")+'</details>' : '';
+    return '<div class="fr" lang="'+(v.trl||"en")+'">'+e(v.frx)+notes+'</div>';
+  }
+  function quranCreditHtml(verses){
+    var src=verses && verses[0] && verses[0].trsrc; if(!src) return "";
+    return '<p class="q-credit">'+tt("Traduction du sens : {src}. Texte publié sans modification ; les notes font partie de la traduction.", {src: src})+'</p>';
+  }
   function openSurah(n){
     var box=document.querySelector("#coranContent");
     spStop(); localStorage.setItem("coranLast",n);
@@ -1897,11 +1951,11 @@
       var toolbar='<div class="sur-toolbar"><button class="tool-btn" id="surPlayBtn" onclick="surahPlayAll()">&#9654; \u00c9couter la sourate</button><button class="tool-btn" id="surMemoBtn" onclick="surahMemo()">&#128065; Masquer trad.</button><button class="tool-btn" id="surFavBtn" onclick="surahFav('+n+')">'+(fav?'&#9733; Favori':'&#9734; Favori')+'</button></div>';
       var body=verses.map(function(v){
         var ph=pgPh(n,v.n)||v.ph||"";
-        return '<div class="ayah"><div class="ar" style="font-size:1.7rem;text-align:right">'+v.ar+' <span class="num">'+v.n+'</span></div>'+(ph?'<div class="ph">'+ph+'</div>':'')+'<div class="fr">'+v.fr+'</div><button class="play" data-s="'+n+'" data-a="'+v.n+'">\u25b6 \u00c9couter</button></div>';
+        return '<div class="ayah"><div class="ar" style="font-size:1.7rem;text-align:right">'+v.ar+' <span class="num">'+v.n+'</span></div>'+(ph?'<div class="ph">'+ph+'</div>':'')+quranFrHtml(v)+'<button class="play" data-s="'+n+'" data-a="'+v.n+'">\u25b6 \u00c9couter</button></div>';
       }).join("");
       box.innerHTML='<button class="coran-back" onclick="renderCoran()">&#8249; Toutes les sourates</button>'
         +'<div class="coran-head"><div class="t">'+meta.tr+' \u2014 '+meta.fr+'</div><div class="m">Sourate '+n+' &middot; '+meta.c+' versets &middot; '+meta.rev+'</div></div>'
-        +toolbar+bism+body;
+        +toolbar+bism+body+quranCreditHtml(verses);
       window.scrollTo({top:0,behavior:"smooth"});
     }
     if(quranCache[n]){ draw(quranCache[n]); return; }
@@ -1918,7 +1972,7 @@
     var box=document.querySelector("#hadithsContent"); if(!box) return;
     fetch("hadiths/nawawi.json").then(function(r){return r.json();}).then(function(list){
       box.innerHTML=list.map(function(h){
-        return '<div class="hd"><span class="hd-no">Hadith '+h.n+'</span><div class="hd-ar">'+h.ar+'</div><div class="hd-fr">'+h.fr+'</div></div>';
+        return '<div class="hd"><span class="hd-no">Hadith '+h.n+'</span><div class="hd-ar">'+h.ar+'</div><div class="hd-fr'+I18N.pendingClass()+'">'+h.fr+'</div></div>';
       }).join("");
       hadithsLoaded=true;
     }).catch(function(){ box.innerHTML='<p class="lead">Impossible de charger les hadiths (vérifie ta connexion).</p>'; });
@@ -1931,6 +1985,7 @@
      ici on n'ajoute que l'explication, tiree des tafsir d'Ibn Kathir et d'as-Sa'di.
      Un hadith n'est cite que s'il est authentique et sa reference verifiee. */
   const SENS_SOURATES=/*@@SENS@@*/[{"n": 1, "phrase": "La « Mère du Livre » : je loue Allah, je Lui promets de n'adorer que Lui et de ne demander l'aide qu'à Lui, puis je Lui demande le droit chemin.", "v": ["Je commence au nom d'Allah, le seul qui mérite d'être adoré. Ar-Rahmân et Ar-Rahîm sont deux noms qui disent Sa miséricorde immense, qui englobe toute chose.", "Toute louange parfaite revient à Allah, pour Ses attributs et pour Ses actes. Il est le Seigneur de tout ce qui existe : Il crée, nourrit et prend soin de toutes les créatures.", "Allah rappelle Sa miséricorde, vaste et immense. Le nom Ar-Rahmân exprime une miséricorde encore plus large qu'Ar-Rahîm.", "Allah est le seul Maître du Jour de la rétribution, le Jour du Jugement, où chacun recevra la récompense de ses actes. Ce jour-là, plus personne ne possède rien à côté de Lui.", "Nous n'adorons que Toi et nous ne demandons l'aide qu'à Toi. L'adoration vient en premier car c'est le droit d'Allah, et on a besoin de Son aide pour réussir à L'adorer.", "Montre-nous le droit chemin, l'islam, et aide-nous à le suivre dans tous ses détails. C'est l'une des invocations les plus complètes et les plus utiles.", "C'est le chemin des prophètes, des véridiques, des martyrs et des vertueux. Pas celui de ceux qui ont connu la vérité et l'ont délaissée, ni celui de ceux qui s'en sont écartés par ignorance (les exégètes citent en exemple les juifs pour les premiers, les chrétiens pour les seconds)."], "contexte": null, "merite": {"txt": "Le Prophète ﷺ a dit qu'elle est la plus grande sourate du Coran : « les sept versets répétés et le Coran sublime » qui lui ont été donnés.", "src": "Bukhârî, 4474"}, "priere": "Dans un hadith qudsî, Allah répond à chacun de ses versets et dit : « Mon serviteur aura ce qu'il a demandé » (Muslim, 395). Quand je la récite, je ne parle pas dans le vide : je loue Allah, puis je Lui demande le droit chemin."}, {"n": 112, "phrase": "Qui est Allah, résumé en 4 versets : Il est Unique, tout dépend de Lui, Il n'a ni parent ni enfant, et rien ne Lui ressemble.", "v": ["Allah est Un : sans associé, sans égal, dans Son être, Ses noms et Ses attributs. Lui seul mérite d'être adoré.", "As-Samad : Celui vers qui toutes les créatures se tournent pour leurs besoins, alors que Lui n'a besoin de personne.", "Allah n'a pas d'enfant et n'est né de personne. Il n'a pas de commencement.", "Rien dans la création ne Lui est comparable."], "contexte": null, "merite": {"txt": "Le Prophète ﷺ a dit qu'elle équivaut au tiers du Coran.", "src": "Bukhârî, 5013"}, "priere": "En la récitant, je redis que c'est Lui seul que j'adore. D'où son nom, « Al-Ikhlâs », la sincérité."}, {"n": 113, "phrase": "Je me mets sous la protection d'Allah contre tout mal, puis contre trois maux précis : la nuit, la sorcellerie et l'envie.", "v": ["Je me réfugie auprès d'Allah, le Seigneur de l'aube, Celui qui fait jaillir le matin de la nuit.", "Contre le mal de toutes Ses créatures : humains, djinns, animaux. Je demande protection à Celui qui les a créées.", "Contre le mal de la nuit quand son obscurité s'installe : c'est le moment où se répandent beaucoup d'êtres nuisibles.", "Contre le mal des sorcières qui soufflent sur les nœuds qu'elles font pour leur sorcellerie. La sorcellerie est une réalité, et on s'en protège auprès d'Allah.", "Contre le mal de l'envieux, qui veut voir disparaître le bienfait des autres. Le mauvais œil entre aussi dans ce verset."], "contexte": null, "merite": {"txt": "Le Prophète ﷺ a dit d'Al-Falaq et d'An-Nâs : « Des versets ont été révélés cette nuit, dont on n'a jamais vu de semblables. »", "src": "Muslim, 814"}, "priere": "En la récitant, je confie ma protection à Allah seul, contre ce que je vois et ce que je ne vois pas. Le Prophète ﷺ a demandé de réciter les sourates protectrices après chaque prière (Abû Dâwûd, 1523, authentifié par al-Albânî)."}, {"n": 114, "phrase": "Je me réfugie auprès du Seigneur, du Roi et de l'unique divinité des hommes contre le chuchoteur, qui glisse le mal dans les cœurs.", "v": ["Je me réfugie auprès d'Allah, le Seigneur des hommes : Il les a créés et prend soin d'eux.", "Il est leur Roi : toutes les créatures Lui appartiennent et Lui obéissent.", "Il est leur seule divinité, le seul qui mérite leur adoration. Je cherche refuge auprès de Celui qui réunit ces trois qualités.", "Contre le mal du chuchoteur, le Shaytân : il souffle le mal quand on oublie Allah, puis recule et se cache dès qu'on se souvient de Lui.", "Il glisse ses suggestions dans les cœurs : il embellit le mal et rend le bien pénible.", "Ce chuchoteur peut être un djinn, ou un être humain."], "contexte": null, "merite": {"txt": "Chaque soir au coucher, le Prophète ﷺ joignait ses mains, soufflait dedans en récitant Al-Ikhlâs, Al-Falaq et An-Nâs, puis les passait sur son corps, en commençant par la tête et le visage. Il le faisait trois fois.", "src": "Bukhârî, 5017"}, "priere": "Quand une pensée me distrait pendant la prière, je sais d'où elle vient. Me souvenir d'Allah fait reculer le chuchoteur : cette sourate m'apprend à revenir à Lui."}, {"n": 108, "phrase": "Allah a donné au Prophète ﷺ « Al-Kawthar », un bien immense. En retour : prier et sacrifier pour Allah seul.", "v": ["Allah a donné au Prophète ﷺ Al-Kawthar : un bien immense et abondant. Le fleuve du Paradis appelé Al-Kawthar et le bassin où sa communauté viendra boire en font partie.", "Pour remercier Allah de ce don, prie pour Lui seul et sacrifie les bêtes en Son nom seul, à l'inverse des idolâtres.", "Celui qui hait le Prophète ﷺ est en réalité « coupé » de tout bien, et son souvenir s'effacera. Le nom du Prophète ﷺ, lui, reste élevé."], "contexte": {"txt": "Anas rapporte que le Prophète ﷺ, assis parmi ses compagnons, s'est assoupi un instant, puis a relevé la tête en souriant : « Une sourate vient de m'être révélée », et il a récité Al-Kawthar.", "src": "Muslim, 400"}, "merite": {"txt": "Le Prophète ﷺ a expliqué qu'Al-Kawthar est un fleuve que son Seigneur lui a promis, plein de bien, et un bassin auquel sa communauté viendra le Jour de la Résurrection.", "src": "Muslim, 400"}, "priere": "En la récitant, je me rappelle que ma prière est pour Allah seul. C'est ma façon de Le remercier pour Ses bienfaits."}, {"n": 110, "phrase": "La sourate de la victoire : quand Allah donne le succès, la bonne réponse est de Le glorifier, de Le louer et de Lui demander pardon.", "v": ["Quand viennent le secours d'Allah et la victoire : il s'agit de la conquête de La Mecque.", "Et que tu vois les gens entrer en foule dans l'islam : après cette conquête, les tribus arabes l'ont embrassé par groupes entiers.", "Alors glorifie ton Seigneur en Le louant et demande-Lui pardon : c'est ainsi qu'on Le remercie. Allah accepte toujours le repentir de celui qui revient à Lui."], "contexte": {"txt": "Ibn 'Abbâs a expliqué, avec l'accord de 'Umar, que cette sourate annonçait au Prophète ﷺ la fin proche de sa vie. C'est aussi la dernière sourate révélée en entier.", "src": "Bukhârî, 4970 ; Muslim, 3024"}, "merite": {"txt": "Après sa révélation, le Prophète ﷺ disait souvent dans son inclinaison et sa prosternation : « Subhânaka Allâhumma rabbanâ wa bihamdik, Allâhumma-ghfir lî », mettant ainsi la sourate en pratique.", "src": "Bukhârî, 4968 ; Muslim, 484"}, "priere": "Comme le Prophète ﷺ, je peux dire dans mon inclinaison et ma prosternation : « Subhânaka Allâhumma rabbanâ wa bihamdik, Allâhumma-ghfir lî ». Après chaque réussite, je loue Allah et je Lui demande pardon au lieu de m'en attribuer le mérite."}, {"n": 103, "phrase": "Tout être humain est perdant, sauf celui qui réunit quatre choses : la foi, les bonnes œuvres, s'encourager à la vérité et s'encourager à la patience.", "v": ["Allah jure par le Temps : les jours et les nuits, pendant lesquels les gens font le bien ou le mal.", "Tout être humain est perdant, à des degrés différents. La pire perte est de perdre à la fois ce monde et l'au-delà.", "Sauf ceux qui croient, font le bien, s'encouragent mutuellement à la vérité et s'encouragent mutuellement à la patience. Les deux premières qualités me corrigent moi-même, les deux dernières aident les autres."], "contexte": null, "merite": null, "priere": "En la récitant, je me rappelle que mon temps est compté et que chaque prière accomplie est déjà une bonne œuvre qui m'éloigne de la perte."}, {"n": 109, "phrase": "Une déclaration nette : je n'adore qu'Allah, et je refuse tout mélange entre Son adoration et celle d'autre que Lui.", "v": ["Allah ordonne au Prophète ﷺ de s'adresser ouvertement aux mécréants, en particulier à ceux de Quraych, à La Mecque.", "Je n'adore pas les idoles et les faux dieux que vous adorez en dehors d'Allah, ni en apparence ni en secret.", "Et vous n'adorez pas Allah comme Il doit l'être : une adoration mêlée d'associations n'est pas la vraie adoration.", "Je ne suivrai jamais votre façon d'adorer : j'adore Allah uniquement comme Il l'aime et l'a prescrit.", "Et vous ne suivez pas Sa voie dans l'adoration, vous suivez vos désirs. La répétition rend cette rupture définitive.", "Une séparation claire : à vous votre religion, la mécréance ; à moi la mienne, l'Islam. Aucun mélange n'est possible dans l'adoration."], "contexte": null, "merite": {"txt": "Le Prophète ﷺ a conseillé de la réciter avant de dormir, car elle est un désaveu du shirk (l'association).", "src": "Abû Dâwûd, 5055 (authentifié par al-Albânî)"}, "priere": "En la récitant, je déclare que mon adoration est pour Allah seul. Le Prophète ﷺ la récitait avec Al-Ikhlâs dans les deux rak'a surérogatoires avant Fajr (Muslim, 726)."}, {"n": 111, "phrase": "Abû Lahab, oncle du Prophète ﷺ et son ennemi acharné, et sa femme : Allah annonce leur perte de leur vivant, et cela s'est réalisé.", "v": ["Abû Lahab était l'oncle du Prophète ﷺ, mais il lui nuisait avec acharnement. Allah annonce sa perte totale, une honte qui lui restera jusqu'au Jour dernier.", "Ni sa fortune ni ce qu'il a acquis (ses enfants, selon Ibn 'Abbâs) ne le protégeront du châtiment d'Allah.", "Il entrera dans un Feu aux flammes ardentes, qui l'entourera de tous côtés.", "Sa femme, Umm Jamîl, l'aidait à nuire au Prophète ﷺ. « Porteuse de bois » : elle accumule les péchés comme on ramasse du bois, ou elle portera le bois du Feu sur son mari.", "À son cou, une corde de fibres de palmier tressées."], "contexte": {"txt": "Le Prophète ﷺ monta sur le mont Safâ, rassembla Quraych et les avertit d'un châtiment sévère. Abû Lahab répondit : « Que tu périsses ! C'est pour ça que tu nous as réunis ? » Allah révéla alors cette sourate.", "src": "Bukhârî, 4971"}, "merite": null, "priere": "En la récitant, je lis une annonce qui s'est réalisée : Abû Lahab et sa femme sont morts sans croire, comme Allah l'avait dit. Je retiens que ni l'argent ni les enfants ne sauvent face à Allah."}, {"n": 107, "phrase": "Le portrait de celui qui ne croit pas au Jugement : dur avec les faibles, négligent dans sa prière, il agit pour être vu et refuse même un petit service.", "v": ["Vois-tu celui qui dément la Rétribution, c'est-à-dire la résurrection et le jugement des actes ?", "C'est lui qui repousse durement l'orphelin, sans pitié, car il n'espère aucune récompense et ne craint aucun châtiment.", "Il n'encourage pas les autres à nourrir le pauvre, et à plus forte raison il ne le nourrit pas lui-même.", "Une menace sévère vise certains de ceux qui prient ; les versets suivants disent lesquels.", "Ceux qui négligent leur prière : ils la retardent jusqu'à en laisser passer l'heure ou bâclent ses piliers. Il s'agit de négliger LA prière, pas des oublis DANS la prière, qui arrivent à tout le monde, même au Prophète ﷺ.", "Ceux qui accomplissent leurs actes pour être vus des gens, et non pour Allah.", "Ceux qui refusent même de prêter un objet courant (ustensile, seau, hache) qui ne coûte rien à donner. Certains savants, dont 'Alî, y ont vu aussi la zakât."], "contexte": null, "merite": null, "priere": "Elle me rappelle de prier à l'heure, avec soin et sincérité, pour Allah et non pour le regard des autres. Et de rester généreux envers les orphelins, les pauvres et mes voisins."}, {"n": 106, "phrase": "Allah rappelle aux Quraych deux grands bienfaits, la nourriture et la sécurité, et leur demande en retour de L'adorer, Lui seul.", "v": ["Allah rappelle la faveur faite aux Quraych, la tribu de La Mecque : Il les a réunis et mis en sécurité. Beaucoup de commentateurs relient ce verset à la sourate précédente, l'Éléphant.", "Grâce à cette sécurité, leurs caravanes de commerce voyageaient sans crainte : vers le Yémen en hiver, vers le Châm (Syrie) en été. On les respectait car ils habitaient le sanctuaire d'Allah.", "En remerciement, qu'ils adorent le Seigneur de la Ka'ba, Lui seul, sans associé. Il est le Seigneur de toute chose, mais la Maison est citée pour l'honorer.", "C'est Lui qui les a nourris quand ils avaient faim et rassurés quand ils avaient peur. Ce sont deux des plus grands bienfaits de ce monde."], "contexte": null, "merite": null, "priere": "En la récitant, je pense à ma propre nourriture et à ma sécurité : ce sont des bienfaits d'Allah, et la meilleure façon de L'en remercier est de L'adorer, Lui seul."}, {"n": 105, "phrase": "Allah rappelle comment Il a protégé la Ka'ba contre l'armée de l'Éléphant venue la détruire, en l'anéantissant par de simples oiseaux.", "v": ["Allah rappelle ce qu'Il a fait à l'armée venue avec des éléphants pour détruire la Ka'ba : un signe de Sa puissance et de Sa protection pour Sa Maison.", "Leur plan a totalement échoué : ils n'ont rien obtenu de ce qu'ils voulaient.", "Allah a envoyé contre eux des oiseaux arrivant par groupes successifs.", "Ces oiseaux leur lançaient des pierres de sijjîl, une argile durcie comme la pierre.", "Et Il les a rendus comme de la paille ou des feuilles mâchées par le bétail : anéantis."], "contexte": {"txt": "Selon les récits rapportés par les tafsîr, Abraha, gouverneur abyssin du Yémen, voulut détruire la Ka'ba. Il marcha sur La Mecque avec une grande armée et des éléphants ; les Mecquois, incapables de se défendre, se réfugièrent dans les montagnes. Près de La Mecque, l'éléphant refusa d'avancer, et Allah envoya les oiseaux qui anéantirent l'armée. Selon l'avis le plus connu, c'était l'année de la naissance du Prophète ﷺ. Le Prophète ﷺ l'a lui-même rappelé : « Allah a retenu l'Éléphant loin de La Mecque » (Bukhârî, 2434 ; Muslim, 1355).", "src": "Tafsîr Ibn Kathîr ; Tafsîr as-Sa'dî"}, "merite": null, "priere": "En la récitant, je me souviens de la puissance d'Allah : une armée immense anéantie par de petits oiseaux. Je place ma confiance en Lui."}, {"n": 102, "phrase": "La course à avoir plus que les autres détourne de l'essentiel jusqu'à la mort ; on verra alors la vérité, et on sera interrogé sur chaque bienfait.", "v": ["La course à posséder plus que les autres (argent, enfants, prestige…) vous détourne de l'adoration d'Allah et de l'au-delà.", "Jusqu'à ce que la mort vous mène aux tombes. Allah dit « visiter » : la tombe n'est qu'une étape avant la demeure éternelle.", "Non ! Vous saurez bientôt la vérité.", "Encore non ! Vous saurez bientôt. C'est une menace qui en renforce une autre.", "Si vous saviez avec une vraie certitude, qui touche le cœur, ce qui vous attend, cette course ne vous distrairait pas et vous vous hâteriez vers les bonnes actions.", "Vous verrez certainement l'Enfer (al-Jahîm).", "Puis vous le verrez de vos propres yeux, avec une certitude totale.", "Puis ce Jour-là, on vous interrogera sur les bienfaits reçus (santé, sécurité, nourriture) : en avez-vous remercié Allah ? Même un simple repas après la faim en fait partie, comme le Prophète ﷺ l'a dit à Abû Bakr et 'Umar (Muslim, 2038)."], "contexte": null, "merite": null, "priere": "En la récitant, je me demande ce qui me distrait d'Allah aujourd'hui, et je pense à Le remercier pour chaque bienfait, car j'en rendrai compte."}, {"n": 101, "phrase": "Le Jour du Jugement, qui secouera tout : les gens seront affolés, les montagnes s'effriteront, et chacun sera fixé selon le poids de ses actes.", "v": ["Al-Qâri'a, « le fracas », est l'un des noms du Jour de la Résurrection : il frappera les gens et les bouleversera par ses terreurs.", "Cette question souligne la gravité de ce jour : c'est un événement immense.", "Allah insiste encore : personne ne peut, par lui-même, mesurer ce qu'est ce jour.", "Ce jour-là, sous l'effet de la peur, les gens iront dans tous les sens sans savoir où aller, comme des papillons de nuit éparpillés.", "Les montagnes, si dures et solides, deviendront comme de la laine cardée, si légère que le moindre vent l'emporte.", "Celui dont les bonnes actions pèseront plus lourd que les mauvaises dans la balance…", "… vivra une vie agréable, dans les jardins du Paradis.", "Et celui dont les bonnes actions ne pèseront pas assez face à ses mauvaises actions…", "… aura pour seule demeure Al-Hâwiya, l'un des noms de l'Enfer. Elle est appelée sa « mère » car elle le gardera auprès d'elle, comme une mère garde son enfant.", "Une nouvelle question, pour faire sentir l'horreur de ce lieu.", "C'est un Feu d'une chaleur extrême, bien plus brûlant que le feu d'ici-bas. Qu'Allah nous en protège."], "contexte": null, "merite": null, "priere": "En la récitant, je me rappelle que chacun de mes actes sera pesé. Cela m'encourage à alourdir ma balance de bonnes actions, et la prière en fait partie."}, {"n": 100, "phrase": "Allah jure par les chevaux lancés au galop pour dire une vérité sur l'homme : il est ingrat envers son Seigneur et trop attaché à l'argent, alors que tout sera dévoilé au Jour du Jugement.", "v": ["Allah jure par les chevaux qui courent si vite qu'on entend leur souffle haletant.", "Leurs sabots frappent les pierres avec tant de force qu'ils en font jaillir des étincelles.", "Ils attaquent l'ennemi au petit matin, le moment où se faisaient habituellement les attaques.", "Par leur course, ils soulèvent un nuage de poussière.", "Puis, avec leurs cavaliers, ils pénètrent au cœur des rangs ennemis.", "Voici ce sur quoi Allah jure : l'homme est ingrat. Il compte ses malheurs, oublie les bienfaits de son Seigneur et rechigne à Lui donner ce qu'il Lui doit.", "L'homme en est lui-même témoin : ses paroles et ses actes le montrent. Selon d'autres savants, c'est Allah qui en est témoin.", "Et il aime l'argent d'un amour intense, au point de devenir avare et de négliger ses devoirs.", "Ne sait-il donc pas qu'un jour Allah fera sortir les morts de leurs tombes ?", "Et que tout ce que cachaient les cœurs, en bien comme en mal, sera mis au grand jour ?", "Allah connaît Ses serviteurs à tout moment, en public comme en secret. Mais ce jour-là, Il les rétribuera pour ce qu'ils ont fait, sans la moindre injustice."], "contexte": null, "merite": null, "priere": "En la récitant, je me demande si je remercie Allah ou si je ne compte que mes problèmes. Elle me rappelle aussi que l'argent ne doit pas passer avant mes devoirs envers Lui."}, {"n": 99, "phrase": "Le jour où la terre tremblera et racontera tout ce qu'on a fait sur elle : chaque action, même minuscule, bonne ou mauvaise, sera vue.", "v": ["Au Jour de la Résurrection, la terre tremblera d'un tremblement immense : tout ce qui est bâti dessus s'écroulera et ses montagnes seront aplanies.", "La terre fera sortir ce qu'elle porte en elle : les morts, ainsi que ses trésors.", "Devant ce spectacle terrible, l'homme dira, stupéfait : « Qu'est-ce qui lui arrive ? », elle qui était si stable.", "Ce jour-là, la terre témoignera de ce que chacun a fait sur elle, en bien comme en mal.", "Elle parlera parce qu'Allah le lui aura ordonné, et elle ne pourra que Lui obéir.", "Ce jour-là, après le Jugement, les gens repartiront en groupes séparés, les uns vers le Paradis, les autres vers l'Enfer, pour qu'Allah leur montre leurs actes et leur rétribution.", "Même un bien aussi petit qu'un atome, celui qui l'a fait le verra et en sera récompensé. Aucune bonne action n'est donc à négliger.", "Et même un mal aussi petit qu'un atome, celui qui l'a fait le verra. Aucun péché n'est donc à prendre à la légère."], "contexte": null, "merite": {"txt": "Le Prophète ﷺ a qualifié les versets 7 et 8 de « verset unique qui englobe tout » (al-âya al-fâdhdha al-jâmi'a).", "src": "Bukhârî, 4962"}, "priere": "En la récitant, je me rappelle qu'aucun geste n'est perdu : même un petit bien compte, et un petit mal aussi. Chaque prière accomplie est un bien que je retrouverai."}, {"n": 97, "phrase": "La nuit où le Coran est descendu : une nuit plus précieuse que mille mois, remplie d'anges et de paix jusqu'à l'aube.", "v": ["Allah a fait descendre le Coran pendant la nuit d'Al-Qadr, au mois de Ramadan. Son nom vient de sa grande valeur auprès d'Allah, et du fait qu'y est fixé ce qui arrivera durant l'année : durée de vie, subsistance…", "Cette question montre l'importance immense de cette nuit.", "Une bonne action faite pendant cette nuit vaut mieux que celle faite pendant mille mois, soit plus de quatre-vingts ans : toute une vie.", "Les anges descendent en grand nombre cette nuit-là, avec la bénédiction et la miséricorde. Parmi eux, l'Esprit, c'est-à-dire l'ange Jibrîl, avec chaque ordre décidé par Allah.", "Elle est toute paix : une nuit de bien, préservée du mal, du coucher du soleil jusqu'à l'aube."], "contexte": null, "merite": {"txt": "Au sujet de la nuit dont parle cette sourate, le Prophète ﷺ a dit : « Celui qui passe la nuit d'Al-Qadr en prière, avec foi et en espérant la récompense d'Allah, ses péchés passés lui sont pardonnés. »", "src": "Bukhârî, 1901"}, "priere": "En la récitant, je me souviens de la valeur du Coran que je lis dans ma prière : il est descendu dans la meilleure des nuits. Elle me donne envie de chercher cette nuit chaque Ramadan, dans les dix dernières nuits."}, {"n": 94, "phrase": "Allah rappelle à Son Prophète ﷺ Ses bienfaits et lui promet, deux fois, qu'avec la difficulté vient la facilité. Puis Il l'invite à se tourner vers Lui.", "v": ["Allah a ouvert le cœur de Son Prophète ﷺ : Il l'a illuminé et élargi pour accueillir la religion, appeler à Allah et porter les plus beaux comportements.", "Allah lui a ôté son fardeau, c'est-à-dire qu'Il lui a pardonné ses fautes, comme le dit la sourate 48 (verset 2).", "Ce fardeau pesait lourd sur lui, comme un poids qui fait ployer le dos.", "Allah a élevé son nom : on ne mentionne pas Allah sans le mentionner lui aussi, comme dans l'appel à la prière, l'attestation de foi et la prière elle-même.", "Une grande bonne nouvelle : toute difficulté, aussi dure soit-elle, est accompagnée d'une facilité.", "Allah le répète pour l'affirmer. Les savants remarquent qu'en arabe « la difficulté » est la même dans les deux versets, alors qu'« une facilité » est à chaque fois nouvelle : une difficulté ne vaincra pas deux facilités.", "Quand tu as fini tes occupations, consacre-toi avec ardeur à l'adoration et à l'invocation.", "Et c'est vers ton Seigneur seul que tu dois tourner tes espoirs et tes demandes."], "contexte": null, "merite": null, "priere": "En la récitant, je me rappelle que ma difficulté du moment n'est pas seule : la facilité l'accompagne. Et quand j'ai fini mes tâches, la prière est le moment de me tourner vers Allah."}, {"n": 93, "phrase": "Allah rassure Son Prophète ﷺ : Il ne l'a jamais abandonné. Il lui rappelle comment Il a pris soin de lui, et lui demande d'être bon envers les plus faibles.", "v": ["Allah jure par la matinée, quand la lumière du jour se répand.", "Et par la nuit, quand elle s'installe et que son obscurité recouvre tout.", "Ton Seigneur ne t'a pas abandonné et ne te déteste pas : au contraire, Il n'a jamais cessé de prendre soin de toi et de t'aimer.", "L'au-delà sera pour toi meilleur que ce bas monde. As-Sa'dî ajoute : chaque étape de ta vie sera meilleure que la précédente.", "Allah lui donnera, surtout dans l'au-delà, tant de bienfaits qu'il sera pleinement satisfait, notamment au sujet de sa communauté.", "Son père est mort avant sa naissance et sa mère quand il avait six ans. Allah l'a alors confié à son grand-père 'Abd al-Muttalib, puis à son oncle Abû Tâlib, qui l'a protégé.", "Avant la révélation, il ne savait pas ce qu'étaient le Livre et la foi (sourate 42, verset 52) : Allah lui a appris ce qu'il ignorait et l'a guidé.", "Il était pauvre, avec une famille à charge, et Allah l'a enrichi au point qu'il n'ait besoin de personne d'autre que Lui.", "Toi qui as été orphelin, ne maltraite pas l'orphelin et ne le méprise pas : sois bon et doux avec lui, comme un père plein de tendresse.", "Ne repousse pas durement celui qui demande, qu'il demande de l'aide ou qu'il demande à apprendre. Donne-lui ce que tu peux, ou réponds-lui avec gentillesse.", "Parle des bienfaits de ton Seigneur et remercie-Le pour eux, ceux de la religion comme ceux de la vie de tous les jours."], "contexte": {"txt": "Le Prophète ﷺ tomba malade et ne se leva pas pour la prière de nuit pendant deux ou trois nuits. Une femme vint lui dire : « Muhammad, j'espère que ton démon t'a laissé : je ne l'ai pas vu s'approcher de toi depuis deux ou trois nuits. » Allah révéla alors les trois premiers versets de cette sourate.", "src": "Bukhârî, 4950"}, "merite": null, "priere": "En la récitant, je me rappelle combien Allah a pris soin de Son Prophète ﷺ et combien Ses bienfaits sur moi sont nombreux. Je Le remercie en étant bon envers l'orphelin et celui qui demande."}];
+  I18N.overlay(SENS_SOURATES,"sens");   /* traduction du contenu (i18n.js) — jamais l'arabe ni la phonétique */
   function sensMeta(n){ return QSURAHS.filter(function(s){return s.n===n;})[0]; }
   function renderComprendre(){
     var box=document.querySelector("#comprendreContent"); if(!box) return;
@@ -1957,11 +2012,11 @@
       }).join("");
       var html=back
         +'<div class="coran-head"><div class="t">'+m.tr+' — '+m.fr+'</div><div class="m">Sourate '+n+' &middot; '+m.c+' versets &middot; '+m.rev+'</div></div>'
-        +'<div class="sens-box"><span class="lbl">En une phrase</span>'+x.phrase+'</div>'
+        +'<div class="sens-box"><span class="lbl">'+tt("En une phrase")+'</span>'+x.phrase+'</div>'
         +bism+body;
-      if(x.contexte) html+='<div class="sens-box ink"><span class="lbl">📜 Quand elle a été révélée</span>'+x.contexte.txt+(x.contexte.src?'<span class="src">'+x.contexte.src+'</span>':'')+'</div>';
-      if(x.merite) html+='<div class="sens-box gold"><span class="lbl">✨ Son mérite</span>'+x.merite.txt+(x.merite.src?'<span class="src">'+x.merite.src+'</span>':'')+'</div>';
-      if(x.priere) html+='<div class="sens-box"><span class="lbl">🕌 Dans ma prière</span>'+x.priere+'</div>';
+      if(x.contexte) html+='<div class="sens-box ink"><span class="lbl">'+tt("📜 Quand elle a été révélée")+'</span>'+x.contexte.txt+(x.contexte.src?'<span class="src">'+x.contexte.src+'</span>':'')+'</div>';
+      if(x.merite) html+='<div class="sens-box gold"><span class="lbl">'+tt("✨ Son mérite")+'</span>'+x.merite.txt+(x.merite.src?'<span class="src">'+x.merite.src+'</span>':'')+'</div>';
+      if(x.priere) html+='<div class="sens-box"><span class="lbl">'+tt("🕌 Dans ma prière")+'</span>'+x.priere+'</div>';
       html+='<p class="sens-foot">Explications d\'après les tafsîr d\'Ibn Kathîr et d\'as-Sa\'dî. Traduction des versets : celle de l\'onglet Coran.</p>'+back;
       box.innerHTML=html;
       window.scrollTo({top:0,behavior:"smooth"});
@@ -2059,6 +2114,7 @@
     // sert à ce qu'on multiplie dans la journée. Elles restent enseignées dans
     // l'onglet « La prière », à leur place dans le déroulé.
   ];
+  I18N.overlay(REPETITIONS,"repetitions");   /* traduction du contenu (i18n.js) — jamais l'arabe ni la phonétique */
 
   var TASBIH_MODES=[
     { id:"a", label:"Tasbîh (33·33·33 + clôture)",
@@ -2083,6 +2139,7 @@
       steps:null, phrase:"SubhânAllah wa-l-hamdu lillâh wa lâ ilâha illa-Llâh wa-Llâhu akbar", ar:AR_GRP },
     { id:"free", label:"Dhikr libre", src:"Compte libre, sans forme prescrite.", steps:null }
   ];
+  I18N.overlay(TASBIH_MODES,"tasbih");   /* traduction du contenu (i18n.js) — jamais l'arabe ni la phonétique */
   var tasCount=0, tasStep=0, tasModeIdx=0, tasTotal=+(localStorage.getItem("tasbihTotal")||0), tasDone=false;
   function tasMod(){ return TASBIH_MODES[tasModeIdx]; }
   function tasStepsCount(){ var s=tasMod().steps; return s ? s.filter(function(x){return !x.fin;}).length : 0; }
@@ -2143,7 +2200,7 @@
     set("#repPhrase", f.t);
     set("#repAr", f.ar);
     set("#repPh", f.ph);
-    set("#repFr", f.fr);
+    var rf=$("#repFr"); if(rf){ if(/class="tr-fr"/.test(f.fr)) rf.innerHTML=f.fr; else rf.textContent=f.fr; }   /* i18n : invocation laissée en français = balisée */
     set("#repSrc", f.src);
     set("#repTotal", "Total compté : " + repTotal);
 
@@ -2456,9 +2513,9 @@
     function zakCalc(){
       var v=parseFloat(($("#zakInput").value||"").replace(",","."));
       var out=$("#zakResult");
-      if(isNaN(v)||v<0){ out.innerHTML="Entre un montant valide."; return; }
+      if(isNaN(v)||v<0){ out.innerHTML=tt("Entre un montant valide."); return; }
       var z=Math.round(v*0.025*100)/100;
-      out.innerHTML="Zakât due : <b style='color:var(--green);font-size:16px'>"+z.toLocaleString("fr-FR")+" €</b> (2,5 % de "+v.toLocaleString("fr-FR")+" €).<br><span style='font-size:12px'>À donner si ton épargne dépasse le nisâb et a été gardée 1 an lunaire. Nisâb : or ≈ ~5 000–6 000 € (85 g) ou argent ≈ ~500–600 € (595 g). L'avis sur l'argent (seuil plus bas) est souvent recommandé.</span>";
+      out.innerHTML=tt("Zakât due : <b style='color:var(--green);font-size:16px'>{z} €</b> (2,5 % de {v} €).<br><span style='font-size:12px'>À donner si ton épargne dépasse le nisâb et a été gardée 1 an lunaire. Nisâb : or ≈ ~5 000–6 000 € (85 g) ou argent ≈ ~500–600 € (595 g). L'avis sur l'argent (seuil plus bas) est souvent recommandé.</span>", {z:z.toLocaleString(I18N.locale), v:v.toLocaleString(I18N.locale)});
     }
     $("#zakBtn").onclick=zakCalc;
     $("#zakInput").onkeydown=function(e){ if(e.key==="Enter") zakCalc(); };
@@ -2489,13 +2546,18 @@
   /* Phonétique d'une sourate intégrée (Kahf, Mulk) : lue dans quran/<n>.json, insérée sous l'arabe (25/11/2026). */
   function ajouterPhonetique(box, n){
     function poser(vs){
-      var ph={}; (vs||[]).forEach(function(v){ if(v.ph) ph[v.n]=v.ph; });
+      var ph={}, trm={}; (vs||[]).forEach(function(v){ if(v.ph) ph[v.n]=v.ph; if(v.trl) trm[v.n]=v; });
       box.querySelectorAll(".ayah").forEach(function(a){
-        var b=a.querySelector(".play[data-a]"); if(!b||a.querySelector(".ph")) return;
+        var b=a.querySelector(".play[data-a]"); if(!b) return;
+        /* Autre langue (i18n.js) : la traduction sous licence remplace Hamidullah */
+        var tv=trm[+b.dataset.a], f0=a.querySelector(".fr");
+        if(tv && f0 && !f0.hasAttribute("lang")) f0.outerHTML=quranFrHtml(tv);
+        if(a.querySelector(".ph")) return;
         var t=pgPh(n,+b.dataset.a)||ph[+b.dataset.a]; if(!t) return;
         var d=document.createElement("div"); d.className="ph"; d.textContent=t;
         var fr=a.querySelector(".fr"); if(fr) a.insertBefore(d,fr); else a.appendChild(d);
       });
+      if(vs && vs[0] && vs[0].trsrc && !box.querySelector(".q-credit")) box.insertAdjacentHTML("beforeend", quranCreditHtml(vs));
     }
     if(quranCache[n]){ poser(quranCache[n]); return; }
     fetch("quran/"+n+".json").then(function(r){return r.json();}).then(function(v){ quranCache[n]=v; poser(v); }).catch(function(){});
@@ -2588,6 +2650,14 @@
     const m=String(raw||"").match(/Chapitre\s+(\d+)/i);
     if(m && CHAP_TITLES[+m[1]]!==undefined) return "Chapitre "+m[1]+" – "+CHAP_TITLES[+m[1]];
     return raw;
+  }
+  /* Affichage d'un titre de chapitre dans la langue choisie. fixTitle reste en français :
+     le numéro « Chapitre N » sert à retrouver le chapitre (gotoCitChapter, openChapter). */
+  function citName(n, fr){ const t=I18N.get("cit_titles"); return (t&&t[n])||fr; }
+  function citDisp(s){
+    if(I18N.isDefault) return s;
+    const m=String(s||"").match(/^Chapitre\s+(\d+)\s*[–-]\s*/);
+    return m ? tt("Chapitre")+" "+m[1]+" – "+citName(m[1], String(s).slice(m[0].length)) : s;
   }
 
   // Traductions de secours (clé "chapitre#index") — là où Dar al Athar n'a pas le FR
@@ -2801,6 +2871,7 @@
     "28#11":"Sourate As-Sajda (n°32, « La Prosternation »), complète.",
     "28#12":"Sourate Al-Mulk (n°67, « La Royauté »), complète."
   };
+  I18N.overlay(CIT_QV,"cit_qv");   /* traduction du contenu (i18n.js) — jamais l'arabe ni la phonétique */
   const QCACHE={};
   function qParse(q){ const out=[]; q.split(",").forEach(p=>{ const [s,r]=p.split(":"), [a,b]=r.split("-").map(Number); for(let i=a;i<=(b||a);i++) out.push([+s,i]); }); return out; }
   async function citQPrefetch(n,items){
@@ -2877,9 +2948,9 @@
   function renderDeathList(){
     const c=$("#citContent");
     const btns=DEATH_CHAPS.map(n=>{ const ch=chapByNum(n); if(!ch) return "";
-      const t=CHAP_TITLES[n]||fixTitle(ch.title);
+      const t=citName(n, CHAP_TITLES[n]||fixTitle(ch.title));
       const star=n===DEATH_STAR;
-      return `<button class="cit-ch${star?" cit-ch-star":""}" data-id="${ch.id}">${star?"⭐ ":""}${t}${star?'<span class="cit-sub">L\'invocation pour le défunt</span>':""}</button>`; }).join("");
+      return `<button class="cit-ch${star?" cit-ch-star":""}" data-id="${ch.id}">${star?"⭐ ":""}${t}${star?'<span class="cit-sub">'+tt("L'invocation pour le défunt")+'</span>':""}</button>`; }).join("");
     c.innerHTML='<button class="cit-back">← Tous les chapitres</button>'+
       '<h3 class="cit-title">🕊️ Lors d\'un décès</h3>'+
       '<div class="cit-note"><b>Pendant ta prière</b>, tu peux invoquer pour le défunt <b>dans la prosternation</b> et <b>après le tachahhoud, avant le salut</b>. Après la prière, tu peux aussi le faire dans ta langue.</div>'+
@@ -2894,7 +2965,7 @@
   function renderCitList(){
     const c=$("#citContent");
     c.innerHTML='<button class="cit-cat" id="citDeath"><span class="cit-cat-ic">🕊️</span><span><b>Lors d\'un décès</b><small>Invocations pour le défunt, condoléances, enterrement</small></span></button>'+
-      '<div class="cit-list">'+citChapters.map(ch=>`<button class="cit-ch" data-id="${ch.id}">${fixTitle(ch.title)}</button>`).join("")+'</div>';
+      '<div class="cit-list">'+citChapters.map(ch=>`<button class="cit-ch" data-id="${ch.id}">${citDisp(fixTitle(ch.title))}</button>`).join("")+'</div>';
     $("#citDeath").onclick=renderDeathList;
     $$("#citContent .cit-list .cit-ch").forEach(b=>b.onclick=()=>openChapter(b.dataset.id,b.textContent));
   }
@@ -2985,7 +3056,7 @@
         if(seqIn(c)) seqHalt();
         const fem=isDeath && defuntSexe()==="f";
         c.innerHTML=`<button class="cit-back">${backLabel}</button>`+
-          `<h3 class="cit-title">${ft}</h3>`+
+          `<h3 class="cit-title">${citDisp(ft)}</h3>`+
           (isDeath?sexeToggle(n):"")+
           (isMS?momentToggle(mom):"")+
           (+n===DEATH_STAR?shortDuaCard():"")+
@@ -2999,7 +3070,7 @@
             ${key==="55#0"?'<div class="cit-tag">🤲 Version longue — en du\'a, après la prière</div>':""}
             ${QV?"":ar?`<div class="ar" style="font-size:1.5rem;text-align:right;margin-bottom:6px">${ar}</div>`:""}
             ${QV?"":ph?`<div class="ph">${ph}</div>`:""}
-            ${QV?`<div class="fr">${CIT_QV[key]}</div>${citQVerses(key)}`:fr?`<div class="fr">${fr}</div>`:""}
+            ${QV?`<div class="fr">${CIT_QV[key]}</div>${citQVerses(key)}`:fr?`<div class="fr${I18N.pendingClass()}">${fr}</div>`:""}
             ${QA?`<button class="play" data-q="${QA}">▶ Écouter</button><span class="sx-audio">🎧 Cheikh Al-Husary, récitation d'enseignement, verset par verset (comme le Coran dans l'appli).</span>`:V&&mom==="s"?'<span class="sx-audio">🔇 Pas encore d\'audio pour la version du soir : lis le texte ci-dessus.</span>':it.audio?`<button class="play" data-url="${it.audio}">▶ Écouter</button>${F?'<span class="sx-audio">L\'audio est récité au masculin (lahou…) : lis le texte au féminin ci-dessus.</span>':""}`:""}
             ${repHtml(key)}
           </div>`;}).join(""):'<p class="tloading2">Chapitre vide.</p>');
@@ -3036,6 +3107,7 @@
     ["La tête et les oreilles ×1","Mains humides : passer de l'avant vers l'arrière de la tête, puis l'inverse. Puis essuyer les oreilles — index à l'intérieur, pouce à l'extérieur — sans re-mouiller les mains."],
     ["Les pieds ×3","Jusqu'aux chevilles incluses, le droit puis le gauche. Passer le petit doigt entre les orteils."]
   ];
+  I18N.overlay(WUDU,"wudu");   /* traduction du contenu (i18n.js) — jamais l'arabe ni la phonétique */
   $("#wuduSteps").innerHTML=WUDU.map((s,i)=>`
     <div class="step"><div class="no">${i+1}</div><div class="body">
       <div class="name">${s[0]}</div><div class="desc">${s[1]}</div></div></div>`).join("")
@@ -3057,6 +3129,7 @@
     {n:"Invocation avant le salam",d:"Avant la salutation finale, chercher protection auprès d'Allah :",ar:"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، وَمِنْ عَذَابِ جَهَنَّمَ، وَمِنْ فِتْنَةِ الْمَحْيَا وَالْمَمَاتِ، وَمِنْ شَرِّ فِتْنَةِ الْمَسِيحِ الدَّجَّالِ",ph:"Allâhoumma innî a'oûdhou bika min 'adhâbi-l-qabr, wa min 'adhâbi jahannam, wa min fitnati-l-mahyâ wa-l-mamât, wa min sharri fitnati-l-masîhi-d-dajjâl",x:"Protection : tombe, Enfer, épreuve de la vie/mort, et du Dajjâl"},
     {n:"Taslîm (salut final)",d:"Tourner la tête à droite puis à gauche, en disant à chaque côté :",ar:"السَّلَامُ عَلَيْكُمْ وَرَحْمَةُ اللَّه",ph:"As-salâmou 'alaykoum wa rahmatou-llâh",x:"Fin de la prière ✦"}
   ];
+  I18N.overlay(SALAT,"salat");   /* traduction du contenu (i18n.js) — jamais l'arabe ni la phonétique */
   // Audio par étape — récitation Dr. Saleh As-Saleh (rahimahullah)
   const AUD_BASE="https://salafiaudio.files.wordpress.com/2015/03/salah-step-by-step-audio-saleh-as-saleh-";
   const SAL_AUD=[null,"01","02","03","06","07","09","10","09","11","12","13",null];
@@ -3087,6 +3160,7 @@
     sit:`<svg viewBox="0 0 100 80"><circle cx="50" cy="18" r="11"/><path d="M50 30c-10 0-15 7-16 18l-1 8h34l-1-8c-1-11-6-18-16-18z"/><path d="M20 66c9-10 51-10 60 0 4 5 1 9-5 9H25c-6 0-9-4-5-9z"/><rect x="16" y="72" width="68" height="5" rx="2.5" opacity=".22"/></svg>`
   };
   const POSE_LABEL={qiyam:"Debout",ruku:"Roukoû'",sujud:"Soujoûd",julus:"Assise",tashahhud:"Tashahhoud",taslim:"Taslîm"};
+  I18N.overlay(POSE_LABEL,"pose_label");   /* traduction du contenu (i18n.js) — jamais l'arabe ni la phonétique */
   const POSE_BY_STEP=["qiyam","qiyam","qiyam","qiyam","ruku","qiyam","sujud","julus","sujud","tashahhud","tashahhud","tashahhud","taslim"];
 
   // ----- Déroulé complet par prière -----
@@ -3097,6 +3171,7 @@
     {key:"maghrib",name:"Maghrib",ar:"المغرب",moment:"Coucher du soleil",rak:3,aloud:true},
     {key:"isha",name:"Isha",ar:"العشاء",moment:"Nuit",rak:4,aloud:true}
   ];
+  I18N.overlay(PRAYERS_FULL,"prayers");   /* traduction du contenu (i18n.js) — jamais l'arabe ni la phonétique */
   function buildPrayer(p){
     const blk=(idx,pose,over)=>({...SALAT[idx],pose,...(over||{})});
     // Asfaenti (19/09/2026) : Fatiha et sourate formaient UNE seule etape, donc qui recite
@@ -3150,6 +3225,7 @@
     maghrib:"2 rak'ât <b>après</b>",
     isha:"2 rak'ât <b>après</b>"
   };
+  I18N.overlay(SUNNA_PRIERE,"sunna_priere");   /* traduction du contenu (i18n.js) — jamais l'arabe ni la phonétique */
   var currentPrayer = null;
   function renderPrayer(p){
     currentPrayer = p;
@@ -3235,6 +3311,7 @@
     112:["Qoul houwa-llâhou ahad","Allâhou-s-samad","Lam yalid wa lam yoûlad","Wa lam yakoun lahou koufouwan ahad"]
   };
   var WITR_META={87:["Al-A'lâ","Le Très-Haut"],109:["Al-Kâfirûn","Les Mécréants"],112:["Al-Ikhlâs","Le Monothéisme pur"]};
+  I18N.overlay(WITR_META,"witr_meta");   /* traduction du contenu (i18n.js) — jamais l'arabe ni la phonétique */
   function renderWitrSurahs(){
     var host=$("#witrSurahs"); if(!host) return;
     var list=[87,109,112], bism="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ";
@@ -3417,6 +3494,9 @@
   function pgSurTxt(s, t){
     if(!t || !s || (s.rec!=="surah" && s.rec!=="fatiha")) return t;
     var n=pgSurahOf(s); if(!n || n===112) return t;
+    if(!I18N.isDefault){   /* autre langue : on traduit d'abord la consigne, puis on y met la sourate choisie */
+      return tt(t).replace(/<b>Al-Ikhlâs by default<\/b>(\s*\([^)]*\))?(,?\s*recited by the Prophet[^.)]*)?/, function(){ return "<b>"+tt("ici :")+" "+pgSurName(n)+"</b>"; });
+    }
     return t.replace(/par défaut\s*:?\s*Al-Ikhlâs(<\/b>)?(\s*\([^)]*\))?(,?\s*\(?récitée par le Prophète[^.)]*\)?)?/, function(m,b){ return "ici : "+pgSurName(n)+(b||""); });
   }
   function pgSurName(n){
@@ -3434,6 +3514,7 @@
     fr:"Je cherche protection auprès d'Allah contre Satan le maudit — Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux.",
     url:AUD_BASE+"03.mp3"
   };
+  I18N.overlay(PG_ISTI,"pg_isti");   /* traduction du contenu (i18n.js) — jamais l'arabe ni la phonétique */
   /* Takbir de transition. Chaque changement de position se fait EN disant "Allahu akbar" :
      sans lui, en mode auto, on ne sait plus quand bouger — c'est le repere sonore du debutant.
      Seule exception : le relevement du roukou', qui se fait avec "Sami'a-llahu liman hamidah"
@@ -3446,11 +3527,13 @@
     fr:"Allah est le plus grand.",
     url:AUD_BASE+"01.mp3"
   };
+  I18N.overlay(PG_TAKBIR,"pg_takbir");   /* traduction du contenu (i18n.js) — jamais l'arabe ni la phonétique */
   var PG_BASMALA={
     ar:"\u0628\u0650\u0633\u0652\u0645\u0650 \u0627\u0644\u0644\u0651\u064e\u0647\u0650 \u0627\u0644\u0631\u0651\u064e\u062d\u0652\u0645\u064e\u0670\u0646\u0650 \u0627\u0644\u0631\u0651\u064e\u062d\u0650\u064a\u0645\u0650",
     ph:"Bismi-llâhi-r-rahmâni-r-rahîm",
     fr:"Au nom d'Allah, le Tout Miséricordieux, le Très Miséricordieux."
   };  /* url calculee a l'usage : audioUrl() est defini plus bas dans le fichier */
+  I18N.overlay(PG_BASMALA,"pg_basmala");   /* traduction du contenu (i18n.js) — jamais l'arabe ni la phonétique */
 
   /* Construit la liste des phrases a jouer pour une etape donnee */
   /* Phonetique verset par verset. On ne prend QUE celle deja ecrite a la main dans l'app
@@ -3603,9 +3686,9 @@
       if(x) x.textContent = (s.rec==="surah")
         ? pgSurName(pgSurahOf(s))
         : (s.rec==="full")
-          ? ("Al-F\u00e2tiha, puis "+pgSurName(pgSurahOf(s)))
-          : (s.nx ? ("Al-F\u00e2tiha \u2014 puis "+pgSurName(pgSurahOf(s))+" ensuite")
-                  : "Al-F\u00e2tiha seule \u2014 pas de sourate apr\u00e8s la 2\u1d49 rak'ah");
+          ? tt("Al-F\u00e2tiha, puis {s}",{s:pgSurName(pgSurahOf(s))})
+          : (s.nx ? tt("Al-F\u00e2tiha \u2014 puis {s} ensuite",{s:pgSurName(pgSurahOf(s))})
+                  : tt("Al-F\u00e2tiha seule \u2014 pas de sourate apr\u00e8s la 2\u1d49 rak'ah"));
     }
   }
 
@@ -3703,7 +3786,7 @@
       renderGuide();
     }).catch(function(){
       btn.disabled=false; btn.textContent=old;
-      alert("La sourate n'a pas pu être chargée. Vérifie ta connexion.");
+      alert(tt("La sourate n'a pas pu être chargée. Vérifie ta connexion."));
     });
   }
   if($("#startAuto")) $("#startAuto").onclick=function(){
@@ -3875,6 +3958,7 @@
     ["اهْدِنَا الصِّرَاطَ الْمُسْتَقِيمَ","Ihdina-s-sirâta-l-moustaqîm","Guide-nous dans le droit chemin."],
     ["صِرَاطَ الَّذِينَ أَنْعَمْتَ عَلَيْهِمْ غَيْرِ الْمَغْضُوبِ عَلَيْهِمْ وَلَا الضَّالِّينَ","Sirâta-lladhîna an'amta 'alayhim, ghayri-l-maghdoûbi 'alayhim wa lâ-d-dâllîn","Le chemin de ceux que Tu as comblés de faveurs, non pas de ceux qui ont encouru Ta colère, ni des égarés."]
   ];
+  I18N.overlay(FATIHA,"fatiha");   /* traduction du contenu (i18n.js) — jamais l'arabe ni la phonétique */
   $("#fatihaAyat").innerHTML=FATIHA.map((a,i)=>`
     <div class="ayah">
       <div class="ar">${a[0]} <span class="num">${i+1}</span></div>
@@ -3912,6 +3996,7 @@
       ["مِنَ الْجِنَّةِ وَالنَّاسِ","Mina-l-jinnati wa-n-nâs","Qu'il soit djinn ou homme."]
     ]}
   ];
+  I18N.overlay(SURAHS,"surahs");   /* traduction du contenu (i18n.js) — jamais l'arabe ni la phonétique */
   $("#surahList").innerHTML=KURSI_HTML+SURAHS.map(s=>`<div class="sur-grp">
     <h3 style="margin:18px 0 8px;color:var(--ink);font-size:18px">${s.t}</h3>
     ${s.a.map((a,i)=>`<div class="ayah"><div class="ar">${a[0]} <span class="num">${i+1}</span></div><div class="ph">${a[1]}</div><div class="fr">${a[2]}</div><button class="play" data-s="${s.s}" data-a="${i+1}">▶ Écouter</button></div>`).join("")}
@@ -3932,6 +4017,7 @@
     {t:"Après la prière — pardon",times:"après chaque prière",ar:"أَسْتَغْفِرُ اللَّهَ (×3) اللَّهُمَّ أَنْتَ السَّلَامُ وَمِنْكَ السَّلَامُ، تَبَارَكْتَ يَا ذَا الْجَلَالِ وَالْإِكْرَامِ",ph:"Astaghfiroullâh (×3) — Allâhoumma anta-s-salâm wa minka-s-salâm, tabârakta yâ dha-l-jalâli wa-l-ikrâm",fr:"Je demande pardon à Allah (×3). Ô Allah, Tu es la Paix et de Toi vient la paix ; béni sois-Tu, ô Détenteur de la Majesté et de la Générosité."},
     {t:"Après la prière — tasbîh",times:"après chaque prière",ar:"سُبْحَانَ اللَّهِ (×33) الْحَمْدُ لِلَّهِ (×33) اللَّهُ أَكْبَرُ (×33) لَا إِلَٰهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",ph:"Soubhâna-llâh (×33), al-hamdou lillâh (×33), Allâhou akbar (×33), puis : Lâ ilâha illa-llâhou wahdahou lâ sharîka lah, lahou-l-moulkou wa lahou-l-hamdou wa houwa 'alâ koulli shay'in qadîr",fr:"Gloire à Allah (×33), Louange à Allah (×33), Allah est le plus grand (×33), puis : Nulle divinité sauf Allah, Seul sans associé ; à Lui la royauté et la louange, Il est capable de toute chose. (complète 100 → péchés pardonnés)"}
   ];
+  I18N.overlay(ADHKAR,"adhkar");   /* traduction du contenu (i18n.js) — jamais l'arabe ni la phonétique */
   const ADHKAR_SHORTCUTS=[
     {n:1,  label:"☀️ Au réveil"},
     {n:27, m:"m", label:"🌅 Invocations du matin"},
@@ -3940,6 +4026,7 @@
     {n:25, label:"🕌 Après la prière"},
     {n:9,  label:"💧 Après les ablutions"}
   ];
+  I18N.overlay(ADHKAR_SHORTCUTS,"adhkar_shortcuts");   /* traduction du contenu (i18n.js) — jamais l'arabe ni la phonétique */
   $("#adhkarList").innerHTML='<div class="cit-list">'+ADHKAR_SHORTCUTS.map(s=>`<button class="cit-ch" data-go="${s.n}" data-m="${s.m||""}">${s.label}</button>`).join("")+'</div>';
   $$("#adhkarList .cit-ch").forEach(b=>b.onclick=()=>gotoCitChapter(+b.dataset.go,b.dataset.m));
   document.addEventListener("click",function(e){
@@ -3958,6 +4045,7 @@
     {id:"auto",titre:"Écouter et répéter (mode auto)",tags:["🔊 Audio","Sans toucher l'écran"]},
     {id:"apres",titre:"Les invocations après la prière",tags:["🔤 Phonétique","🔊 Audio"]}
   ];
+  I18N.overlay(PARCOURS,"parcours");   /* traduction du contenu (i18n.js) — jamais l'arabe ni la phonétique */
   var pcMem=null;   // repli si localStorage indisponible
   function parcoursEtat(){
     try{ var e=JSON.parse(localStorage.getItem("dc_parcours")||"null"); if(e&&Array.isArray(e.done)) return {done:e.done.filter(function(id){return PARCOURS.some(function(s){return s.id===id;});}), replie:!!e.replie}; }catch(x){}
@@ -4014,6 +4102,26 @@
     ev.preventDefault(); ouvrirEtape(b.dataset.pcEtape);
   });
   renderParcours();
+
+  /* ---------- Réglages : langue (i18n.js) ----------
+     Liste = langues déclarées dans i18n.js. Changer recharge la page dans la nouvelle
+     langue (choix mémorisé dans localStorage "dc_lang"). */
+  (function(){
+    var sel=$("#langSel"); if(!sel) return;
+    var L=I18N.langs||{fr:{name:"Français"}};
+    sel.innerHTML=Object.keys(L).map(function(k){ return '<option value="'+k+'"'+(k===I18N.lang?' selected':'')+'>'+L[k].name+'</option>'; }).join("");
+    sel.addEventListener("change", function(){ I18N.setLang(sel.value); });
+    var pill=$("#langPill");
+    if(pill){
+      pill.querySelector("span").textContent=String(I18N.lang).toUpperCase();
+      pill.addEventListener("click", function(){
+        pcAllerOnglet("home");
+        setTimeout(function(){ var r=$("#reglages"); if(r) r.scrollIntoView({behavior:"smooth",block:"center"}); try{ sel.focus(); }catch(e){} }, 80);
+      });
+    }
+    var cr=$("#langCredit");
+    if(cr && !I18N.isDefault && I18N.quranLang){ cr.textContent=tt("Coran : traduction Saheeh International (Noor International Center), publiée par QuranEnc.com — english_saheeh v1.1.2."); cr.hidden=false; }
+  })();
   (function(){ var b=$("#coranCta"); if(b) b.addEventListener("click",function(){ pcAllerOnglet("coran"); }); })();
 
   /* ---------- Question au 1er lancement : « Où en es-tu avec la prière ? » ----------
@@ -4366,7 +4474,7 @@
     scheduleAdhan(TIMES);
     scheduleReminders();
     verifierAlarmesExactes();
-    const greg=now.toLocaleDateString("fr-FR",{weekday:"long",day:"numeric",month:"long"}).replace(/^./,c=>c.toUpperCase());
+    const greg=now.toLocaleDateString(I18N.locale,{weekday:"long",day:"numeric",month:"long"}).replace(/^./,c=>c.toUpperCase());
     let hij=jour.hijri||"";
     if(!hij) hij=hijriTexte(now);
     $("#timesDate").textContent=greg+(hij?(" · "+hij):"");
@@ -4451,7 +4559,7 @@
       let perm = await LN.checkPermissions();
       if(perm.display !== "granted") perm = await LN.requestPermissions();
       if(perm.display !== "granted") return;
-      try{ await LN.createChannel({id:"adhan", name:"Rappels de prière", description:"Notification à l'heure de chaque prière", importance:5, visibility:1}); }catch(e){}
+      try{ await LN.createChannel({id:"adhan", name:tt("Rappels de prière"), description:tt("Notification à l'heure de chaque prière"), importance:5, visibility:1}); }catch(e){}
       try{ await LN.cancel({notifications: PR.map((_,i)=>({id:1001+i}))}); }catch(e){}
       /* Les horaires sont exprimés dans le fuseau du LIEU, la notification se
          programme sur l'horloge du TÉLÉPHONE. Les deux coïncident dans le cas
@@ -4464,7 +4572,7 @@
         let tot=h*60+m-dec;
         tot=((tot%1440)+1440)%1440;
         return { id:1001+i, channelId:"adhan",
-          title:"🕌 "+disp, body:"C'est l'heure de la prière — "+disp+" ("+times[k]+")",
+          title:"🕌 "+disp, body:tt("C'est l'heure de la prière — {p} ({h})",{p:disp,h:times[k]}),
           schedule:{ on:{hour:Math.floor(tot/60), minute:tot%60}, repeats:true, allowWhileIdle:true } };
       }).filter(Boolean);
       if(notifs.length) await LN.schedule({notifications:notifs});
@@ -4577,12 +4685,12 @@
       let perm = await LN.checkPermissions();
       if(perm.display !== "granted") perm = await LN.requestPermissions();
       if(perm.display !== "granted") return;
-      try{ await LN.createChannel({id:"rappels", name:"Rappels spirituels", description:"Adhkar et sourate du vendredi", importance:4, visibility:1}); }catch(e){}
+      try{ await LN.createChannel({id:"rappels", name:tt("Rappels spirituels"), description:tt("Adhkar et sourate du vendredi"), importance:4, visibility:1}); }catch(e){}
       try{ await LN.cancel({notifications:[{id:1010},{id:1011},{id:1012}]}); }catch(e){}
       await LN.schedule({notifications:[
-        { id:1010, channelId:"rappels", title:"🌅 Adhkar du matin", body:"Prends un instant pour tes invocations du matin.", schedule:{ on:{hour:7,minute:0}, repeats:true, allowWhileIdle:true } },
-        { id:1011, channelId:"rappels", title:"🌇 Adhkar du soir", body:"N'oublie pas tes invocations du soir.", schedule:{ on:{hour:18,minute:30}, repeats:true, allowWhileIdle:true } },
-        { id:1012, channelId:"rappels", title:"📗 Vendredi — Sourate Al-Kahf", body:"C'est vendredi : lis Al-Kahf, une lumière jusqu'au prochain vendredi.", schedule:{ on:{weekday:6,hour:10,minute:0}, repeats:true, allowWhileIdle:true } }
+        { id:1010, channelId:"rappels", title:tt("🌅 Adhkar du matin"), body:tt("Prends un instant pour tes invocations du matin."), schedule:{ on:{hour:7,minute:0}, repeats:true, allowWhileIdle:true } },
+        { id:1011, channelId:"rappels", title:tt("🌇 Adhkar du soir"), body:tt("N'oublie pas tes invocations du soir."), schedule:{ on:{hour:18,minute:30}, repeats:true, allowWhileIdle:true } },
+        { id:1012, channelId:"rappels", title:tt("📗 Vendredi — Sourate Al-Kahf"), body:tt("C'est vendredi : lis Al-Kahf, une lumière jusqu'au prochain vendredi."), schedule:{ on:{weekday:6,hour:10,minute:0}, repeats:true, allowWhileIdle:true } }
       ]});
       console.log("[rappels] programmés");
     }catch(e){ console.log("[rappels] erreur", e); }
