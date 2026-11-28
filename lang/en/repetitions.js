@@ -60,7 +60,7 @@ DC_I18N.content("en", "repetitions", [
   },
   "g": "Morning and evening",
   "t": "Hasbiya-Llâh — Allah me suffit",
-  "fr": "But if they turn away, [O Muḥammad], say, \"Sufficient for me is Allāh; there is no deity except Him. On Him I have relied, and He is the Lord of the Great Throne.\"",
+  "fr": "…Sufficient for me is Allāh; there is no deity except Him. On Him I have relied, and He is the Lord of the Great Throne.",
   "src": "Quran, At-Tawba (9), v. 129. The practice of seven times morning and evening is reported by Abû Dâwûd (n° 5081); whether it goes back to the Prophet ﷺ is debated among specialists."
  },
  {

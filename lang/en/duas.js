@@ -30,7 +30,7 @@ DC_I18N.content("en", "duas", [
   "title": "<span class=\"tr-fr\" lang=\"fr\">« Allah me suffit »</span> — when you are overwhelmed",
   "virtue": "These are the words with which Allah concludes Surah At-Tawba, and which He places in the mouth of His Prophet ﷺ. It is reported that whoever says them seven times in the morning and seven times in the evening, Allah will suffice him in whatever concerns him.",
   "when": "When a situation is beyond you, you have done what you could and the rest no longer depends on you. Seven times in the morning, seven times in the evening.",
-  "fr": "But if they turn away, [O Muḥammad], say, \"Sufficient for me is Allāh; there is no deity except Him. On Him I have relied, and He is the Lord of the Great Throne.\"",
+  "fr": "…Sufficient for me is Allāh; there is no deity except Him. On Him I have relied, and He is the Lord of the Great Throne.",
   "src": "Quran · At-Tawba (9), v. 129 — the practice of 7 times: Abû Dâwûd (n° 5081)"
  },
  {
@@ -52,7 +52,7 @@ DC_I18N.content("en", "duas", [
   "title": "The supplication of Yûnus (Jonah ﷺ)",
   "virtue": "<span class=\"tr-fr\" lang=\"fr\">« Aucun homme affligé ne l'invoque sans qu'Allah ne le soulage. »</span> — the supplication of Yûnus in the belly of the fish.",
   "when": "Stress, anxiety, trials, a difficult decision, an exam, work. When you no longer know what to do.",
-  "fr": "And [mention] the man of the fish [i.e., Jonah], when he went off in anger and thought that We would not decree [anything] upon him. And he called out within the darknesses, \"There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers.\"",
+  "fr": "…There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers.",
   "src": "Quran · Al-Anbiyâ' (21), v. 87"
  },
  {
@@ -77,7 +77,7 @@ DC_I18N.content("en", "duas", [
   "title": "The supplication of Mûsâ (Moses ﷺ)",
   "virtue": "Said by Mûsâ just before Allah granted him shelter, work and marriage.",
   "when": "To make marriage easier and to ask for provision (rizq) or a good you hope for.",
-  "fr": "So he watered [their flocks] for them; then he went back to the shade and said, \"My Lord, indeed I am, for whatever good You would send down to me, in need.\"",
+  "fr": "…My Lord, indeed I am, for whatever good You would send down to me, in need.",
   "src": "Quran · Al-Qasas (28), v. 24"
  },
  {
@@ -88,7 +88,7 @@ DC_I18N.content("en", "duas", [
   "title": "For a spouse and offspring who bring joy",
   "virtue": "The Quran's description of the servants of the Most Merciful: they ask for a home that is the joy of their eyes. It is the Quranic du'â for marriage.",
   "when": "To ask for a pious spouse, a peaceful home and righteous offspring — before the istikhâra, and after.",
-  "fr": "And those who say, \"Our Lord, grant us from among our wives and offspring comfort to our eyes and make us a leader [i.e., example] for the righteous.\"",
+  "fr": "…Our Lord, grant us from among our wives and offspring comfort to our eyes[1038] and make us a leader [i.e., example] for the righteous.",
   "src": "Quran · Al-Furqân (25), v. 74"
  },
  {
@@ -277,7 +277,7 @@ DC_I18N.content("en", "duas", [
   },
   "cat": "Faith & family",
   "title": "<span class=\"tr-fr\" lang=\"fr\">Ô Allah, répare ce qui est entre nous</span>",
-  "virtue": "Mending the ties between people (islâh dhât al-bayn): the Prophet ﷺ placed it above voluntary fasting, prayer and charity — this on the basis of an authentic hadîth. The Quran commands it from the very first verse of Al-Anfâl: « They ask you, [O Muḥammad], about the bounties [of war]. Say, \"The [decision concerning] bounties is for Allāh and the Messenger.\" So fear Allāh and amend that which is between you and obey Allāh and His Messenger, if you should be believers. »",
+  "virtue": "Mending the ties between people (islâh dhât al-bayn): the Prophet ﷺ placed it above voluntary fasting, prayer and charity — this on the basis of an authentic hadîth. The Quran commands it from the very first verse of Al-Anfâl: « …So fear Allāh and amend that which is between you… »",
   "when": "When a bond is deteriorating: in a couple, in the family, between relatives, in the community. Say it for yourself and your loved ones, without waiting for the other person to take the first step.",
   "fr": "@fr",
   "src": "Sunna · Abû Dâwûd (n° 969) narrated by Ibn Mas'ûd. Its authenticity is assessed differently by scholars: declared sahîh according to Muslim's criteria by Al-Hâkim and approved by Adh-Dhahabî; graded weak by Al-Albânî. The meaning remains in line with the Quran (Al-Anfâl 8, v. 1). The merit of reconciliation, for its part, rests on an authentic hadîth: At-Tirmidhî (n° 2509) narrated by Abû Dardâ'"
@@ -288,7 +288,7 @@ DC_I18N.content("en", "duas", [
   },
   "cat": "Through the beautiful names of Allah",
   "title": "Al-Ghafûr (الغفور), the Forgiving: for your sins",
-  "virtue": "Allah says: « [O Muḥammad], inform My servants that it is I who am the Forgiving, the Merciful, » (Al-Hijr 15:49). Allah also says: « And to Allāh belong the best names, so invoke Him by them. And leave [the company of] those who practice deviation concerning His names. They will be recompensed for what they have been doing. » (Al-A'râf 7:180).",
+  "virtue": "Allah says: « [O Muḥammad], inform My servants that it is I who am the Forgiving, the Merciful, » (Al-Hijr 15:49). Allah also says: « And to Allāh belong the best names, so invoke Him by them… » (Al-A'râf 7:180).",
   "when": "When the weight of your sins burdens you or wakes you up at night. The Prophet ﷺ was counted saying it a hundred times in a single sitting, before getting up.",
   "fr": "@fr",
   "src": "Hadîth · At-Tirmidhî (n° 3434), narrated by Ibn 'Umar · sahîh"
@@ -299,9 +299,9 @@ DC_I18N.content("en", "duas", [
   },
   "cat": "Through the beautiful names of Allah",
   "title": "Ar-Razzâq (الرزاق), the Provider: for your provision",
-  "virtue": "Allah says: « Indeed, it is Allāh who is the [continual] Provider, the firm possessor of strength. » (Adh-Dhâriyât 51:58).",
+  "virtue": "Allah says: « Indeed, it is Allāh who is the [continual] Provider,[1548] the firm possessor of strength. » (Adh-Dhâriyât 51:58).",
   "when": "When you worry about tomorrow, your work or your money. Add in your own words: lawful (halâl) and blessed provision.",
-  "fr": "Said Jesus, the son of Mary, \"O Allāh, our Lord, send down to us a table [spread with food] from the heaven to be for us a festival for the first of us and the last of us and a sign from You. And provide for us, and You are the best of providers.\"",
+  "fr": "…And provide for us, and You are the best of providers.",
   "src": "Quran · Al-Mâ'ida (5), end of v. 114 · supplication of 'Îsâ (Jesus)"
  },
  {
@@ -312,7 +312,7 @@ DC_I18N.content("en", "duas", [
   "title": "Al-Wahhâb (الوهاب), the One who gives without measure: for a blessing",
   "virtue": "It is the supplication of those firmly grounded in knowledge, reported by Allah in the Quran, which ends with this name.",
   "when": "When you hope for a blessing, and to ask to remain firm in faith.",
-  "fr": "[Who say], \"Our Lord, let not our hearts deviate after You have guided us and grant us from Yourself mercy. Indeed, You are the Bestower.",
+  "fr": "[Who say], \"Our Lord, let not our hearts deviate after You have guided us and grant us from Yourself mercy. Indeed, You are the Bestower.[117]",
   "src": "Quran · Âl 'Imrân (3), v. 8"
  },
  {
@@ -332,7 +332,7 @@ DC_I18N.content("en", "duas", [
   },
   "cat": "Through the beautiful names of Allah",
   "title": "Al-Fattâh (الفتاح), the One who opens: for a way out",
-  "virtue": "Allah says: « Say, \"Our Lord will bring us together; then He will judge between us in truth. And He is the Knowing Judge.\" » (Saba' 34:26).",
+  "virtue": "Allah says: « …And He is the Knowing Judge. » (Saba' 34:26).",
   "when": "When all doors seem closed. There is no specific prophetic supplication with this name: call on Him by His name, then ask in your own words, as verse 7:180 allows. For example: « open for me a way out that I cannot see yet ».",
   "fr": "@fr",
   "src": "Name taken from the Quran · Saba' (34), v. 26 · personal supplication"
@@ -412,6 +412,6 @@ DC_I18N.content("en", "duas", [
   "virtue": "<span class=\"tr-fr\" lang=\"fr\">« Quiconque prie sur moi une seule fois, Allah prie sur lui dix fois. »</span> (Sahîh Muslim). In another version: ten sins erased and ten degrees raised (An-Nasâ'î, graded authentic by al-Albânî).",
   "when": "At any time of the day, and especially each time the name of the Prophet ﷺ is mentioned. Friday is a recommended time to say it abundantly.",
   "fr": "@fr",
-  "src": "Formula in line with the command of the Quran (Al-Ahzâb 33:56): « Indeed, Allāh confers blessing upon the Prophet, and His angels [ask Him to do so]. O you who have believed, ask [Allāh to confer] blessing upon him and ask [Allāh to grant him] peace. ». Merit: Sahîh Muslim. The complete formula taught for the prayer is the Salât Ibrâhîmiyya — see the Prayer tab."
+  "src": "Formula in line with the command of the Quran (Al-Ahzâb 33:56): « …ask [Allāh to confer] blessing upon him and ask [Allāh to grant him] peace. ». Merit: Sahîh Muslim. The complete formula taught for the prayer is the Salât Ibrâhîmiyya — see the Prayer tab."
  }
 ]);

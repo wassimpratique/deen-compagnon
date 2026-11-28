@@ -240,7 +240,7 @@ DC_I18N.content("en", "lessons_b", {
  "savoir-utile": {
   "cat": "Knowledge & the dounia",
   "title": "Knowledge — science, school, work",
-  "summary": "The first command revealed was “Recite in the name of your Lord who created –”. And no, knowledge doesn't stop at religious knowledge.",
+  "summary": "The first command revealed was “Recite…”. And no, knowledge doesn't stop at religious knowledge.",
   "sections": [
    {
     "h": "The very first command sent down from the sky",
@@ -264,7 +264,7 @@ DC_I18N.content("en", "lessons_b", {
    },
    {
     "h": "The supplication to say before studying",
-    "b": "<b>Rabbi zidnî 'ilmâ</b> — “So high [above all] is Allāh, the Sovereign, the Truth. And, [O Muḥammad], do not hasten with [recitation of] the Qur’ān before its revelation is completed to you, and say, \"My Lord, increase me in knowledge.\"” (Quran 20:114)<br><br>It is the only thing Allah ordered His Prophet ﷺ to ask for more of. Say it before opening your lessons."
+    "b": "<b>Rabbi zidnî 'ilmâ</b> — “…My Lord, increase me in knowledge.” (Quran 20:114)<br><br>It is the only thing Allah ordered His Prophet ﷺ to ask for more of. Say it before opening your lessons."
    }
   ],
   "src": "Quran 96:1-5 · 20:114 · 39:9 · Muslim 2699 and 102 · al-Ghazâlî, <i>Ihyâ' 'ulûm ad-dîn</i>"
@@ -276,7 +276,7 @@ DC_I18N.content("en", "lessons_b", {
   "sections": [
    {
     "h": "The answer is in the Quran, right after the prayer",
-    "b": "“<b>And when the prayer has been concluded, disperse within the land and seek from the bounty of Allāh, and remember Allāh often that you may succeed.</b>” (Quran 62:10). This verse came down about the Friday prayer: barely out of the mosque, we are <b>commanded</b> to go and work.<br><br>And elsewhere: “It is He who made the earth tame for you - so walk among its slopes and eat of His provision - and to Him is the resurrection.” (67:15)<br><br>Seeking rizq is not something grudgingly tolerated. It is commanded."
+    "b": "“<b>And when the prayer has been concluded, disperse within the land and seek from the bounty of Allāh</b>…” (Quran 62:10). This verse came down about the Friday prayer: barely out of the mosque, we are <b>commanded</b> to go and work.<br><br>And elsewhere: “It is He who made the earth tame[1717] for you - so walk among its slopes and eat of His provision - and to Him is the resurrection.” (67:15)<br><br>Seeking rizq is not something grudgingly tolerated. It is commanded."
    },
    {
     "h": "The prophets worked with their hands",
@@ -308,7 +308,7 @@ DC_I18N.content("en", "lessons_b", {
   "sections": [
    {
     "h": "The verse that settles the question",
-    "b": "“<b>But seek, through that which Allāh has given you, the home of the Hereafter; and [yet], do not forget your share of the world. And do good as Allāh has done good to you. And desire not corruption in the land. Indeed, Allāh does not like corrupters.\"</b>” (Quran 28:77)<br><br>These words were addressed to Qârûn, the richest man of his time. He wasn't told to throw everything away: he was told to <b>aim for the Hereafter with</b> what he had, without forgetting his share here. Islam doesn't ask you to turn your back on the dounia — it asks you not to take it as your destination."
+    "b": "“<b>But seek, through that which Allāh has given you, the home of the Hereafter; and [yet], do not forget your share of the world</b>…” (Quran 28:77)<br><br>These words were addressed to Qârûn, the richest man of his time. He wasn't told to throw everything away: he was told to <b>aim for the Hereafter with</b> what he had, without forgetting his share here. Islam doesn't ask you to turn your back on the dounia — it asks you not to take it as your destination."
    },
    {
     "h": "Means, or goal? That's the whole difference",

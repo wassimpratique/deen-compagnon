@@ -52,7 +52,10 @@ Les champs `ar` et `ph` sont refusés : **l'arabe et la phonétique ne se tradui
   pas de modification/ajout/suppression, citer QuranEnc.com et la version, garder les infos de version
   (`quran/en/INFO.txt` + champ `info`), mettre à jour vers la dernière version, pas de publicité.
   L'onglet Coran, Al-Kahf et Al-Mulk affichent le texte intégral **avec** ses notes ; ailleurs (prière,
-  leçons, Comprendre…) les extraits courts sont repris mot pour mot, seuls les appels de note `[12]` sont retirés.
+  leçons, Comprendre…) le texte est repris mot pour mot, **appels de note `[12]` compris** (décision du 28/11/2026).
+  **L'anglais est le miroir exact du français** : quand le français ne cite qu'un bout de verset, l'anglais cite
+  le même bout, copié tel quel dans Saheeh International, avec « … » à chaque coupe. Jamais de mot changé.
+  Contrôle : `python tools/i18n_quran_check.py` (chaque extrait EN doit être une sous-chaîne exacte du verset).
   Mise à jour : télécharger le CSV sur https://quranenc.com/en/browse/english_saheeh puis
   `python tools/build_quran_en.py <fichier.csv>`.
 - **Hadiths cités et sens des invocations** : pas de traduction de notre main. Tant qu'aucune traduction

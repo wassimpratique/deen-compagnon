@@ -6,7 +6,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Explicit remedies",
   "name": "Honey",
-  "q": "« Then eat from all the fruits and follow the ways of your Lord laid down [for you].\" There emerges from their bellies a drink, varying in colors, in which there is healing for people. Indeed in that is a sign for a people who give thought. »",
+  "q": "« …There emerges from their bellies a drink, varying in colors, in which there is healing for people… »",
   "agit": "Digestion and stomach aches, throat, energy, wound healing.",
   "src": "Quran 16:69 · Bukhârî & Muslim"
  },
@@ -146,7 +146,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Foods & plants of the Quran",
   "name": "Fig",
-  "q": "« By the fig and the olive »",
+  "q": "« By the fig and the olive[1947] »",
   "agit": "Transit / constipation, minerals, energy.",
   "src": "Quran 95:1"
  },
@@ -156,7 +156,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Foods & plants of the Quran",
   "name": "Grapes / the vine",
-  "q": "« He causes to grow for you thereby the crops, olives, palm trees, grapevines, and of all the fruits. Indeed in that is a sign for a people who give thought. »",
+  "q": "« He causes to grow for you thereby the crops, olives, palm trees, grapevines, and of all the fruits… »",
   "agit": "Strengthening, energy, blood.",
   "src": "Quran 16:11"
  },
@@ -186,7 +186,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Foods & plants of the Quran",
   "name": "Camphor",
-  "q": "« Indeed, the righteous will drink from a cup [of wine] whose mixture is of Kāfūr, »",
+  "q": "« …will drink from a cup [of wine] whose mixture is of Kāfūr,[1812] »",
   "agit": "Antiseptic, soothing, airways (external).",
   "src": "Quran 76:5"
  },
@@ -226,7 +226,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Foods & plants of the Quran",
   "name": "Milk",
-  "q": "« And indeed, for you in grazing livestock is a lesson. We give you drink from what is in their bellies - between excretion and blood - pure milk, palatable to drinkers. »",
+  "q": "« …pure milk, palatable to drinkers. »",
   "agit": "Nutrition, bones, strength.",
   "src": "Quran 16:66"
  },
@@ -236,7 +236,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Foods & plants of the Quran",
   "name": "Onion, garlic, lentils, cucumber",
-  "q": "« And [recall] when you said, \"O Moses, we can never endure one [kind of] food. So call upon your Lord to bring forth for us from the earth its green herbs and its cucumbers and its garlic and its lentils and its onions.\" [Moses] said, \"Would you exchange what is better for what is less? Go into [any] settlement and indeed, you will have what you have asked.\" And they were covered with humiliation and poverty and returned with anger from Allāh [upon them]. That was because they [repeatedly] disbelieved in the signs of Allāh and killed the prophets without right. That was because they disobeyed and were [habitually] transgressing. »",
+  "q": "« …its green herbs and its cucumbers and its garlic and its lentils and its onions… »",
   "agit": "General nutrition; garlic: immunity & circulation; onion: antiseptic.",
   "src": "Quran 2:61"
  },

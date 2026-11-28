@@ -176,9 +176,9 @@
 
   /* ---- Coran : la traduction du sens remplace celle de Hamidullah ----
      Toutes les lectures de quran/N.json passent par fetch : on y fusionne
-     quran/<code>/N.json (texte publié TEL QUEL ; seuls les appels de note [12]
-     sont retirés hors de l'onglet Coran, qui affiche le texte intégral + notes :
-     champ frx + fn). Hors ligne ou fichier absent : le français reste. */
+     quran/<code>/N.json (texte publié TEL QUEL, appels de note [12] compris :
+     la licence QuranEnc interdit toute modification ; l'onglet Coran affiche en
+     plus le texte des notes : champ frx + fn). Hors ligne ou fichier absent : le français reste. */
   if (I.quranLang && window.fetch) {
     var nativeFetch = window.fetch;
     var QRE = /(?:^|\/)quran\/(\d{1,3})\.json(?:[?#].*)?$/;
@@ -198,7 +198,7 @@
           (tr.v || []).forEach(function (x) { map[x.n] = x; });
           verses.forEach(function (v) {
             var x = map[v.n]; if (!x) return;
-            v.fr = x.t.replace(/\[\d+\]/g, "").replace(/ {2,}/g, " ").replace(/ ([,.;:!?])/g, "$1").trim();
+            v.fr = x.t;   /* TEL QUEL (licence QuranEnc : aucune modification) */
             v.frx = x.t; if (x.f) v.fn = x.f; v.trl = I.quranLang;
           });
           if (verses[0]) verses[0].trsrc = tr.source;   /* crédit (un tableau JSON ne garde pas de propriété) */

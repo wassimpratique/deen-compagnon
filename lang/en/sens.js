@@ -135,7 +135,7 @@ DC_I18N.content("en", "sens", {
    "Abû Lahab was the uncle of the Prophet ﷺ, but he harmed him relentlessly. Allah announces his total ruin, a disgrace that will stay with him until the Last Day.",
    "Neither his wealth nor what he earned (his children, according to Ibn 'Abbâs) will protect him from Allah's punishment.",
    "He will enter a Fire of blazing flames, which will surround him on all sides.",
-   "His wife, Umm Jamîl, helped him harm the Prophet ﷺ: “And his wife [as well] - the carrier of firewood.” She piles up sins the way one gathers wood, or she will carry the wood of the Fire onto her husband.",
+   "His wife, Umm Jamîl, helped him harm the Prophet ﷺ. “…the carrier of firewood…”: she piles up sins the way one gathers wood, or she will carry the wood of the Fire onto her husband.",
    "Around her neck, a rope of twisted palm fibre."
   ],
   "contexte": {
@@ -247,7 +247,7 @@ DC_I18N.content("en", "sens", {
   "v": [
    "On the Day of Resurrection, the earth will quake with an immense quaking: everything built on it will collapse and its mountains will be levelled.",
    "The earth will bring out what it carries within it: the dead, as well as its treasures.",
-   "Faced with this terrible sight, man will be stunned, for the earth was so stable: “And man says, \"What is [wrong] with it?\" -”",
+   "Faced with this terrible sight, man will say, stunned: “…What is [wrong] with it?”, when it had been so stable.",
    "On that day, the earth will testify to what each person did on it, good or bad.",
    "It will speak because Allah will have commanded it to, and it can only obey Him.",
    "On that day, after the Judgement, people will go off in separate groups, some to Paradise, others to Hellfire, so that Allah may show them their deeds and their recompense.",

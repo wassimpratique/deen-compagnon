@@ -164,7 +164,7 @@ DC_I18N.content("en", "lessons_a", {
   "sections": [
    {
     "h": "Why learn them?",
-    "b": "“And to Allāh belong the best names, so invoke Him by them. And leave [the company of] those who practice deviation concerning His names. They will be recompensed for what they have been doing.” (Quran 7:180). The Prophet ﷺ said: <span class=\"tr-fr\" lang=\"fr\">« Allah a <b>99 noms</b>, cent moins un ; quiconque les <b>assimile</b> (les apprend, les comprend et agit selon leur sens) entre au Paradis. »</span> (Bukhârî, Muslim)"
+    "b": "“And to Allāh belong the best names, so invoke Him by them…” (Quran 7:180). The Prophet ﷺ said: <span class=\"tr-fr\" lang=\"fr\">« Allah a <b>99 noms</b>, cent moins un ; quiconque les <b>assimile</b> (les apprend, les comprend et agit selon leur sens) entre au Paradis. »</span> (Bukhârî, Muslim)"
    },
    {
     "h": "The 99 names",
@@ -240,7 +240,7 @@ DC_I18N.content("en", "lessons_a", {
    },
    {
     "h": "The Revelation",
-    "b": "At <b>40</b>, the angel <b>Jibrîl</b> brought him the first verses: « <b>Iqra'</b> » (“Recite in the name of your Lord who created –” — Quran 96:1). This was the beginning of the <b>Quran</b>, revealed over 23 years. Khadîja was the first to believe."
+    "b": "At <b>40</b>, the angel <b>Jibrîl</b> brought him the first verses: « <b>Iqra'</b> » (“Recite…”). This was the beginning of the <b>Quran</b>, revealed over 23 years. Khadîja was the first to believe."
    },
    {
     "h": "Mecca: 13 years of patience",
@@ -336,7 +336,7 @@ DC_I18N.content("en", "lessons_a", {
   "sections": [
    {
     "h": "Against idolatry",
-    "b": "Ibrâhîm (Abraham) reasoned with his people so they would abandon their idols, and he <b>broke</b> them. He was thrown into a great fire, but Allah gave the command: “We [i.e., Allāh] said, \"O fire, be coolness and safety upon Abraham.\"” (Quran 21:69) — he came out unharmed."
+    "b": "Ibrâhîm (Abraham) reasoned with his people so they would abandon their idols, and he <b>broke</b> them. He was thrown into a great fire, but Allah gave the command: “…O fire, be coolness and safety upon Abraham.” — he came out unharmed."
    },
    {
     "h": "The sacrifice",

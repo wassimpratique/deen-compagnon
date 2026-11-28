@@ -469,6 +469,35 @@
   .sout-msg.ok{color:var(--green);font-weight:600}
   .sout-msg.ko{color:#B3261E}
   .sout-leurre{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+  /* Inciter à laisser son e-mail (28/11/2026 : 5 suggestions sur 6 arrivaient sans contact) */
+  .sout-f p.sout-hint{margin:2px 2px -4px;font-size:13.5px;color:var(--ink);line-height:1.45}
+  .sout-hint b{color:var(--green)}
+  .sout-nomail{background:var(--gold-soft);border:1px solid #EAD9A6;border-radius:14px;padding:12px 14px;font-size:14px;color:var(--text)}
+  .sout-f .sout-nomail p{margin:0 0 10px;line-height:1.45;font-size:14px;color:var(--text)}
+  .sout-nm-b{display:flex;gap:8px;flex-wrap:wrap}
+  .sout-nm-b button{flex:1 1 auto;white-space:nowrap;font:inherit;font-weight:700;font-size:14px;padding:11px 14px;border-radius:11px;cursor:pointer}
+  .sout-nm-add{border:none;background:var(--green);color:#fff}
+  .sout-nm-go{border:1px solid var(--line);background:var(--card);color:var(--text)}
+
+  /* ---------- Mini-lecteur fixe (demande d'Asfaenti, 28/11/2026) ---------- */
+  #mp{position:fixed;left:10px;right:10px;z-index:45;max-width:560px;margin:0 auto;display:flex;align-items:center;gap:10px;
+      padding:10px 10px 10px 10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);
+      box-shadow:0 2px 6px rgba(14,42,36,.08),0 14px 34px rgba(14,42,36,.16);overflow:hidden;
+      transform:translateY(0);opacity:1;transition:transform .22s ease,opacity .22s ease}
+  #mp[hidden]{display:flex!important;transform:translateY(140%);opacity:0;pointer-events:none}
+  #mp .mp-prog{position:absolute;left:0;right:0;top:0;height:3px;background:var(--green-soft)}
+  #mp .mp-prog i{display:block;height:100%;width:0;background:var(--green);transition:width .3s linear}
+  #mp button{font:inherit;border:none;background:none;color:var(--text);cursor:pointer;-webkit-tap-highlight-color:transparent}
+  #mp .mp-pp{flex:none;width:44px;height:44px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center}
+  #mp .mp-pp:active{transform:scale(.94)}
+  #mp .mp-pp svg{width:20px;height:20px;fill:currentColor}
+  #mp .mp-tx{flex:1;min-width:0;text-align:left;padding:2px 0;display:flex;flex-direction:column;gap:2px}
+  #mp .mp-t{font-weight:700;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #mp .mp-s{font-size:12.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #mp .mp-rate{flex:none;min-width:52px;height:34px;padding:0 10px;border-radius:999px;border:1px solid var(--line)!important;
+      background:var(--gold-soft)!important;color:#7a5f10!important;font-weight:700;font-size:13.5px}
+  #mp .mp-x{flex:none;width:34px;height:34px;border-radius:50%;color:var(--muted)!important;font-size:17px;display:grid;place-items:center}
+  #mp .mp-x:active,#mp .mp-rate:active{background:var(--green-soft)!important}
   .tool-card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px 20px;margin-bottom:16px;text-align:center}
   .tool-h{font-family:"Amiri",serif;font-weight:700;font-size:18px;color:var(--ink);margin-bottom:10px;text-align:left}
   .tasbih-phrase{font-family:"Amiri",serif;font-size:20px;color:var(--green);margin-bottom:2px}
@@ -703,9 +732,14 @@
            est authentique et sourcé entre dans l'application.</p>
         <form class="sout-f" id="soutForm" autocomplete="off">
           <input type="text" id="soutNom" placeholder="Ton prénom (facultatif)" maxlength="80">
-          <input type="text" id="soutContact" placeholder="Ton e-mail si tu veux une réponse (facultatif)" maxlength="120">
+          <p class="sout-hint">✉️ <b>Laisse ton e-mail pour recevoir une réponse</b> : je réponds à chaque message.</p>
+          <input type="text" id="soutContact" inputmode="email" placeholder="Ton e-mail (pour recevoir ma réponse)" maxlength="120">
           <textarea id="soutMsg" placeholder="Ta suggestion, ta correction, ou le contenu que tu aimerais voir ajouté…" maxlength="4000" required></textarea>
           <input type="text" id="soutSite" class="sout-leurre" tabindex="-1" aria-hidden="true">
+          <div class="sout-nomail" id="soutNoMail" hidden>
+            <p>Sans e-mail, je ne pourrai pas te répondre. Envoyer quand même ?</p>
+            <div class="sout-nm-b"><button type="button" class="sout-nm-add" id="soutNmAdd">Ajouter mon e-mail</button><button type="button" class="sout-nm-go" id="soutNmGo">Envoyer quand même</button></div>
+          </div>
           <button type="submit" class="sout-env" id="soutEnv">Envoyer</button>
           <div class="sout-msg" id="soutRes"></div>
         </form>
@@ -4268,6 +4302,155 @@
     if(was && was.dataset.q){ if(was._qi+1<qParse(was.dataset.q).length){ was._qi++; qGo(was); return; } was._qi=0; was.closest(".ayah")?.querySelectorAll(".cit-v.on").forEach(v=>v.classList.remove("on")); }
     resetBtn(playingBtn); playingBtn=null; if(seqBtns && was && seqBtns[seqIdx]===was) seqPlay(seqIdx+1); };
 
+  /* ---------- MINI-LECTEUR FIXE + VITESSE (demandes d'Asfaenti, 28/11/2026) ----------
+     1. Dans les longues sourates, le bouton ▶ disparaissait en défilant : il fallait
+        remonter tout en haut (Coran) ou tout en bas pour mettre en pause. Une barre fixe
+        en bas de l'écran (comme le mini-lecteur de Spotify) reste visible tant qu'une
+        récitation joue ou est en pause : pause / reprise au même endroit, vitesse, arrêt,
+        et un appui sur le titre ramène au passage en cours.
+     2. Vitesse : mêmes valeurs que la prière (1×, 1,25×, 1,5× — jamais sous 1×, Al-Husary
+        Mu'allim est déjà la version lente), même mémoire (localStorage dc_pg_rate).
+        Seulement pour les récitations du Coran (everyayah), jamais pour les
+        enregistrements d'invocations.
+     Les deux lecteurs : `player` (boutons ▶, data-q, « Tout écouter ») et `surAudio`
+     (« Écouter la sourate » dans l'onglet Coran). Un seul joue à la fois. */
+  const QRATES=[1,1.25,1.5];
+  function qRateGet(){ const r=+(localStorage.getItem("dc_pg_rate")||1); return QRATES.indexOf(r)>=0?r:1; }
+  const isQuranSrc=src=>/everyayah\.com\//.test(src||"");
+  function qRate(a){ const r=isQuranSrc(a.currentSrc||a.src)?qRateGet():1; try{ a.defaultPlaybackRate=r; a.playbackRate=r; }catch(e){} }
+  let mpAct=null, mpEl=null, mpPad=null;
+  const SVG_PLAY='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.2-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg>';
+  const SVG_PAUSE='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4.2" height="14" rx="1.2"/><rect x="13.8" y="5" width="4.2" height="14" rx="1.2"/></svg>';
+  function mpState(){
+    if(mpAct==="s" && spOn) return {on:true, playing:!spPaused && !surAudio.paused, a:surAudio};
+    if(mpAct==="p" && (playingBtn||pausedBtn)) return {on:true, playing:!!playingBtn && !player.paused, a:player, b:playingBtn||pausedBtn};
+    return {on:false};
+  }
+  function surName(s){ const m=QSURAHS[s-1]; return m ? m.tr : tt("Sourate")+" "+s; }
+  function mpInfo(st){
+    if(st.a===surAudio){
+      const v=spVerses&&spVerses[spIdx];
+      return {t:surName(spN), s:tt("Verset {a}/{n}",{a:v?v.n:"",n:spVerses?spVerses.length:""}), el:document.querySelectorAll("#coranContent .ayah")[spIdx]};
+    }
+    const b=st.b, box=b.closest(".ayah,.step,.card,.dua")||b.parentElement;
+    if(b.dataset.q){
+      const Q=qParse(b.dataset.q), i=Math.min(b._qi||0,Q.length-1), [s,a]=Q[i];
+      return {t:surName(s), s:tt("Verset {a}",{a})+(Q.length>1?" · "+(i+1)+"/"+Q.length:""), el:box};
+    }
+    if(b.dataset.s){ const s=+b.dataset.s, a=+b.dataset.a, m=QSURAHS[s-1]; return {t:surName(s), s:tt("Verset {a}/{n}",{a,n:m?m.c:""}), el:box}; }
+    let t="";
+    const h=box&&box.querySelector(".dua-t,.cit-t,.st-t,h3,h4,.sec-title,b,strong"); if(h) t=h.textContent.trim();
+    if(!t){ const sec=b.closest("section,.panel"), h2=sec&&sec.querySelector("h2,h3"); if(h2) t=h2.textContent.trim(); }
+    return {t:t||tt("Invocation"), s:tt("Récitation"), el:box};
+  }
+  function mpBuild(){
+    if(mpEl) return mpEl;
+    mpEl=document.createElement("div"); mpEl.id="mp"; mpEl.hidden=true;
+    mpEl.setAttribute("role","region"); mpEl.setAttribute("aria-label",tt("Lecteur audio"));
+    mpEl.innerHTML='<div class="mp-prog"><i></i></div>'+
+      '<button type="button" class="mp-pp"></button>'+
+      '<button type="button" class="mp-tx"><span class="mp-t"></span><span class="mp-s"></span></button>'+
+      '<button type="button" class="mp-rate"></button>'+
+      '<button type="button" class="mp-x">✕</button>';
+    mpEl.querySelector(".mp-tx").setAttribute("aria-label",tt("Revenir au passage en cours"));
+    mpEl.querySelector(".mp-rate").setAttribute("aria-label",tt("Vitesse de lecture"));
+    mpEl.querySelector(".mp-x").setAttribute("aria-label",tt("Arrêter la lecture"));
+    mpEl.querySelector(".mp-pp").onclick=mpToggle;
+    mpEl.querySelector(".mp-tx").onclick=mpGoto;
+    mpEl.querySelector(".mp-rate").onclick=mpCycleRate;
+    mpEl.querySelector(".mp-x").onclick=mpStop;
+    document.body.appendChild(mpEl);
+    return mpEl;
+  }
+  function mpRateLbl(r){ return r.toLocaleString(I18N.locale||"fr-FR")+"×"; }
+  function mpSync(){
+    const st=mpState();
+    if(!st.on){
+      if(mpEl && !mpEl.hidden){ mpEl.hidden=true; document.body.style.removeProperty("padding-bottom"); mpPad=null; }
+      return;
+    }
+    const el=mpBuild(), info=mpInfo(st);
+    el.querySelector(".mp-t").textContent=info.t;
+    el.querySelector(".mp-s").textContent=info.s;
+    const pp=el.querySelector(".mp-pp");
+    pp.innerHTML=st.playing?SVG_PAUSE:SVG_PLAY;
+    pp.setAttribute("aria-label",st.playing?tt("Pause"):tt("Reprendre"));
+    const rb=el.querySelector(".mp-rate"), quran=isQuranSrc(st.a.currentSrc||st.a.src);
+    rb.style.display=quran?"":"none"; rb.textContent=mpRateLbl(qRateGet());
+    if(el.hidden){
+      el.hidden=false;
+      if(mpPad===null) mpPad=parseFloat(getComputedStyle(document.body).paddingBottom)||0;
+    }
+    mpPlace();
+    mpProg();
+  }
+  /* Au-dessus de ce qui occupe déjà le bas de l'écran : barre d'onglets de l'app installée
+     (app-shell.js), bandeau « Installer l'application », bandeau de mise à jour. Sinon au-dessus
+     du bord + encoche (safe-area). Recalculé pendant la lecture : ces bandeaux vont et viennent. */
+  function mpPlace(){
+    if(!mpEl || mpEl.hidden) return;
+    let off=0;
+    document.querySelectorAll("#appnav, #adrBar.on, #majBar.on").forEach(b=>{
+      if(b.hidden) return;
+      const r=b.getBoundingClientRect();
+      if(r.height>0 && r.bottom>=innerHeight-40 && r.top<innerHeight) off=Math.max(off, innerHeight-r.top);
+    });
+    const b=off ? Math.round(off+8)+"px" : "calc(env(safe-area-inset-bottom,0px) + 10px)";
+    if(mpEl.style.bottom!==b) mpEl.style.bottom=b;
+    /* ne jamais masquer de contenu : la page gagne la hauteur de la barre */
+    const need=Math.round(Math.max(mpPad||0, off)+mpEl.getBoundingClientRect().height+18)+"px";
+    if(document.body.style.getPropertyValue("padding-bottom")!==need) document.body.style.setProperty("padding-bottom", need, "important");
+  }
+  function mpProg(){
+    if(!mpEl || mpEl.hidden) return;
+    const st=mpState(); if(!st.on) return;
+    const a=st.a, d=a.duration;
+    mpEl.querySelector(".mp-prog i").style.width=(d>0&&isFinite(d)) ? Math.min(100,a.currentTime/d*100)+"%" : "0";
+    mpPlace();
+  }
+  function mpToggle(){
+    const st=mpState(); if(!st.on) return;
+    if(st.a===surAudio){ surahPlayAll(); }
+    else if(seqCtl && seqBtns && (seqBtns.indexOf(playingBtn)>=0 || seqBtns.indexOf(pausedBtn)>=0)){ seqCtl.click(); }
+    else if(playingBtn && !player.paused){ pauseBtn(playingBtn); }
+    else if(pausedBtn){ resumeBtn(pausedBtn); }
+    mpSync();
+  }
+  function mpStop(){
+    const st=mpState();
+    if(st.a===surAudio) spStop();
+    else if(seqBtns) seqHalt();
+    else { player.pause(); resetBtn(playingBtn); playingBtn=null; dropPaused(); }
+    mpAct=null; mpSync();
+  }
+  function mpCycleRate(){
+    const r=QRATES[(QRATES.indexOf(qRateGet())+1)%QRATES.length];
+    try{ localStorage.setItem("dc_pg_rate", String(r)); }catch(e){}
+    if("PG_RATE" in window) window.PG_RATE=r;            /* la prière guidée suit le même réglage */
+    const ps=document.getElementById("pgRateSel"); if(ps) ps.value=String(r);
+    const st=mpState(); if(st.on) qRate(st.a);
+    mpSync();
+  }
+  function mpGoto(){
+    const st=mpState(); if(!st.on) return;
+    const el=mpInfo(st).el; if(!el) return;
+    const panel=el.closest(".panel");
+    if(panel && !panel.classList.contains("on")){ const tab=document.querySelector('.tab[data-p="'+panel.id+'"]'); if(tab) tab.click(); }
+    setTimeout(()=>el.scrollIntoView({block:"center",behavior:"smooth"}),60);
+  }
+  player.addEventListener("play",()=>{ mpAct="p"; if(spOn) spStop(); qRate(player); mpSync(); });
+  surAudio.addEventListener("play",()=>{
+    mpAct="s";
+    if(playingBtn||pausedBtn){ if(seqBtns) seqHalt(); else { player.pause(); resetBtn(playingBtn); playingBtn=null; dropPaused(); } }
+    qRate(surAudio); mpSync();
+  });
+  [player,surAudio].forEach(a=>{
+    a.addEventListener("loadedmetadata",()=>qRate(a));
+    ["pause","ended","emptied","error"].forEach(ev=>a.addEventListener(ev,()=>setTimeout(mpSync,0)));
+    a.addEventListener("timeupdate",mpProg);
+  });
+  document.addEventListener("click",()=>setTimeout(mpSync,0));
+
   /* ================= HORAIRES DE PRIÈRE =================================
      Trois sources possibles, choisies par l'utilisateur dans l'écran « Lieu » :
        pos     — sa position GPS, horaires calculés par Aladhan
@@ -4536,6 +4719,14 @@
         res.textContent = "Ta suggestion est un peu courte — développe un peu.";
         return;
       }
+      /* Sans e-mail : rappel doux dans la page (jamais de confirm() natif), le champ reste facultatif */
+      var noMail = $("#soutNoMail");
+      if(!$("#soutContact").value.trim() && !f._sansMailOk){
+        noMail.hidden = false; res.className = "sout-msg"; res.textContent = "";
+        noMail.scrollIntoView({block:"nearest", behavior:"smooth"});
+        return;
+      }
+      noMail.hidden = true; f._sansMailOk = false;
       btn.disabled = true; btn.textContent = "Envoi…";
       res.className = "sout-msg"; res.textContent = "";
       try{
@@ -4564,6 +4755,12 @@
       }
       btn.disabled = false; btn.textContent = "Envoyer";
     });
+    $("#soutNmGo").addEventListener("click", function(){
+      f._sansMailOk = true;
+      if(f.requestSubmit) f.requestSubmit(); else f.dispatchEvent(new Event("submit", {cancelable:true}));
+    });
+    $("#soutNmAdd").addEventListener("click", function(){ $("#soutNoMail").hidden = true; $("#soutContact").focus(); });
+    $("#soutContact").addEventListener("input", function(){ if(this.value.trim()) $("#soutNoMail").hidden = true; });
   })();
 
   /* ---------- PWA : service worker (web uniquement) ----------

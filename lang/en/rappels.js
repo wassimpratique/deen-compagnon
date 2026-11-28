@@ -80,7 +80,7 @@ DC_I18N.content("en", "rappels", [
    },
    {
     "h": "12. 🙈 Don't look for other people's faults",
-    "x": "“O you who have believed, avoid much [negative] assumption. Indeed, some assumption is sin. And do not spy or backbite each other. Would one of you like to eat the flesh of his brother when dead? You would detest it. And fear Allāh; indeed, Allāh is Accepting of Repentance and Merciful.” (Quran 49:12). Whoever looks for the faults of Muslims, Allah will look for his. <i>(Abû Dâwûd 4880 · Bukhârî 6064)</i>"
+    "x": "“…do not spy…” (Quran 49:12). Whoever looks for the faults of Muslims, Allah will look for his. <i>(Abû Dâwûd 4880 · Bukhârî 6064)</i>"
    },
    {
     "h": "13. 🧒 Greet children",
@@ -96,7 +96,7 @@ DC_I18N.content("en", "rappels", [
    },
    {
     "h": "16. 🏠 Say “Salam” when entering your home",
-    "x": "“There is not upon the blind [any] constraint nor upon the lame constraint nor upon the ill constraint nor upon yourselves when you eat from your [own] houses or the houses of your fathers or the houses of your mothers or the houses of your brothers or the houses of your sisters or the houses of your father's brothers or the houses of your father's sisters or the houses of your mother's brothers or the houses of your mother's sisters or [from houses] whose keys you possess or [from the house] of your friend. There is no blame upon you whether you eat together or separately. But when you enter houses, give greetings of peace upon each other - a greeting from Allāh, blessed and good. Thus does Allāh make clear to you the verses [of ordinance] that you may understand.” (Quran 24:61). Whoever enters his home with a greeting is under Allah's guarantee. <i>(Abû Dâwûd 2494 · sahîh)</i>"
+    "x": "“…when you enter houses, give greetings of peace[1003] upon each other - a greeting from Allāh, blessed and good…” (Quran 24:61). Whoever enters his home with a greeting is under Allah's guarantee. <i>(Abû Dâwûd 2494 · sahîh)</i>"
    },
    {
     "h": "17. 👟 Put on the right shoe first, take off the left first",
@@ -112,7 +112,7 @@ DC_I18N.content("en", "rappels", [
    },
    {
     "h": "20. 💧 Don't waste water, even for ablution",
-    "x": "“O children of Adam, take your adornment [i.e., wear your clothing] at every masjid, and eat and drink, but be not excessive. Indeed, He likes not those who commit excess.” (Quran 7:31). The Prophet ﷺ performed his ablution with very little water (one mudd, about two handfuls). <i>(Bukhârî 201)</i>"
+    "x": "“…He likes not those who commit excess.” (Quran 7:31). The Prophet ﷺ performed his ablution with very little water (one mudd, about two handfuls). <i>(Bukhârî 201)</i>"
    },
    {
     "h": "21. 🚻 When entering the toilet, say the supplication",
@@ -140,7 +140,7 @@ DC_I18N.content("en", "rappels", [
    },
    {
     "h": "27. 🤲 Ask Allah for everything you need",
-    "x": "“And your Lord says, \"Call upon Me; I will respond to you.\" Indeed, those who disdain My worship will enter Hell [rendered] contemptible.” (Quran 40:60). And: <span class=\"tr-fr\" lang=\"fr\">« Si tu demandes, demande à Allah. »</span> <i>(Tirmidhî 2516 · hasan)</i>"
+    "x": "“And your Lord says, \"Call upon Me; I will respond to you.\"…” (Quran 40:60). And: <span class=\"tr-fr\" lang=\"fr\">« Si tu demandes, demande à Allah. »</span> <i>(Tirmidhî 2516 · hasan)</i>"
    },
    {
     "h": "28. 🧭 Pray Istikhâra when you are unsure",
