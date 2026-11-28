@@ -197,7 +197,7 @@
   .play{margin-top:10px;border:1px solid var(--line);background:var(--green-soft);color:var(--green);font:inherit;font-weight:600;font-size:13px;padding:7px 13px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.15s}
   .play:hover{background:var(--green);color:#fff}
   .play:focus-visible{outline:none;box-shadow:0 0 0 3px var(--gold-soft)}
-  .ayah.playing{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+  .ayah.playing,.ayah.deep-hl{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
   .step.playing{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
 
   /* du'as */
@@ -1360,6 +1360,20 @@
   </footer>
 
 <script>
+  /* LIEN PROFOND (28/11/2026) : ?cit=27&moment=soir&dua=2 ouvre directement la Citadelle,
+     chapitre 27, version du soir, et met en évidence l'invocation 27#2. Sert à envoyer un lien
+     qui tombe pile sur un audio (ex. aux ayants droit qui veulent vérifier le résultat).
+     Arrivé par ce lien, on ne montre PAS les fenêtres du 1er lancement (lieu, question de niveau,
+     bandeau d'installation) : elles reviendront à la visite suivante. */
+  const DC_DEEP=(function(){
+    try{
+      const q=new URLSearchParams(location.search), c=parseInt(q.get("cit"),10);
+      if(!(c>0)) return null;
+      const m=(q.get("moment")||"").toLowerCase();
+      const d=parseInt(q.get("dua"),10);
+      return {cit:c, mom:/^(s|soir|evening)/.test(m)?"s":/^(m|matin|morning)/.test(m)?"m":null, dua:d>=0?d:null};
+    }catch(e){ return null; }
+  })();
   const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 
   /* Langue de l'interface (i18n.js). Repli si le fichier manque (ex. build natif
@@ -1691,7 +1705,7 @@
 
   /* Crédits des audios d'invocations : vidéos YouTube publiées sous licence Creative Commons
      Attribution (CC BY), vérifiée vidéo par vidéo le 11/11/2026. Extraits découpés et normalisés. */
-  const AUDIO_CREDITS_HTML = `<div class="ayah dua" style="margin-top:22px;font-size:13px;line-height:1.55"><div class="dua-t" style="font-size:15px">🎧 Crédits audio</div><p style="margin:6px 0">Récitations des invocations : <a href="https://www.daralathar.fr" target="_blank" rel="noopener" style="color:var(--green);font-weight:600">Dar Al Athar</a>, utilisées avec leur aimable autorisation.</p><p style="margin:6px 0">« En partant en voyage » : <a href="https://www.youtube.com/watch?v=3r060tOEmDk" target="_blank" rel="noopener" style="color:var(--green);font-weight:600">Chaîne officielle du Cheikh Dr Haytham Sarhan</a>, sous licence <a href="https://creativecommons.org/licenses/by/3.0/deed.fr" target="_blank" rel="noopener" style="color:var(--green);font-weight:600">Creative Commons Attribution (CC BY)</a>, extrait découpé et volume harmonisé.</p></div>`;
+  const AUDIO_CREDITS_HTML = `<div class="ayah dua" style="margin-top:22px;font-size:13px;line-height:1.55"><div class="dua-t" style="font-size:15px">🎧 Crédits audio</div><p style="margin:6px 0">Récitations des invocations : <a href="https://www.daralathar.fr" target="_blank" rel="noopener" style="color:var(--green);font-weight:600">Dar Al Athar</a>, utilisées avec leur aimable autorisation.</p><p style="margin:6px 0">« En partant en voyage » : <a href="https://www.youtube.com/watch?v=3r060tOEmDk" target="_blank" rel="noopener" style="color:var(--green);font-weight:600">Chaîne officielle du Cheikh Dr Haytham Sarhan</a>, sous licence <a href="https://creativecommons.org/licenses/by/3.0/deed.fr" target="_blank" rel="noopener" style="color:var(--green);font-weight:600">Creative Commons Attribution (CC BY)</a>, extrait découpé et volume harmonisé.</p><p style="margin:6px 0">« Amsaynâ wa amsa-l-moulkou lillâh… » (soir) : <a href="https://www.youtube.com/@leslivresquiparlent" target="_blank" rel="noopener" style="color:var(--green);font-weight:600">Les Livres Qui Parlent</a>, utilisé avec leur aimable autorisation, introduction retirée et volume harmonisé.</p></div>`;
   /* 5 noms d'Allah pour l'invocation (ajout du 25/11/2026, vidéo envoyée par Wassim). */
   DUAS.push({"cat": "Par les beaux noms d'Allah", "title": "Al-Ghafûr (الغفور), le Pardonneur : pour tes fautes", "virtue": "Allah dit : « Informe Mes serviteurs que c'est Moi le Pardonneur, le Très Miséricordieux » (Al-Hijr 15:49). Allah dit aussi : « C'est à Allah qu'appartiennent les noms les plus beaux. Invoquez-Le par ces noms » (Al-A'râf 7:180).", "when": "Quand le poids de tes fautes te pèse ou te réveille la nuit. On comptait que le Prophète ﷺ la disait cent fois dans une même assise, avant de se lever.", "ar": "رَبِّ اغْفِرْ لِي وَتُبْ عَلَيَّ إِنَّكَ أَنْتَ التَّوَّابُ الْغَفُورُ", "ph": "Rabbi-ghfir lî wa tub 'alayya, innaka anta-t-Tawwâbu-l-Ghafûr", "fr": "Seigneur, pardonne-moi et accepte mon repentir : c'est Toi, certes, Celui qui accueille le repentir, le Pardonneur.", "src": "Hadîth · At-Tirmidhî (n° 3434), d'après Ibn 'Umar · sahîh"});
   DUAS.push({"cat": "Par les beaux noms d'Allah", "title": "Ar-Razzâq (الرزاق), le Pourvoyeur : pour ta subsistance", "virtue": "Allah dit : « C'est Allah qui est le Grand Pourvoyeur, le Détenteur de la force, l'Inébranlable » (Adh-Dhâriyât 51:58).", "when": "Quand tu t'inquiètes pour demain, pour ton travail ou ton argent. Ajoute avec tes propres mots : une subsistance licite (halâl) et bénie.", "ar": "وَارْزُقْنَا وَأَنْتَ خَيْرُ الرَّازِقِينَ", "ph": "Warzuqnâ wa anta khayru-r-râziqîn", "fr": "Accorde-nous Ta subsistance : Tu es le meilleur des pourvoyeurs.", "src": "Coran · Al-Mâ'ida (5), fin du v. 114 · invocation de 'Îsâ (Jésus)"});
@@ -3022,6 +3036,12 @@
     4:"Ô Seigneur ! C'est de Toi que dépendent notre sommeil et notre réveil, notre vie et notre mort. Et c'est vers Toi que nous serons ressuscités."
   };
   const DIV27=" * Il existe une divergence concernant l'authenticité de ce hadith.";
+  /* Audios de la version du SOIR (les enregistrements Dar Al Athar ne récitent que le matin).
+     27#2 « Amsaynâ wa amsa-l-moulkou lillâh… » : chaîne « Les Livres Qui Parlent », autorisation
+     écrite du 20/11/2026 (gratuit, sans pub, sans monétisation, source citée) — voir
+     audio/llqp/AUTORISATION-LES-LIVRES-QUI-PARLENT.txt. Récitation arabe + traduction française. */
+  const LLQP_CREDIT='<span class="sx-audio">🎧 Récitation : <a href="https://www.youtube.com/@leslivresquiparlent" target="_blank" rel="noopener" style="color:var(--green);font-weight:600">Les Livres Qui Parlent</a>, avec leur aimable autorisation (arabe puis traduction française, phrase par phrase).</span>';
+  const CIT27_SOIR_AUDIO={2:{url:"audio/llqp/soir-amsayna.mp3",credit:LLQP_CREDIT}};
   const CIT27_VAR={
     2:{m:{ar:"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ",
          ph:"Asbahnâ wa asbaha-l-moulkou lillâh, wa-l-hamdou lillâh, lâ ilâha illa-llâhou wahdahou lâ sharîka lah, lahou-l-moulkou wa lahou-l-hamdou, wa houwa 'alâ koulli shay'in qadîr. Rabbi as'alouka khayra mâ fî hâdha-l-yawmi wa khayra mâ ba'dah, wa a'oûdhou bika min sharri mâ fî hâdha-l-yawmi wa sharri mâ ba'dah. Rabbi a'oûdhou bika mina-l-kasali wa soû'i-l-kibar. Rabbi a'oûdhou bika min 'adhâbin fi-n-nâri wa 'adhâbin fi-l-qabr.",
@@ -3105,14 +3125,14 @@
             if(isMS && CIT27_QUAND[i] && CIT27_QUAND[i]!==mom) return "";
             const key=n+"#"+i, F=fem?CIT_FEM[key]:null, V=isMS&&CIT27_VAR[i]?CIT27_VAR[i][mom]:null;
             const ar=F?F.ar:V?V.ar:(CIT_AR[key]||it.ar), ph=F?F.ph:V?V.ph:CIT_PH[key], fr=F?F.fr:V?V.fr:((isMS&&CIT27_FR[i])||frFor(n,i,it.fr));
-            const QV=!!(CIT_QV[key]&&citQHas(key)), QA=CIT_QA[key];
-            return `<div class="ayah">
+            const QV=!!(CIT_QV[key]&&citQHas(key)), QA=CIT_QA[key], SA=V&&mom==="s"?CIT27_SOIR_AUDIO[i]:null;
+            return `<div class="ayah" data-k="${key}">
             ${isMS?`<div class="cit-tag">${tag27(i)}</div>`:""}
             ${key==="55#0"?'<div class="cit-tag">🤲 Version longue — en du\'a, après la prière</div>':""}
             ${QV?"":ar?`<div class="ar" style="font-size:1.5rem;text-align:right;margin-bottom:6px">${ar}</div>`:""}
             ${QV?"":ph?`<div class="ph">${ph}</div>`:""}
             ${QV?`<div class="fr">${CIT_QV[key]}</div>${citQVerses(key)}`:fr?`<div class="fr${I18N.pendingClass()}">${fr}</div>`:""}
-            ${QA?`<button class="play" data-q="${QA}">▶ Écouter</button><span class="sx-audio">🎧 Cheikh Al-Husary, récitation d'enseignement, verset par verset (comme le Coran dans l'appli).</span>`:V&&mom==="s"?'<span class="sx-audio">🔇 Pas encore d\'audio pour la version du soir : lis le texte ci-dessus.</span>':it.audio?`<button class="play" data-url="${it.audio}">▶ Écouter</button>${F?'<span class="sx-audio">L\'audio est récité au masculin (lahou…) : lis le texte au féminin ci-dessus.</span>':""}`:""}
+            ${QA?`<button class="play" data-q="${QA}">▶ Écouter</button><span class="sx-audio">🎧 Cheikh Al-Husary, récitation d'enseignement, verset par verset (comme le Coran dans l'appli).</span>`:SA?`<button class="play" data-url="${SA.url}">▶ Écouter</button>${SA.credit}`:V&&mom==="s"?'<span class="sx-audio">🔇 Pas encore d\'audio pour la version du soir : lis le texte ci-dessus.</span>':it.audio?`<button class="play" data-url="${it.audio}">▶ Écouter</button>${F?'<span class="sx-audio">L\'audio est récité au masculin (lahou…) : lis le texte au féminin ci-dessus.</span>':""}`:""}
             ${repHtml(key)}
           </div>`;}).join(""):'<p class="tloading2">Chapitre vide.</p>');
         const pb=[...c.querySelectorAll(".play")];
@@ -4171,6 +4191,7 @@
      redemande pas, le parcours reste visible. Attend la fin de l'animation iOS et des autres fenêtres. */
   (function(){
     var CLE="dc_niveau";
+    if(DC_DEEP) return;                     // arrivé par un lien profond : on ne coupe pas la lecture
     try{ if(localStorage.getItem(CLE)) return; }catch(x){ return; }
     function occupe(){ return !!document.querySelector("#dcIntro, .pg.show, .sheet.show, #drFond, #majBar.on, #prayerGuide.show"); }
     function choisir(v){
@@ -4217,6 +4238,29 @@
     if(ch){ openChapter(ch.id, fixTitle(ch.title)); }
     window.scrollTo({top:0,behavior:"smooth"});
   }
+  /* Ouverture par lien profond (voir DC_DEEP en tête du script). */
+  if(DC_DEEP){
+    const ouvrirDeep=()=>{
+      gotoCitChapter(DC_DEEP.cit, DC_DEEP.mom).catch(()=>{});
+      if(DC_DEEP.dua==null) return;
+      const k=DC_DEEP.cit+"#"+DC_DEEP.dua; let n=0;
+      (function viser(){
+        const el=document.querySelector('#citContent .ayah[data-k="'+k+'"]');
+        if(!el){ if(++n<60) setTimeout(viser,250); return; }
+        setTimeout(()=>{
+          el.classList.add("deep-hl");
+          /* Invocation plus haute que l'écran : on cale le bas (bouton ▶ + mention de la source)
+             en bas de l'écran, pour que l'audio et son crédit soient visibles sans chercher. */
+          const fin=el.querySelector(".sx-audio")||el.querySelector(".play");
+          if(fin && el.getBoundingClientRect().height>innerHeight-140){
+            window.scrollTo({top:Math.max(0,scrollY+fin.getBoundingClientRect().bottom-(innerHeight-28)),behavior:"smooth"});
+          } else el.scrollIntoView({block:"center",behavior:"smooth"});
+        },450);
+      })();
+    };
+    if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",ouvrirDeep); else setTimeout(ouvrirDeep,0);
+  }
+
 
   /* ---------- AUDIO (récitation par verset, Cheikh Al-Husary) ---------- */
   const RECITER="Husary_Muallim_128kbps";
@@ -4642,7 +4686,7 @@
       $("#timesLieu").textContent="🕌 Choisir mon lieu";
       $("#timesDate").textContent="";
       $("#timesSrc").textContent="";
-      ouvrirLieu(true);
+      if(!DC_DEEP) ouvrirLieu(true);
       return;
     }
     const cle=cleLieu(LIEU), now=maintenantAuLieu(LIEU), moisCle=now.getFullYear()+"-"+(now.getMonth()+1);
@@ -5230,6 +5274,7 @@
       var FICHE_APPLE = "https://apps.apple.com/fr/app/id6832299293";
       var KEY = "storeBarHide", JOURS = 7;
       var q = location.search;
+      if (/[?&]cit=\d/.test(q)) return;   // lien profond : rien ne doit masquer l'invocation
       var forceIOS = /[?&]ios=1/.test(q), forceAdr = /[?&]adr=1/.test(q), force = forceIOS || forceAdr;
       var ua = navigator.userAgent || "";
       var iOS = forceIOS || (!forceAdr && (/iPhone|iPad|iPod/.test(ua) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1)));

@@ -8,3 +8,7 @@ node_modules/
 *.log
 promo-deen-v0.mp4
 __pycache__/
+
+# Notes internes (autorisations, demandes) : restent dans le dépôt, pas en ligne.
+audio/*.txt
+audio/**/*.txt
