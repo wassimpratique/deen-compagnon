@@ -12,3 +12,7 @@ __pycache__/
 # Notes internes (autorisations, demandes) : restent dans le dépôt, pas en ligne.
 audio/*.txt
 audio/**/*.txt
+
+# Secrets locaux (clé API sunnah.com) : jamais en ligne.
+.env
+.env.*
