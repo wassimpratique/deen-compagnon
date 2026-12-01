@@ -251,11 +251,11 @@ DC_I18N.content("en", "quiz", {
     },
     "q": "“Allâhu Akbar” means…",
     "o": [
-     "<span class=\"tr-fr\" lang=\"fr\">Louange à Allah</span>",
-     "<span class=\"tr-fr\" lang=\"fr\">Allah est le plus grand</span>",
-     "<span class=\"tr-fr\" lang=\"fr\">Au nom d'Allah</span>"
+     "Praise is to Allah",
+     "Allah is the Most Great",
+     "In the Name of Allah"
     ],
-    "e": "<span class=\"tr-fr\" lang=\"fr\">« Allah est le plus grand »</span>."
+    "e": "“Allah is the Most Great”."
    },
    {
     "_chk": {

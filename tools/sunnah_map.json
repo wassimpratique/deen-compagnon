@@ -1,0 +1,2973 @@
+{
+ "source": "sunnah.com — English translations, retrieved through the official API (api.sunnah.com/v1) on 2026-12-01",
+ "terms": "Individual hadith / selections for teaching purposes (sunnah.com/about §8); no scraping; API key kept out of the app",
+ "entries": [
+  {
+   "n": 0,
+   "file": "en.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "13",
+   "ref": "Hisn al-Muslim 13",
+   "link": "https://sunnah.com/hisn:13",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "I bear witness that none has the right to be worshipped but Allah alone, Who has no partner; and I bear witness that Muhammad is His slave and His Messenger."
+   ],
+   "fr": "J'atteste qu'il n'y a de divinité digne d'adoration qu'Allah, Seul et sans associé, et j'atteste que Muhammad ﷺ est Son serviteur et Son messager.",
+   "key": "J'atteste qu'il n'y a de divinité digne d'adoration qu'Allah, Seul et sans associé, et j'atteste que Muhammad ﷺ est Son serviteur et Son messager.",
+   "en": "I bear witness that none has the right to be worshipped but Allah alone, Who has no partner; and I bear witness that Muhammad is His slave and His Messenger.",
+   "src": "'Ash-hadu 'an lā 'ilāha 'illallāhu waḥdahu lā sharīka lahu wa 'ash-hadu 'anna Muḥammadan `abduhu wa Rasūluhu. I bear witness that none has the right to be worshipped but Allah alone, Who has no partner; and I bear witness that Muhammad is His slave and His Messenger. Reference: Muslim 1/209.",
+   "pos": 9838
+  },
+  {
+   "n": 1,
+   "file": "en.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "14",
+   "ref": "Hisn al-Muslim 14",
+   "link": "https://sunnah.com/hisn:14",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "O Allah, make me among those who turn to You in repentance, and make me among those who are purified."
+   ],
+   "fr": "Ô Allah, place-moi parmi ceux qui se repentent souvent et parmi ceux qui se purifient.",
+   "key": "Ô Allah, place-moi parmi ceux qui se repentent souvent et parmi ceux qui se purifient.",
+   "en": "O Allah, make me among those who turn to You in repentance, and make me among those who are purified.",
+   "src": "Allāhummaj`alnī minat-tawwābīna waj`alnī minal-mutaṭahhirīn. O Allah, make me among those who turn to You in repentance, and make me among those who are purified. Reference: At-Tirmidhi 1/78. See also Al-Albani, Sahih At- Tirmidhi 1/18",
+   "pos": 10221
+  },
+  {
+   "n": 2,
+   "file": "en.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "15",
+   "ref": "Hisn al-Muslim 15",
+   "link": "https://sunnah.com/hisn:15",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "Glory is to You, O Allah, and praise; I bear witness that there is none worthy of worship but You. I seek Your forgiveness and turn to You in repentance."
+   ],
+   "fr": "Gloire et louange à Toi, ô Allah. J'atteste qu'il n'y a de divinité que Toi. Je Te demande pardon et je me repens à Toi.",
+   "key": "Gloire et louange à Toi, ô Allah. J'atteste qu'il n'y a de divinité que Toi. Je Te demande pardon et je me repens à Toi.",
+   "en": "Glory is to You, O Allah, and praise; I bear witness that there is none worthy of worship but You. I seek Your forgiveness and turn to You in repentance.",
+   "src": "Subḥānaka Allāhumma wa biḥamdika, 'ash-hadu 'an lā 'ilāha 'illā 'Anta, 'astaghfiruka wa 'atūbu 'ilayk. Glory is to You, O Allah, and praise; I bear witness that there is none worthy of worship but You. I seek Your forgiveness and turn to You in repentance. Reference: An-Nasa'i, 'Amalul-Yawm wal-Laylah, p. 173. See also Al-Albani, 'Irwa'ul-Ghalil 1/135 and 2/94.",
+   "pos": 10576
+  },
+  {
+   "n": 3,
+   "file": "en.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "116",
+   "ref": "Hisn al-Muslim 116",
+   "link": "https://sunnah.com/hisn:116",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=2",
+   "pieces": [
+    "O Allah, guide me with those whom You have guided, and strengthen me with those whom You have given strength. Take me to Your care with those whom You have taken to Your care. Bless me in what You have given me. Protect me from the evil You have ordained. Surely, You command and are not commanded, and none whom You have committed to Your care shall be humiliated",
+    "You are Blessed, Our Lord, and Exalted."
+   ],
+   "fr": "« Ô Allah, guide-moi parmi ceux que Tu as guidés, préserve-moi parmi ceux que Tu as préservés, prends-moi en charge parmi ceux dont Tu T'occupes, bénis-moi dans ce que Tu m'as donné, et protège-moi du mal de ce que Tu as décrété. Car c'est Toi qui décrètes et nul ne décrète contre Toi. Celui que Tu soutiens ne sera jamais humilié. Béni sois-Tu, notre Seigneur, et élevé. »",
+   "key": "« Ô Allah, guide-moi parmi ceux que Tu as guidés, préserve-moi parmi ceux que Tu as préservés, prends-moi en charge parmi ceux dont Tu T'occupes, bénis-moi dans ce que Tu m'as donné, et protège-moi du mal de ce que Tu as décrété. Car c'est Toi qui décrètes et nul ne décrète contre Toi. Celui que Tu soutiens ne sera jamais humilié. Béni sois-Tu, notre Seigneur, et élevé. »",
+   "en": "“O Allah, guide me with those whom You have guided, and strengthen me with those whom You have given strength. Take me to Your care with those whom You have taken to Your care. Bless me in what You have given me. Protect me from the evil You have ordained. Surely, You command and are not commanded, and none whom You have committed to Your care shall be humiliated … You are Blessed, Our Lord, and Exalted.”",
+   "src": "Allāhumma’hdinī fī man hadayt, wa `āfinī fī man `āfayt, wa tawallanī fī man tawallayt, wa bārik lī fī mā a`atayt, wa qinī sharra mā qaḍayt, fa innaka taqḍī wa lā yuqḍā `alayk, innahu lā yadhillu man wālayt, [wa lā ya`izzu man `ādayt] , tabārakta Rabbanā wa ta`ālayt. O Allah, guide me with those whom You have guided, and strengthen me with those whom You have given strength. Take me to Your care with those whom You have taken to Your care. Bless me in what You have given me. Protect me from the evil You have ordained. Surely, You command and are not commanded, and none whom You have committed to Your care shall be humiliated [and none whom You have taken as an enemy shall taste glory]. You are Blessed, Our Lord, and Exalted. Reference: Abu Dawud, Ibn Majah, An-Nasa'i, At-Tirmidhi, Ahmad, Ad-Darimi, Al-Hakim, and Al-Bayhaqi. See also Al-Albani, Sahih At-Tirmidhi 1/144, Sahih Ibn Majah 1/194, and 'Irwa'ul-GhaW. 2/ 172.",
+   "pos": 25563
+  },
+  {
+   "n": 4,
+   "file": "en.js",
+   "kind": "tr-fr",
+   "coll": "muslim",
+   "num": "482",
+   "ref": "Sahih Muslim 482",
+   "link": "https://sunnah.com/muslim:482",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/muslim/hadiths/482",
+   "pieces": [
+    "The nearest a servant comes to his Lord is when he is prostrating himself, so make supplication (in this state)."
+   ],
+   "fr": "« Le serviteur est le plus proche de son Seigneur quand il est prosterné — invoquez donc beaucoup. »",
+   "en": "“The nearest a servant comes to his Lord is when he is prostrating himself, so make supplication (in this state).”",
+   "src": "Abu Huraira reported: The Messenger of Allah (ﷺ) said: The nearest a servant comes to his Lord is when he is prostrating himself, so make supplication (in this state).",
+   "pos": 27095
+  },
+  {
+   "n": 5,
+   "file": "en.js",
+   "kind": "tr-fr",
+   "coll": "muslim",
+   "num": "402 a",
+   "ref": "Sahih Muslim 402a",
+   "link": "https://sunnah.com/muslim:402a",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/muslim/hadiths/402%20a",
+   "pieces": [
+    "he may choose any supplication which pleases him and offer it."
+   ],
+   "lead": 1,
+   "fr": "« qu'il choisisse l'invocation qui lui plaît. »",
+   "en": "“…he may choose any supplication which pleases him and offer it.”",
+   "src": "`Abdullah (b. Mas`ud) said: While observing prayer behind the Messenger of Allah (ﷺ) we used to recite: Peace be upon Allah, peace be upon so and so. One day the Messenger of Allah (ﷺ) said to us: Verily Allah is Himself Peace. When any one of you sits during the prayer, he should say: All services rendered by words, by acts of worship, and all good things are due to Allah. Peace be upon you, O Prophet, and Allah's mercy and blessings. Peace be upon us and upon Allah's upright servants, for when he says this it reaches every upright servant in the heavens and the earth. (And say further): I testify that there is no god but Allah and I testify that Muhammad is His servant and Messenger. Then he may choose any supplication which pleases him and offer it.",
+   "pos": 27967
+  },
+  {
+   "n": 7,
+   "file": "en.js",
+   "kind": "tr-fr",
+   "coll": "muslim",
+   "num": "1015",
+   "ref": "Sahih Muslim 1015",
+   "link": "https://sunnah.com/muslim:1015",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/muslim/hadiths/1015",
+   "pieces": [
+    "O Lord, O Lord"
+   ],
+   "fr": "« Ô Seigneur, ô Seigneur ! »",
+   "en": "“O Lord, O Lord”",
+   "src": "Abu Huraira reported Allah's Messenger (ﷺ) as saying: O people, Allah is Good and He therefore, accepts only that which is good. And Allah commanded the believers as He commanded the Messengers by saying: \"O Messengers, eat of the good things, and do good deeds; verily I am aware of what you do\" (xxiii. 51). And He said: \"O those who believe, eat of the good things that We gave you\" (ii. 172). He then made a mention of a person who travels widely, his hair disheveled and covered with dust. He lifts his hand towards the sky (and thus makes the supplication): \"O Lord, O Lord,\" whereas his diet is unlawful, his drink is unlawful, and his clothes are unlawful and his nourishment is unlawful. How can then his supplication be accepted?",
+   "pos": 42006
+  },
+  {
+   "n": 9,
+   "file": "en.js",
+   "kind": "tr-fr",
+   "coll": "tirmidhi",
+   "num": "3477",
+   "ref": "Jami` at-Tirmidhi 3477",
+   "link": "https://sunnah.com/tirmidhi:3477",
+   "grade": [
+    "Hasan"
+   ],
+   "api": "collections/tirmidhi/hadiths/3477",
+   "pieces": [
+    "This one has rushed."
+   ],
+   "fr": "« Celui-ci s'est précipité. »",
+   "en": "“This one has rushed.”",
+   "src": "`Amr bin Malik Al-Janbi narrated that he heard Fadalah bin `Ubaid saying: “The Prophet (ﷺ) heard a man supplicating in his Salat but he did not send Salat upon the Prophet (ﷺ), so the Prophet (ﷺ) said: ‘This one has rushed.’ Then he called him and said to him, or to someone other than him: ‘When one of you performs Salat, then let him begin by expressing gratitude to Allah and praising Him. Then, let him send Salat upon the Prophet (ﷺ), then let him supplicate after that, whatever he wishes.’”",
+   "pos": 47106
+  },
+  {
+   "n": 12,
+   "file": "en.js",
+   "kind": "tr-fr",
+   "coll": "abudawud",
+   "num": "1488",
+   "ref": "Sunan Abi Dawud 1488",
+   "link": "https://sunnah.com/abudawud:1488",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/abudawud/hadiths/1488",
+   "pieces": [
+    "Your Lord is munificent and generous, and is ashamed to turn away empty the hands of His servant when he raises them to Him."
+   ],
+   "bold": [
+    "is ashamed to turn away empty the hands of His servant when he raises them to Him"
+   ],
+   "fr": "« Votre Seigneur est Pudique et Généreux : <b>Il a honte, quand Son serviteur lève les mains vers Lui, de les Lui renvoyer vides.</b> »",
+   "en": "“Your Lord is munificent and generous, and <b>is ashamed to turn away empty the hands of His servant when he raises them to Him</b>.”",
+   "src": "Narrated Salman al-Farsi: The Prophet (ﷺ) said: Your Lord is munificent and generous, and is ashamed to turn away empty the hands of His servant when he raises them to Him.",
+   "pos": 57862
+  },
+  {
+   "n": 13,
+   "file": "adhkar.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "77",
+   "ref": "Hisn al-Muslim 77",
+   "link": "https://sunnah.com/hisn:77",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "We have entered a new day",
+    "and with it all dominion is Allah's. Praise is to Allah"
+   ],
+   "trail": 1,
+   "joins": [
+    " "
+   ],
+   "fr": "Nous voici au matin et la royauté appartient à Allah ; louange à Allah.",
+   "key": "fr",
+   "en": "We have entered a new day and with it all dominion is Allah's. Praise is to Allah…",
+   "src": "Aṣbaḥnā wa aṣbaḥal-mulku lillāh, walḥamdu lillāh, lā ilāha illallāhu waḥdahu lā sharīka lah, lahul-mulku wa lahul-ḥamd, wa huwa `alā kulli shay'in Qadīr. Rabbi as'aluka khayra mā fī hādha ‘l-yawmi wa khayra mā ba`dahu wa a`ūdhu bika min sharri mā fī hātha ‘l-yawmi wa sharri mā ba`dahu, Rabbi a`ūdhu bika minal-kasali, wa sū'il-kibar, Rabbi a`ūdhu bika min `adhābin fin-nāri wa `adhābin fil-qabr. We have entered a new day 1 and with it all dominion is Allah's. Praise is to Allah. None has the right to be worshipped but Allah alone, Who has no partner. To Allah belongs the dominion, and to Him is the praise and He is Able to do all things. My Lord, I ask You for the goodness of this day and of the days that come after it, and I seek refuge in You from the evil of this day and of the days that come after it.2 My Lord, I seek refuge in You from laziness and helpless old age. My Lord, I seek refuge in You from the punishment of Hell-fire, and from the punishment of the grave.3 Reference: 1 When you say this in the evening you should say Amsaynā wa amsal-mulku lillāh: \"We have ended another day and with it, all dominion is Allah's. 2 When you say this in the evening you should say: Rabbi as'aluka khayra mā fī hāthihil-laylati, wa khayra mā ba`dahā, wa a`ūthu bika min sharri mā fī hāthihil-laylati wa sharri mā ba`dahā: \"I ask You for the good things of this night and of the nights that come after it and I seek refuge in You from the evil of this night and of the nights that come after it.\" 3 Muslim 4/2088.",
+   "pos": 242
+  },
+  {
+   "n": 14,
+   "file": "adhkar.js",
+   "kind": "@fr",
+   "coll": "muslim",
+   "num": "2723 b",
+   "ref": "Sahih Muslim 2723b",
+   "link": "https://sunnah.com/muslim:2723b",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/muslim/hadiths/2723%20b",
+   "pieces": [
+    "We have entered upon evening and so, too, the whole Kingdom of Allah has entered upon evening. Praise is due to Allah"
+   ],
+   "trail": 1,
+   "fr": "Nous voici au soir et la royauté appartient à Allah ; louange à Allah.",
+   "key": "fr",
+   "en": "We have entered upon evening and so, too, the whole Kingdom of Allah has entered upon evening. Praise is due to Allah…",
+   "src": "Abdullah reported that when it was evening Allah's Messenger (ﷺ) used to supplicate:\" We have entered upon evening and so, too, the whole Kingdom of Allah has entered upon evening. Praise is due to Allah. There is no god but Allah, the One having no partner with Him.\" He (the narrator) said: I think that he also uttered (in this supplication these words):\" His is tne Sovercignty and to Him is praise due and He is Potent over everything. My Lord, I beg of Thee good that lies in this night and good that follows it and I seek refuge in Thee from the evil that lies in this night and from the evil of that which follows it. My Lord, I seek refuge in Thee from sloth, from the evil of vanity. My Lord, I seek refuge in Thee from torment of the Hell-Fire and from torment of the grave.\" And when it was morning he said like this:\" We entered upon morning and the whole Kingdom of Allah enter ed upon morning.\"",
+   "pos": 353
+  },
+  {
+   "n": 15,
+   "file": "adhkar.js",
+   "kind": "@fr",
+   "coll": "bukhari",
+   "num": "6306",
+   "ref": "Sahih al-Bukhari 6306",
+   "link": "https://sunnah.com/bukhari:6306",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/6306",
+   "pieces": [
+    "O Allah, You are my Lord, there is none worthy of worship except You. You have created me, and I am Your servant"
+   ],
+   "trail": 1,
+   "fr": "Ô Allah, Tu es mon Seigneur, nulle divinité sauf Toi. Tu m'as créé et je suis Ton serviteur…",
+   "key": "fr",
+   "en": "O Allah, You are my Lord, there is none worthy of worship except You. You have created me, and I am Your servant…",
+   "src": "Narrated Shaddad bin Aus: The Prophet (ﷺ) said \"The most superior way of asking for forgiveness from Allah is: O Allah, You are my Lord, there is none worthy of worship except You. You have created me, and I am Your servant, and I am faithful to Your covenant and promise as much as I can. I seek refuge in You from the evil of what I have done. I acknowledge Your blessings upon me, and I admit my sins. So forgive me, for none forgives sins except You. (Allahumma anta Rabbi la ilaha illa anta, Khalaqtani wa ana `Abduka, wa ana `ala `ahdika wa wa`dika mastata`tu, A`udhu bika min Sharri ma sana`tu, abu'u Laka bini`matika `alaiya, wa abu'u laka bidhanbi faghfir lee fa innahu la yaghfiru adhdhunuba illa anta) \" The Prophet (ﷺ) added. \"If somebody recites it during the day with firm faith in it, and dies on the same day before the evening, he will be from the people of Paradise; and if somebody recites it at night with firm faith in it, and dies before the morning, he will be from the people of Paradise.\"",
+   "pos": 572
+  },
+  {
+   "n": 16,
+   "file": "adhkar.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "86",
+   "ref": "Hisn al-Muslim 86",
+   "link": "https://sunnah.com/hisn:86",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "In the Name of Allah, Who with His Name nothing can cause harm in the earth nor in the heavens, and He is the All-Hearing, the All-Knowing."
+   ],
+   "suffix": " (×3)",
+   "fr": "Au nom d'Allah, avec le nom de Qui rien ne peut nuire sur terre ni au ciel ; Il est l'Audient, l'Omniscient. (×3)",
+   "key": "fr",
+   "en": "In the Name of Allah, Who with His Name nothing can cause harm in the earth nor in the heavens, and He is the All-Hearing, the All-Knowing. (×3)",
+   "src": "Bismillāhi ‘l-ladhī lā yaḍurru ma`a-smihi shay'un fil-'arḍi wa lā fis-samā' wa huwas-Samī `ul-`Alīm. In the Name of Allah, Who with His Name nothing can cause harm in the earth nor in the heavens, and He is the All-Hearing, the All-Knowing. (Recite three times in Arabic). Reference: \"Whoever recites it three times in the morning will not be afflicted by any calamity before evening, and whoever recites it three times in the evening will not be overtaken by any calamity before morning.\" Abu Dawud 4/323, At-Tirmidhi 5/465, Ibn Majah 2/332, Ahmad. Ibn Majah's chain of transmission is good (Hasan), Ibn Baz, p. 39.",
+   "pos": 716
+  },
+  {
+   "n": 17,
+   "file": "adhkar.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "87",
+   "ref": "Hisn al-Muslim 87",
+   "link": "https://sunnah.com/hisn:87",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad (peace and blessings of Allah be upon him) as my Prophet."
+   ],
+   "suffix": " (×3)",
+   "fr": "Je suis satisfait d'Allah comme Seigneur, de l'Islam comme religion, et de Muhammad ﷺ comme prophète. (×3)",
+   "key": "fr",
+   "en": "I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad (peace and blessings of Allah be upon him) as my Prophet. (×3)",
+   "src": "Raḍītu billāhi Rabba, wa bil-Islāmi dīna, wa bi-Muḥammadin (ṣallallāhu `alayhi wa sallama) nabiyya. I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad (peace and blessings of Allah be upon him) as my Prophet. (Recite three times in Arabic.) Reference: \"Allah has promised that anyone who says this three times every morning or evening will be pleased on the Day of Resurrection.\" Ahmad 4/ 337, An-Nasa'i, 'Amalul-Yawm wal-Laylah p. 4, Ibn As-Sunni (no. 68), At-Tirmidhi 5/465. Its chain of transmission is good (Hasan), Ibn Baz, p. 39.",
+   "pos": 859
+  },
+  {
+   "n": 18,
+   "file": "adhkar.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "91",
+   "ref": "Hisn al-Muslim 91",
+   "link": "https://sunnah.com/hisn:91",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "Glory is to Allah and praise is to Him."
+   ],
+   "suffix": " (×100 — erases sins)",
+   "fr": "Gloire et louange à Allah. (×100 — efface les péchés)",
+   "key": "fr",
+   "en": "Glory is to Allah and praise is to Him. (×100 — erases sins)",
+   "src": "Subḥānallāhi wa biḥamdih. Glory is to Allah and praise is to Him. (Recite one hundred times in Arabic). Reference: \"Whoever recites this one hundred times in the morning and in the evening will not be surpassed on the Day of Resurrection by anyone having done better than this except for someone who had recited it more. \" Al-Bukhari 4/2071.",
+   "pos": 1000
+  },
+  {
+   "n": 19,
+   "file": "adhkar.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "66",
+   "ref": "Hisn al-Muslim 66",
+   "link": "https://sunnah.com/hisn:66",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "I seek the forgiveness of Allah (three times). O Allah, You are Peace and from You comes peace. Blessed are You, O Owner of majesty and honor."
+   ],
+   "fr": "Je demande pardon à Allah (×3). Ô Allah, Tu es la Paix et de Toi vient la paix ; béni sois-Tu, ô Détenteur de la Majesté et de la Générosité.",
+   "key": "fr",
+   "en": "I seek the forgiveness of Allah (three times). O Allah, You are Peace and from You comes peace. Blessed are You, O Owner of majesty and honor.",
+   "src": "Astaghfirullāh (three times) Allāhumma antas-salām, wa minkas-salām, tabārakta yā dhal-Jalāli wal-'Ikrām. I seek the forgiveness of Allah (three times). O Allah, You are Peace and from You comes peace. Blessed are You, O Owner of majesty and honor. Reference: Muslim 1/414.",
+   "pos": 1154
+  },
+  {
+   "n": 20,
+   "file": "adhkar.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "69",
+   "ref": "Hisn al-Muslim 69",
+   "link": "https://sunnah.com/hisn:69",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "Glory is to Allah, and praise is to Allah, and Allah is the Most Great. (each said thirty-three times) None has the right to be worshiped but Allah alone, He has no partner, His is the dominion and His is the praise and He is Able to do all things."
+   ],
+   "suffix": " (completes 100 → sins forgiven)",
+   "fr": "Gloire à Allah (×33), Louange à Allah (×33), Allah est le plus grand (×33), puis : Nulle divinité sauf Allah, Seul sans associé ; à Lui la royauté et la louange, Il est capable de toute chose. (complète 100 → péchés pardonnés)",
+   "key": "fr",
+   "en": "Glory is to Allah, and praise is to Allah, and Allah is the Most Great. (each said thirty-three times) None has the right to be worshiped but Allah alone, He has no partner, His is the dominion and His is the praise and He is Able to do all things. (completes 100 → sins forgiven)",
+   "src": "Subḥānallāh, walḥamdu lillāh, wallāhu 'akbar, (each said thirty-three times) Lā 'ilāha 'illallāh waḥdahu lā sharīka lahu, lahul-mulku wa lahul-ḥamd wa huwā`lā kulli shay'in qadīr. Glory is to Allah, and praise is to Allah, and Allah is the Most Great. (each said thirty-three times) None has the right to be worshiped but Allah alone, He has no partner, His is the dominion and His is the praise and He is Able to do all things. Reference: Muslim 1/418, Whoever says this after every prayer will be forgiven his sins even though they be as the foam of the sea.",
+   "pos": 1303
+  },
+  {
+   "n": 21,
+   "file": "app.js",
+   "kind": "tr-fr",
+   "coll": "hisn",
+   "num": "207",
+   "ref": "Hisn al-Muslim 207",
+   "link": "https://sunnah.com/hisn:207",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=3",
+   "pieces": [
+    "Allah is the Most Great"
+   ],
+   "fr": "« Allah est le plus grand »",
+   "en": "“Allah is the Most Great”",
+   "src": "Allāhu Akbar, Allāhu Akbar, Allāhu Akbar, Subḥāna ‘l-ladhi sakhkhara lanā hādhā wa mā kunnā lahu muqrinīn. Wa innā ilā Rabbinā lamunqalibūn. Allāhumma innā nas'aluka fī safarinā hādha ‘l-birra wat-taqwā, Wa mina ‘l-`amali mā tarḍā, Allāhumma hawwin `alaynā safaranā hādhā waṭwi `annā bu`dah, Allāhumma antas-sāḥibu fis-safar, wa ‘l-khalīfatu fil-ahl, Allāhumma innī a`ūdhu bika min wa`thā'is-safar, wa ka'ābati ‘l-manẓar, wa sū'il-munqalabi fil-māli wa ‘l-ahl. (Upon returning recite the same again adding): Ā’ibūna, tā'ibūna, `ābidūn, Li Rabbinā ḥāmidūn. Allah is the Most Great. Allah is the Most Great. Allah is the Most Great. Glory is to Him Who has provided this for us though we could never have had it by our efforts. Surely, unto our Lord we are returning. O Allah, we ask You on this our journey for goodness and piety, and for works that are pleasing to You. O Allah, lighten this journey for us and make its distance easy for us. O Allah, You are our Companion on the road and the One in Whose care we leave our family. O Allah, I seek refuge in You from this journey's hardships, and from the wicked sights in store and from finding our family and property in misfortune upon returning. (Upon returning recite the same again adding :) We return repentant to our Lord, worshipping our Lord, and praising our Lord. Reference: Muslim 2/978.",
+   "pos": 4919
+  },
+  {
+   "n": 22,
+   "file": "app.js",
+   "kind": "tr-fr",
+   "coll": "hisn",
+   "num": "33",
+   "ref": "Hisn al-Muslim 33",
+   "link": "https://sunnah.com/hisn:33",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "Glory to my Lord the Exalted"
+   ],
+   "fr": "« Gloire à mon Seigneur, l'Immense »",
+   "en": "“Glory to my Lord the Exalted”",
+   "src": "Subḥāna Rabbiyal-`Aẓīm. [three times] Glory to my Lord the Exalted (three times in Arabic) Reference: Abu Dawud, Ibn Majah, An-Nasa'i, At-Tirmidhi, and Ahmad. See Al-Albani's Sahih At-Tirmidhi 1/83.",
+   "pos": 5822
+  },
+  {
+   "n": 23,
+   "file": "app.js",
+   "kind": "tr-fr",
+   "coll": "hisn",
+   "num": "41",
+   "ref": "Hisn al-Muslim 41",
+   "link": "https://sunnah.com/hisn:41",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "Glory is to my Lord, the Most High"
+   ],
+   "fr": "« Gloire à mon Seigneur, le Très-Haut »",
+   "en": "“Glory is to my Lord, the Most High”",
+   "src": "Subḥāna Rabbiya ‘l-a`lā. Glory is to my Lord, the Most High. (This is said three times in Arabic.) Reference: Abu Dawud, Ibn Majah, An-Nasa'i, At-Tirmidhi, and Ahmad. See also Al-Albani, Sahih At-Tirmidhi 1/83.",
+   "pos": 6237
+  },
+  {
+   "n": 24,
+   "file": "app.js",
+   "kind": "tr-fr",
+   "coll": "hisn",
+   "num": "48",
+   "ref": "Hisn al-Muslim 48",
+   "link": "https://sunnah.com/hisn:48",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "My Lord, forgive me"
+   ],
+   "fr": "« Seigneur, pardonne-moi »",
+   "en": "“My Lord, forgive me”",
+   "src": "Rabbi’ghfir lī, Rabbi’ghfir lī. Lord, forgive me. My Lord, forgive me. Reference: Abu Dawud 1/231. See also Al-Albani, Sahihibn Mdjah 1/148.",
+   "pos": 6384
+  },
+  {
+   "n": 26,
+   "file": "app.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "207",
+   "ref": "Hisn al-Muslim 207",
+   "link": "https://sunnah.com/hisn:207",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=3",
+   "pieces": [
+    "Allah is the Most Great."
+   ],
+   "fr": "Allah est le plus grand.",
+   "key": "fr",
+   "en": "Allah is the Most Great.",
+   "src": "Allāhu Akbar, Allāhu Akbar, Allāhu Akbar, Subḥāna ‘l-ladhi sakhkhara lanā hādhā wa mā kunnā lahu muqrinīn. Wa innā ilā Rabbinā lamunqalibūn. Allāhumma innā nas'aluka fī safarinā hādha ‘l-birra wat-taqwā, Wa mina ‘l-`amali mā tarḍā, Allāhumma hawwin `alaynā safaranā hādhā waṭwi `annā bu`dah, Allāhumma antas-sāḥibu fis-safar, wa ‘l-khalīfatu fil-ahl, Allāhumma innī a`ūdhu bika min wa`thā'is-safar, wa ka'ābati ‘l-manẓar, wa sū'il-munqalabi fil-māli wa ‘l-ahl. (Upon returning recite the same again adding): Ā’ibūna, tā'ibūna, `ābidūn, Li Rabbinā ḥāmidūn. Allah is the Most Great. Allah is the Most Great. Allah is the Most Great. Glory is to Him Who has provided this for us though we could never have had it by our efforts. Surely, unto our Lord we are returning. O Allah, we ask You on this our journey for goodness and piety, and for works that are pleasing to You. O Allah, lighten this journey for us and make its distance easy for us. O Allah, You are our Companion on the road and the One in Whose care we leave our family. O Allah, I seek refuge in You from this journey's hardships, and from the wicked sights in store and from finding our family and property in misfortune upon returning. (Upon returning recite the same again adding :) We return repentant to our Lord, worshipping our Lord, and praising our Lord. Reference: Muslim 2/978.",
+   "pos": 8060
+  },
+  {
+   "n": 28,
+   "file": "duas.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "96",
+   "ref": "Hisn al-Muslim 96",
+   "link": "https://sunnah.com/hisn:96",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "I seek the forgiveness of Allah and repent to Him."
+   ],
+   "fr": "Je demande pardon à Allah et je me repens à Lui.",
+   "key": "fr",
+   "en": "I seek the forgiveness of Allah and repent to Him.",
+   "src": "Astaghfirullāha wa atūbu ilayh. I seek the forgiveness of Allah and repent to Him. (Recite one hundred times in Arabic during the day.) Reference: Al-Bukhari, cf. Al-Asqalani, Fathul-Bari 11/101, Muslim 4/2075.",
+   "pos": 796
+  },
+  {
+   "n": 29,
+   "file": "duas.js",
+   "kind": "tr-fr",
+   "coll": "muslim",
+   "num": "2704 a",
+   "ref": "Sahih Muslim 2704a",
+   "link": "https://sunnah.com/muslim:2704a",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/muslim/books/48/hadiths?limit=100&page=1",
+   "pieces": [
+    "Should I not direct you to a treasure from amongst the treasures of Paradise?"
+   ],
+   "keep": "Lâ hawla wa lâ quwwata illâ billâh.",
+   "fr": "« Ne t'indiquerai-je pas un trésor parmi les trésors du Paradis ? Lâ hawla wa lâ quwwata illâ billâh. »",
+   "en": "“Should I not direct you to a treasure from amongst the treasures of Paradise? Lâ hawla wa lâ quwwata illâ billâh.”",
+   "src": "Abu Musa reported: We were along with Allah's Messenger (ﷺ) on a journey when the people began to pronounce \"Allahu Akbar\" in a loud voice. Thereupon Allah's Messenger (ﷺ) said: O people, show mercy to yourselves for you are not calling One who is deaf or absent. Verily, you are calling One who is All-Hearing (and) Near to you and is with you. Abu Musa said that he had been behind him (the Prophet) and reciting: \"There is neither might nor power but that of Allah.\" He (the Prophet), while addressing 'Abdullah b. Qais, said: Should I not direct you to a treasure from amongst the treasures of Paradise? I ('Abdullah b. Qais) said: Allah's Messenger, do it, of course. Thereupon he (the Prophet) said: Then recite: \"There is no might and no power but that of Allah.\"",
+   "pos": 1136
+  },
+  {
+   "n": 30,
+   "file": "duas.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "22",
+   "ref": "Hisn al-Muslim 22",
+   "link": "https://sunnah.com/hisn:22",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "There is no might and no power except by Allah."
+   ],
+   "fr": "Il n'y a de force ni de puissance qu'en Allah.",
+   "key": "fr",
+   "en": "There is no might and no power except by Allah.",
+   "src": "Repeat what the Mu'adh-dhin says, except for when he says: Hayya 'alas-Salāh (hasten to the prayer) and Hayya 'alal-Falāh (hasten to salvation). Here you should say: Lā ḥawla wa lā quwwata 'illā billāh. There is no might and no power except by Allah. Reference: Al-Bukhari 1/152, Muslim 1/288.",
+   "pos": 1531
+  },
+  {
+   "n": 32,
+   "file": "duas.js",
+   "kind": "tr-fr",
+   "coll": "tirmidhi",
+   "num": "3524",
+   "ref": "Jami` at-Tirmidhi 3524",
+   "link": "https://sunnah.com/tirmidhi:3524",
+   "grade": [
+    "Hasan"
+   ],
+   "api": "collections/tirmidhi/hadiths/3524",
+   "pieces": [
+    "O Living, O Self-Sustaining Sustainer"
+   ],
+   "trail": 1,
+   "fr": "Ô Vivant, ô Subsistant",
+   "en": "O Living, O Self-Sustaining Sustainer…",
+   "src": "Anas bin Malik said: “Whenever a matter would distress him, the Prophet (ﷺ) would say: ‘O Living, O Self-Sustaining Sustainer! In Your Mercy do I seek relief (Yā Ḥayyu yā Qayyūm, bi-raḥmatika astaghīth).’” And with this chain, that he said: “The Messenger of Allah (ﷺ) said: ‘Be constant with: “O Possessor of Majesty and Honor (Yā Dhal-Jalāli wal-Ikrām).’”",
+   "pos": 2671
+  },
+  {
+   "n": 33,
+   "file": "duas.js",
+   "kind": "tr-fr",
+   "coll": "hisn",
+   "num": "88",
+   "ref": "Hisn al-Muslim 88",
+   "link": "https://sunnah.com/hisn:88",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "set right all my affairs. Do not place me in charge of my soul even for the blinking of an eye (i.e. a moment)"
+   ],
+   "lead": 1,
+   "fr": "« améliore toute ma situation et ne me confie pas à moi-même le temps d'un clin d'œil »",
+   "en": "“…set right all my affairs. Do not place me in charge of my soul even for the blinking of an eye (i.e. a moment)”",
+   "src": "Yā Ḥayyu yā Qayyūmu biraḥmatika astaghīth aṣlih lī sha'nī kullah wa lā takilnī ilā nafsī ṭarfata `ayn. O Ever-Living One, O Eternal One, by Your mercy I call on You to set right all my affairs. Do not place me in charge of my soul even for the blinking of an eye (i.e. a moment). Reference: Its chain of transmission is sound (Sahih), Al-Hakim 1/545, see Albani, Sahihut-Targhib wat-Tarhib, 1/273.",
+   "pos": 3197
+  },
+  {
+   "n": 34,
+   "file": "duas.js",
+   "kind": "@fr",
+   "coll": "tirmidhi",
+   "num": "3524",
+   "ref": "Jami` at-Tirmidhi 3524",
+   "link": "https://sunnah.com/tirmidhi:3524",
+   "grade": [
+    "Hasan"
+   ],
+   "api": "collections/tirmidhi/hadiths/3524",
+   "pieces": [
+    "O Living, O Self-Sustaining Sustainer! In Your Mercy do I seek relief"
+   ],
+   "fr": "Ô Vivant, ô Subsistant, par Ta miséricorde j'implore secours.",
+   "key": "fr",
+   "en": "O Living, O Self-Sustaining Sustainer! In Your Mercy do I seek relief",
+   "src": "Anas bin Malik said: “Whenever a matter would distress him, the Prophet (ﷺ) would say: ‘O Living, O Self-Sustaining Sustainer! In Your Mercy do I seek relief (Yā Ḥayyu yā Qayyūm, bi-raḥmatika astaghīth).’” And with this chain, that he said: “The Messenger of Allah (ﷺ) said: ‘Be constant with: “O Possessor of Majesty and Honor (Yā Dhal-Jalāli wal-Ikrām).’”",
+   "pos": 3332
+  },
+  {
+   "n": 36,
+   "file": "duas.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "123",
+   "ref": "Hisn al-Muslim 123",
+   "link": "https://sunnah.com/hisn:123",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=2",
+   "pieces": [
+    "O Allah, I hope for Your mercy. Do not leave me to myself even for the blinking of an eye (i.e. a moment). Correct all of my affairs for me. There is none worthy of worship but You."
+   ],
+   "fr": "Ô Allah, c'est Ta miséricorde que j'espère : ne me confie pas à moi-même le temps d'un clignement d'œil. Améliore toute ma situation. Il n'y a de divinité que Toi.",
+   "key": "fr",
+   "en": "O Allah, I hope for Your mercy. Do not leave me to myself even for the blinking of an eye (i.e. a moment). Correct all of my affairs for me. There is none worthy of worship but You.",
+   "src": "Allāhumma raḥmataka arjū falā takilnī ilā nafsī ṭarfata `ayn, wa aṣliḥ lī sha'nī kullah, lā ilāha illā ant. O Allah, I hope for Your mercy. Do not leave me to myself even for the blinking of an eye (i.e. a moment). Correct all of my affairs for me. There is none worthy of worship but You. Reference: Abu Dawud 4/324, Ahmad 5/42. Al-Albani graded it as good in Sahih Abu Dawud 3/959.",
+   "pos": 4644
+  },
+  {
+   "n": 38,
+   "file": "duas.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "136",
+   "ref": "Hisn al-Muslim 136",
+   "link": "https://sunnah.com/hisn:136",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=2",
+   "pieces": [
+    "O Allah, suffice me with what You have allowed instead of what You have forbidden, and make me independent of all others besides You."
+   ],
+   "fr": "Ô Allah, suffis-moi par ce que Tu as rendu licite face à l'illicite, et enrichis-moi par Ta grâce au point de me passer de tout autre que Toi.",
+   "key": "fr",
+   "en": "O Allah, suffice me with what You have allowed instead of what You have forbidden, and make me independent of all others besides You.",
+   "src": "Allāhummak-finī biḥalālika `an ḥarāmik, wa 'aghninī bi faḍlika `amman siwāk. O Allah, suffice me with what You have allowed instead of what You have forbidden, and make me independent of all others besides You. Reference: At-Tirmidhi 5/560. See also Al-Albani, Sahih At-Tirmidhi 3/180.",
+   "pos": 6427
+  },
+  {
+   "n": 39,
+   "file": "duas.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "95",
+   "ref": "Hisn al-Muslim 95",
+   "link": "https://sunnah.com/hisn:95",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "O Allah, I ask You for knowledge that is of benefit, a good provision, and deeds that will be accepted."
+   ],
+   "fr": "Ô Allah, je Te demande une science utile, une subsistance pure et licite, et une œuvre agréée.",
+   "key": "fr",
+   "en": "O Allah, I ask You for knowledge that is of benefit, a good provision, and deeds that will be accepted.",
+   "src": "Allāhumma innī as'aluka `ilman nāfi`a, wa rizqan ṭayyiba, wa `amalan mutaqabbala. O Allah, I ask You for knowledge that is of benefit, a good provision, and deeds that will be accepted. (Recite in Arabic upon rising in the morning.) Reference: Ibn As-Sunni, no. 54, Ibn Majah no. 925. Its chain of transmission is good (Hasan), Ibn Al-Qayyim 2/375.",
+   "pos": 6897
+  },
+  {
+   "n": 40,
+   "file": "duas.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "121",
+   "ref": "Hisn al-Muslim 121",
+   "link": "https://sunnah.com/hisn:121",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=2",
+   "pieces": [
+    "O Allah, I seek refuge in you from grief and sadness, from weakness and from laziness, from miserliness and from cowardice, from being overcome by debt and overpowered by men (i.e. others)."
+   ],
+   "fr": "Ô Allah, je cherche refuge en Toi contre le souci et la tristesse, contre l'incapacité et la paresse, contre l'avarice et la lâcheté, et contre le poids de la dette et la domination des hommes.",
+   "key": "fr",
+   "en": "O Allah, I seek refuge in you from grief and sadness, from weakness and from laziness, from miserliness and from cowardice, from being overcome by debt and overpowered by men (i.e. others).",
+   "src": "Allāhumma 'innī 'a`ūdhu bika mina ‘l-ḥammi wa ‘l-ḥuzn, wa ‘l-`ajzi wa ‘l-kasal, wa ‘l-bukhli wa ‘l-jubn, wa ḍala`id-dayn, wa ghalabatir-rijāl. O Allah, I seek refuge in you from grief and sadness, from weakness and from laziness, from miserliness and from cowardice, from being overcome by debt and overpowered by men (i.e. others). Reference: Al-Bukhari 7/158. See also Al-Asqalani, Fathul-Bari 11/173.",
+   "pos": 7411
+  },
+  {
+   "n": 43,
+   "file": "duas.js",
+   "kind": "@fr",
+   "coll": "muslim",
+   "num": "2186",
+   "ref": "Sahih Muslim 2186",
+   "link": "https://sunnah.com/muslim:2186",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/muslim/hadiths/2186",
+   "pieces": [
+    "In the name of Allah I exorcise you from everything and safeguard you from every evil that may harm you and from the eye of a jealous one. Allah would cure you and I invoke the name of Allah for you."
+   ],
+   "fr": "Au nom d'Allah je fais sur toi la roqya, contre tout ce qui te nuit, contre le mal de toute âme ou de tout œil envieux. Qu'Allah te guérisse. Au nom d'Allah je fais sur toi la roqya.",
+   "key": "fr",
+   "en": "In the name of Allah I exorcise you from everything and safeguard you from every evil that may harm you and from the eye of a jealous one. Allah would cure you and I invoke the name of Allah for you.",
+   "src": "Abu Sa'id reported that Gabriel came to Allah's Messenger (ﷺ) and said: Muhammad, have you fallen ill? Thereupon he said: Yes. He (Gabriel) said: \"In the name of Allah I exorcise you from everything and safeguard you from every evil that may harm you and from the eye of a jealous one. Allah would cure you and I invoke the name of Allah for you.\"",
+   "pos": 8934
+  },
+  {
+   "n": 44,
+   "file": "duas.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "1",
+   "ref": "Hisn al-Muslim 1",
+   "link": "https://sunnah.com/hisn:1",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "Praise is to Allah Who gives us life after He has caused us to die and to Him is the return."
+   ],
+   "fr": "Louange à Allah qui nous a rendu la vie après nous avoir fait mourir, et c'est vers Lui que se fera le retour.",
+   "key": "fr",
+   "en": "Praise is to Allah Who gives us life after He has caused us to die and to Him is the return.",
+   "src": "Alḥamdu lillāhil-ladhī 'aḥyānā ba`da mā 'amātanā wa 'ilayhin-nushūr. Praise is to Allah Who gives us life after He has caused us to die and to Him is the return. Reference: Al-Bukhari, cf. Al-Asqalani, Fathul-Bari 11/113; Muslim 4/2083",
+   "pos": 9264
+  },
+  {
+   "n": 45,
+   "file": "duas.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "105",
+   "ref": "Hisn al-Muslim 105",
+   "link": "https://sunnah.com/hisn:105",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=2",
+   "pieces": [
+    "In Your Name, O Allah, I die and I live."
+   ],
+   "fr": "C'est en Ton Nom, ô Allah, que je meurs et que je vis.",
+   "key": "fr",
+   "en": "In Your Name, O Allah, I die and I live.",
+   "src": "Bismika Allāhumma amūtu wa aḥyā. In Your Name, O Allah, I die and I live. Reference: Here, dying and living are metaphors for sleep and wakefulness. This explains why the normal order of these words has been reversed in this Hadith. In other contexts the living is mentioned before dying. See Qur'an Al-Baqarah 2:258, Aal-'Imrdn 3:156, Al-A'raf 7:158 among many other examples, (trans.). See also Al-Asqalani, Fathul-Bari 11/113, Muslim 4/ 2083.",
+   "pos": 9569
+  },
+  {
+   "n": 46,
+   "file": "duas.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "16",
+   "ref": "Hisn al-Muslim 16",
+   "link": "https://sunnah.com/hisn:16",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "In the Name of Allah, I have placed my trust in Allah, there is no might and no power except by Allah."
+   ],
+   "fr": "Au nom d'Allah, je place ma confiance en Allah ; il n'y a de force ni de puissance qu'en Allah.",
+   "key": "fr",
+   "en": "In the Name of Allah, I have placed my trust in Allah, there is no might and no power except by Allah.",
+   "src": "Bismillāhi, tawakkaltu `alallāhi, wa lā ḥawla wa lā quwwata illā billāh. In the Name of Allah, I have placed my trust in Allah, there is no might and no power except by Allah. Reference: Abu Dawud 4/325, At-Tirmidhi 5/490. See also Al-Albani, Sahih At-Tirmidhi 3/151",
+   "pos": 9890
+  },
+  {
+   "n": 47,
+   "file": "duas.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "178",
+   "ref": "Hisn al-Muslim 178",
+   "link": "https://sunnah.com/hisn:178",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=2",
+   "pieces": [
+    "With the Name of Allah. And if you forget then, when you remember, say: With the Name of Allah, in the beginning, and in the end."
+   ],
+   "fr": "Au nom d'Allah. (Et si on oublie au début : « Au nom d'Allah, pour son début et sa fin. »)",
+   "key": "fr",
+   "en": "With the Name of Allah. And if you forget then, when you remember, say: With the Name of Allah, in the beginning, and in the end.",
+   "src": "When anyone of you begins eating, say: Bismillāh. And if you forget then when you remember, say: Bismillāhi fī awwalihi wa ākhirih. When anyone of you begins eating, say: With the Name of Allah. And if you forget then, when you remember, say: With the Name of Allah, in the beginning, and in the end. Reference: Abu Dawud 3/347, At-Tirmidhi 4/288. See Al- Albani's Sahih At-Tirmidhi 2/167.",
+   "pos": 10248
+  },
+  {
+   "n": 48,
+   "file": "duas.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "180",
+   "ref": "Hisn al-Muslim 180",
+   "link": "https://sunnah.com/hisn:180",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=2",
+   "pieces": [
+    "Praise is to Allah Who has given me this food, and sustained me with it though I was unable to do it and powerless."
+   ],
+   "fr": "Louange à Allah qui m'a nourri de ceci et me l'a accordé sans force ni puissance de ma part.",
+   "key": "fr",
+   "en": "Praise is to Allah Who has given me this food, and sustained me with it though I was unable to do it and powerless.",
+   "src": "Alhamdu lillāhi ‘l-ladhī aṭ`amanī hādhā, wa razaqanīhi min ghayri ḥawlin minnī wa lā quwwah. Praise is to Allah Who has given me this food, and sustained me with it though I was unable to do it and powerless. Reference: At-Tirmidhi, Abu Dawud, and Ibn Majah. See also Al-Albani, Sahih At-Tirmidhi 3/159.",
+   "pos": 10529
+  },
+  {
+   "n": 49,
+   "file": "duas.js",
+   "kind": "tr-fr",
+   "coll": "abudawud",
+   "num": "1522",
+   "ref": "Sunan Abi Dawud 1522",
+   "link": "https://sunnah.com/abudawud:1522",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/abudawud/hadiths/1522",
+   "pieces": [
+    "By Allah, I love you, Mu'adh."
+   ],
+   "fr": "« Ô Muʿâdh, par Allah je t'aime. »",
+   "en": "“By Allah, I love you, Mu'adh.”",
+   "src": "Mu'adh b. Jabal reported that the Messenger of Allah (ﷺ) caught his hand and said: By Allah, I love you, Mu'adh. I give some instruction to you. Never leave to recite this supplication after every (prescribed) prayer: \"O Allah, help me in remembering You, in giving You thanks, and worshipping You well.\" Mu'adh willed this supplication to the narrator al-Sunabihi and al-Sunabihi to 'Abu Abd al-Rahman.",
+   "pos": 10876
+  },
+  {
+   "n": 50,
+   "file": "duas.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "59",
+   "ref": "Hisn al-Muslim 59",
+   "link": "https://sunnah.com/hisn:59",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "O Allah, help me to remember You, to give You thanks, and to perform Your worship in the best manner."
+   ],
+   "fr": "Ô Allah, aide-moi à T'évoquer, à Te remercier et à T'adorer de la meilleure manière.",
+   "key": "fr",
+   "en": "O Allah, help me to remember You, to give You thanks, and to perform Your worship in the best manner.",
+   "src": "Allāhumma ‘a`innī `alā dhikrika, wa shukrika, wa ḥusni `ibādatik. O Allah, help me to remember You, to give You thanks, and to perform Your worship in the best manner. Reference: Abu Dawud 2/86, An-Nasa'i 3/53. See also Al-Albani Sahih Abu Dawud 1 /284.",
+   "pos": 11274
+  },
+  {
+   "n": 51,
+   "file": "duas.js",
+   "kind": "@fr",
+   "coll": "abudawud",
+   "num": "5067",
+   "ref": "Sunan Abi Dawud 5067",
+   "link": "https://sunnah.com/abudawud:5067",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/abudawud/hadiths/5067",
+   "pieces": [
+    "O Allah, Creator of the heavens and the earth, Who knowest the unseen and the seen, Lord and Possessor of everything. I testify that there is no god but Thee; I seek refuge in Thee from the evil within myself, from the evil of the devil, and his (incitement to) attributing partners (to Allah)."
+   ],
+   "fr": "Ô Allah, Créateur des cieux et de la terre, Connaisseur de l'invisible et du visible, Seigneur et Souverain de toute chose : j'atteste qu'il n'y a de divinité que Toi. Je cherche refuge auprès de Toi contre le mal de mon âme, et contre le mal du Shaytan et de ce à quoi il appelle.",
+   "key": "fr",
+   "en": "O Allah, Creator of the heavens and the earth, Who knowest the unseen and the seen, Lord and Possessor of everything. I testify that there is no god but Thee; I seek refuge in Thee from the evil within myself, from the evil of the devil, and his (incitement to) attributing partners (to Allah).",
+   "src": "Narrated AbuHurayrah: AbuBakr as-Siddiq said: Messenger of Allah! command me something to say in the morning and in the evening. He said: Say \"O Allah, Creator of the heavens and the earth, Who knowest the unseen and the seen, Lord and Possessor of everything. I testify that there is no god but Thee; I seek refuge in Thee from the evil within myself, from the evil of the devil, and his (incitement to) attributing partners (to Allah).\" He said: Say this in the morning.",
+   "pos": 12012
+  },
+  {
+   "n": 52,
+   "file": "duas.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "6306",
+   "ref": "Sahih al-Bukhari 6306",
+   "link": "https://sunnah.com/bukhari:6306",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/6306",
+   "pieces": [
+    "The most superior way of asking for forgiveness from Allah"
+   ],
+   "trail": 1,
+   "fr": "« Le maître des demandes de pardon. »",
+   "en": "“The most superior way of asking for forgiveness from Allah…”",
+   "src": "Narrated Shaddad bin Aus: The Prophet (ﷺ) said \"The most superior way of asking for forgiveness from Allah is: O Allah, You are my Lord, there is none worthy of worship except You. You have created me, and I am Your servant, and I am faithful to Your covenant and promise as much as I can. I seek refuge in You from the evil of what I have done. I acknowledge Your blessings upon me, and I admit my sins. So forgive me, for none forgives sins except You. (Allahumma anta Rabbi la ilaha illa anta, Khalaqtani wa ana `Abduka, wa ana `ala `ahdika wa wa`dika mastata`tu, A`udhu bika min Sharri ma sana`tu, abu'u Laka bini`matika `alaiya, wa abu'u laka bidhanbi faghfir lee fa innahu la yaghfiru adhdhunuba illa anta) \" The Prophet (ﷺ) added. \"If somebody recites it during the day with firm faith in it, and dies on the same day before the evening, he will be from the people of Paradise; and if somebody recites it at night with firm faith in it, and dies before the morning, he will be from the people of Paradise.\"",
+   "pos": 12319
+  },
+  {
+   "n": 53,
+   "file": "duas.js",
+   "kind": "@fr",
+   "coll": "bukhari",
+   "num": "6306",
+   "ref": "Sahih al-Bukhari 6306",
+   "link": "https://sunnah.com/bukhari:6306",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/6306",
+   "pieces": [
+    "O Allah, You are my Lord, there is none worthy of worship except You. You have created me, and I am Your servant, and I am faithful to Your covenant and promise as much as I can. I seek refuge in You from the evil of what I have done. I acknowledge Your blessings upon me, and I admit my sins. So forgive me, for none forgives sins except You."
+   ],
+   "fr": "Ô Allah, Tu es mon Seigneur, nulle divinité sauf Toi. Tu m'as créé et je suis Ton serviteur ; je tiens Ton engagement et Ta promesse autant que je peux. Je cherche refuge en Toi contre le mal que j'ai fait. Je reconnais Tes bienfaits sur moi et je reconnais mon péché : pardonne-moi, car nul ne pardonne les péchés à part Toi.",
+   "key": "fr",
+   "en": "O Allah, You are my Lord, there is none worthy of worship except You. You have created me, and I am Your servant, and I am faithful to Your covenant and promise as much as I can. I seek refuge in You from the evil of what I have done. I acknowledge Your blessings upon me, and I admit my sins. So forgive me, for none forgives sins except You.",
+   "src": "Narrated Shaddad bin Aus: The Prophet (ﷺ) said \"The most superior way of asking for forgiveness from Allah is: O Allah, You are my Lord, there is none worthy of worship except You. You have created me, and I am Your servant, and I am faithful to Your covenant and promise as much as I can. I seek refuge in You from the evil of what I have done. I acknowledge Your blessings upon me, and I admit my sins. So forgive me, for none forgives sins except You. (Allahumma anta Rabbi la ilaha illa anta, Khalaqtani wa ana `Abduka, wa ana `ala `ahdika wa wa`dika mastata`tu, A`udhu bika min Sharri ma sana`tu, abu'u Laka bini`matika `alaiya, wa abu'u laka bidhanbi faghfir lee fa innahu la yaghfiru adhdhunuba illa anta) \" The Prophet (ﷺ) added. \"If somebody recites it during the day with firm faith in it, and dies on the same day before the evening, he will be from the people of Paradise; and if somebody recites it at night with firm faith in it, and dies before the morning, he will be from the people of Paradise.\"",
+   "pos": 12574
+  },
+  {
+   "n": 55,
+   "file": "duas.js",
+   "kind": "@fr",
+   "coll": "abudawud",
+   "num": "969",
+   "ref": "Sunan Abi Dawud 969",
+   "link": "https://sunnah.com/abudawud:969",
+   "grade": [],
+   "api": "collections/abudawud/hadiths/969",
+   "pieces": [
+    "O Allah, join our hearts, mend our social relationship, guide us to the path of peace"
+   ],
+   "trail": 1,
+   "fr": "Ô Allah, unis nos cœurs, répare ce qui est entre nous, et guide-nous vers les voies de la paix.",
+   "key": "fr",
+   "en": "O Allah, join our hearts, mend our social relationship, guide us to the path of peace…",
+   "src": "Narrated Abdullah ibn Mas'ud: We did not know what we should say when we sat during prayer. The Messenger of Allah (ﷺ) was taught (by Allah). He then narrated the tradition to the same effect. Sharik reported from Jami', from AbuWa'il on the authority of Abdullah ibn Mas'ud something similar. He said: He used to teach us also some other words, but he did not teach them as he taught us the tashahhud: O Allah, join our hearts, mend our social relationship, guide us to the path of peace, bring us from darkness to light, save us from obscenities, outward or inward, and bless our ears, our eyes, our hearts, our wives, our children, and relent toward us; Thou art the Relenting, the Merciful. And make us grateful for Thy blessing and make us praise it while accepting it and give it to us in full.",
+   "pos": 13841
+  },
+  {
+   "n": 56,
+   "file": "duas.js",
+   "kind": "@fr",
+   "coll": "tirmidhi",
+   "num": "3434",
+   "ref": "Jami` at-Tirmidhi 3434",
+   "link": "https://sunnah.com/tirmidhi:3434",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/tirmidhi/hadiths/3434",
+   "pieces": [
+    "O my Lord, forgive me, and accept my repentance. Verily, You are the Oft-Returning, the Most Forgiving"
+   ],
+   "fr": "Seigneur, pardonne-moi et accepte mon repentir : c'est Toi, certes, Celui qui accueille le repentir, le Pardonneur.",
+   "key": "fr",
+   "en": "O my Lord, forgive me, and accept my repentance. Verily, You are the Oft-Returning, the Most Forgiving",
+   "src": "Ibn Umar said: “In one sitting of the Messenger of Allah (ﷺ), one could count that he said a hundred time, before he would get up: ‘O my Lord, forgive me, and accept my repentance. Verily, You are the Oft-Returning, the Most Forgiving (Rabbighfirlī watub `alayya innaka antat-Tawwābul-Ghafūr).’”",
+   "pos": 14879
+  },
+  {
+   "n": 57,
+   "file": "duas.js",
+   "kind": "@fr",
+   "coll": "bukhari",
+   "num": "5743",
+   "ref": "Sahih al-Bukhari 5743",
+   "link": "https://sunnah.com/bukhari:5743",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/books/76/hadiths?limit=100&page=1",
+   "pieces": [
+    "O Allah, the Lord of the people! Remove the trouble and heal the patient, for You are the Healer. No healing is of any avail but Yours; healing that will leave behind no ailment."
+   ],
+   "fr": "Ô Allah, Seigneur des hommes, fais disparaître le mal. Guéris-le, c'est Toi le Guérisseur. Il n'y a de guérison que la Tienne, une guérison qui ne laisse aucune maladie.",
+   "key": "fr",
+   "en": "O Allah, the Lord of the people! Remove the trouble and heal the patient, for You are the Healer. No healing is of any avail but Yours; healing that will leave behind no ailment.",
+   "src": "Narrated `Aisha: The Prophet (ﷺ) used to treat some of his wives by passing his right hand over the place of ailment and used to say, \"O Allah, the Lord of the people! Remove the trouble and heal the patient, for You are the Healer. No healing is of any avail but Yours; healing that will leave behind no ailment.\"",
+   "pos": 16743
+  },
+  {
+   "n": 59,
+   "file": "duas.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "20",
+   "ref": "Hisn al-Muslim 20",
+   "link": "https://sunnah.com/hisn:20",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "In the Name of Allah, and blessings and peace be upon the Messenger of Allah. O Allah, open before me the doors of Your mercy."
+   ],
+   "fr": "Au nom d'Allah, que la prière et le salut soient sur le Messager d'Allah. Ô Allah, ouvre-moi les portes de Ta miséricorde.",
+   "key": "fr",
+   "en": "In the Name of Allah, and blessings and peace be upon the Messenger of Allah. O Allah, open before me the doors of Your mercy.",
+   "src": "'A`ūdhu billāhi l-`aẓīm, wa bi-wajhihil-karīm, wa sultānihil-qadīm, min ash-shaytānir-rajīm. [Bismillāhi, wassalātu wassalāmu `alā rasūlillāhi.] Allāhummaftaḥ lī 'abwāba raḥmatik. I seek refuge in Almighty Allah, By His Noble Face, By His primordial power, From Satan the outcast. [In the Name of Allah, and blessings and peace be upon the Messenger of Allah. O Allah, open before me the doors of Your mercy. Reference: 1. Abu Dawud and Al-Albani, Sahihul-Jdmi' As-Saghir (Hadithno. 4591). 2. Ibn As-Sunni (Hadith no. 88), graded good by Al-Albani. 3. Abu Dawud 1/126, see also Al-Albani, Sahihul-Jami'As-Saghir 1/528. 4. Muslim 1/494. There is also a report in Sunan Ibn Majah on the authority of Fatimah (RA), : \"O Allah, forgive me my sins and open for me the doors of Your mercy.\" It was graded authentic by Al-Albani due to supporting Ahadith. See Sahih Ibn Majah 1/128-9.",
+   "pos": 17705
+  },
+  {
+   "n": 60,
+   "file": "duas.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "21",
+   "ref": "Hisn al-Muslim 21",
+   "link": "https://sunnah.com/hisn:21",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "In the Name of Allah, and peace and blessings be upon the Messenger of Allah. O Allah, I ask for Your favor, O Allah, protect me from Satan the outcast."
+   ],
+   "fr": "Au nom d'Allah, que la prière et le salut soient sur le Messager d'Allah. Ô Allah, je Te demande de Ta grâce. Ô Allah, préserve-moi de Satan le banni.",
+   "key": "fr",
+   "en": "In the Name of Allah, and peace and blessings be upon the Messenger of Allah. O Allah, I ask for Your favor, O Allah, protect me from Satan the outcast.",
+   "src": "Bismillāhi waṣṣalātu wassalāmu 'alā Rasūlillāhi, Allāhumma 'innī 'as'aluka min faḍlika, Allāhumma`ṣimnī min ash-shaytānir-rajīm. In the Name of Allah, and peace and blessings be upon the Messenger of Allah. O Allah, I ask for Your favor, O Allah, protect me from Satan the outcast. Reference: ibid.",
+   "pos": 18027
+  },
+  {
+   "n": 61,
+   "file": "duas.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "206",
+   "ref": "Hisn al-Muslim 206",
+   "link": "https://sunnah.com/hisn:206",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=3",
+   "pieces": [
+    "With the Name of Allah. Praise is to Allah. Glory is to Him Who has provided this for us though we could never have had it by our efforts. Surely, unto our Lord, we are returning."
+   ],
+   "trail": 1,
+   "fr": "Au nom d'Allah, louange à Allah. Gloire à Celui qui a mis ceci à notre service alors que nous n'en étions pas capables ; et c'est vers notre Seigneur que nous retournerons.",
+   "key": "fr",
+   "en": "With the Name of Allah. Praise is to Allah. Glory is to Him Who has provided this for us though we could never have had it by our efforts. Surely, unto our Lord, we are returning.…",
+   "src": "Bismillāh, walḥamdulillāh. Subḥāna ‘lladhī sakhkhara lanā hādhā wa mā kunnā lahu muqrinīn. Wa innā ilā Rabbinā lamunqalibūn. Alḥamdulillāh, alḥamdulillāh, alḥamdulillāh, Allāhu Akbar, Allāhu Akbar, Allāhu Akbar, Subḥānaka ‘llāhumma innī ẓalamtu nafsī, faghfir lī, fa innahu lā yaghfirudh-dhunūba illā ant. With the Name of Allah. Praise is to Allah. Glory is to Him Who has provided this for us though we could never have had it by our efforts. Surely, unto our Lord, we are returning. Praise is to Allah. Praise is to Allah. Praise is to Allah. Allah is the Most Great. Allah is the Most Great. Allah is the Most Great. Glory is to You. O Allah, I have wronged my own soul. Forgive me, for surely none forgives sins but You. Reference: Abu Dawud 3/34, At-Tirmidhi 5/501. See also Al-Albani, Sahih At-Tirmidhi3/156.",
+   "pos": 18368
+  },
+  {
+   "n": 62,
+   "file": "duas.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "207",
+   "ref": "Hisn al-Muslim 207",
+   "link": "https://sunnah.com/hisn:207",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=3",
+   "pieces": [
+    "Allah is the Most Great. Allah is the Most Great. Allah is the Most Great. Glory is to Him Who has provided this for us though we could never have had it by our efforts. Surely, unto our Lord we are returning. O Allah, we ask You on this our journey for goodness and piety, and for works that are pleasing to You. O Allah, lighten this journey for us and make its distance easy for us. O Allah, You are our Companion on the road and the One in Whose care we leave our family. O Allah, I seek refuge in You from this journey's hardships, and from the wicked sights in store and from finding our family and property in misfortune upon returning."
+   ],
+   "fr": "Allah est le plus grand (3 fois). Gloire à Celui qui a mis ceci à notre service alors que nous n'en étions pas capables ; et c'est vers notre Seigneur que nous retournerons. Ô Allah, nous Te demandons dans ce voyage la bonté et la piété, et des œuvres qui Te plaisent. Ô Allah, facilite-nous ce voyage et raccourcis-en pour nous la distance. Ô Allah, Tu es le Compagnon du voyage et Celui qui veille sur la famille. Ô Allah, je cherche refuge auprès de Toi contre les fatigues du voyage, contre tout spectacle affligeant, et contre un mauvais retour dans les biens et la famille.",
+   "key": "fr",
+   "en": "Allah is the Most Great. Allah is the Most Great. Allah is the Most Great. Glory is to Him Who has provided this for us though we could never have had it by our efforts. Surely, unto our Lord we are returning. O Allah, we ask You on this our journey for goodness and piety, and for works that are pleasing to You. O Allah, lighten this journey for us and make its distance easy for us. O Allah, You are our Companion on the road and the One in Whose care we leave our family. O Allah, I seek refuge in You from this journey's hardships, and from the wicked sights in store and from finding our family and property in misfortune upon returning.",
+   "src": "Allāhu Akbar, Allāhu Akbar, Allāhu Akbar, Subḥāna ‘l-ladhi sakhkhara lanā hādhā wa mā kunnā lahu muqrinīn. Wa innā ilā Rabbinā lamunqalibūn. Allāhumma innā nas'aluka fī safarinā hādha ‘l-birra wat-taqwā, Wa mina ‘l-`amali mā tarḍā, Allāhumma hawwin `alaynā safaranā hādhā waṭwi `annā bu`dah, Allāhumma antas-sāḥibu fis-safar, wa ‘l-khalīfatu fil-ahl, Allāhumma innī a`ūdhu bika min wa`thā'is-safar, wa ka'ābati ‘l-manẓar, wa sū'il-munqalabi fil-māli wa ‘l-ahl. (Upon returning recite the same again adding): Ā’ibūna, tā'ibūna, `ābidūn, Li Rabbinā ḥāmidūn. Allah is the Most Great. Allah is the Most Great. Allah is the Most Great. Glory is to Him Who has provided this for us though we could never have had it by our efforts. Surely, unto our Lord we are returning. O Allah, we ask You on this our journey for goodness and piety, and for works that are pleasing to You. O Allah, lighten this journey for us and make its distance easy for us. O Allah, You are our Companion on the road and the One in Whose care we leave our family. O Allah, I seek refuge in You from this journey's hardships, and from the wicked sights in store and from finding our family and property in misfortune upon returning. (Upon returning recite the same again adding :) We return repentant to our Lord, worshipping our Lord, and praising our Lord. Reference: Muslim 2/978.",
+   "pos": 18897
+  },
+  {
+   "n": 63,
+   "file": "duas.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "74",
+   "ref": "Hisn al-Muslim 74",
+   "link": "https://sunnah.com/hisn:74",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "O Allah, I seek the counsel of Your Knowledge, and I seek the help of Your Omnipotence, and I beseech You for Your Magnificent Grace. Surely, You are Capable and I am not. You know and I know not, and You are the Knower of the unseen. O Allah, if You know that this matter [then mention the thing to be decided] is good for me in my religion and in my life and for my welfare in the life to come,",
+    "then ordain it for me and make it easy for me, then bless me in it. And if You know that this matter is bad for me",
+    "then distance it from me, and distance me from it, and ordain for me what is good wherever it may be, and help me to be content with it."
+   ],
+   "fr": "Ô Allah, je Te demande de choisir pour moi par Ta science, et de me donner la force par Ta puissance, et je Te demande de Ta grâce immense. Car Tu peux et je ne peux pas, Tu sais et je ne sais pas, et Tu es le grand Connaisseur de l'invisible. Ô Allah, si Tu sais que cette affaire (la nommer) est un bien pour moi dans ma religion, ma vie et l'issue de mes affaires, alors décrète-la pour moi, facilite-la moi et bénis-la moi. Et si Tu sais qu'elle est un mal pour moi…, alors détourne-la de moi et détourne-moi d'elle, et décrète pour moi le bien où qu'il soit, puis fais que j'en sois satisfait.",
+   "key": "fr",
+   "en": "O Allah, I seek the counsel of Your Knowledge, and I seek the help of Your Omnipotence, and I beseech You for Your Magnificent Grace. Surely, You are Capable and I am not. You know and I know not, and You are the Knower of the unseen. O Allah, if You know that this matter [then mention the thing to be decided] is good for me in my religion and in my life and for my welfare in the life to come, … then ordain it for me and make it easy for me, then bless me in it. And if You know that this matter is bad for me … then distance it from me, and distance me from it, and ordain for me what is good wherever it may be, and help me to be content with it.",
+   "src": "Jabir bin Abdullah (RA) said: The Prophet (ﷺ) used to teach us to seek Allah's Counsel in all matters, as he used to teach us a Surah from the Qur'an. He would say: When anyone of you has an important matter to decide, let him pray two Rak'ahs other than the obligatory prayer, and then say: Allāhumma innī astakhīruka bi `ilmik, wa astaqdiruka biqudratik, wa as'aluka min faḍlika ‘l-`Aẓīm, fa'innaka taqdiru wa lā aqdir, wa ta`lamu wa lā a`lam, wa anta `allāmu ‘l-ghuyūb, Allāhumma in kunta ta`lamu anna hādha ‘l-amra - [then mention the thing to be decided] Khayrun lī fī dīnī wa ma`āshī wa `āqibati amrī - [or say] `ājilihi wa ājilih - faqdurhu lī wa yassirhu lī thumma bārik lī fīh, wa in kunta ta`lamu anna hādha ‘l-amra sharrun lī fī dīnī wa ma`āshī wa `āqibati 'amrī - [or say] `ājilihi wa 'ājilihi - faṣrifhu `annī waṣrifnī `anh, waqdur liya ‘l-khayra ḥaythu kān, thumma arḍinī bih. \"O Allah, I seek the counsel of Your Knowledge, and I seek the help of Your Omnipotence, and I beseech You for Your Magnificent Grace. Surely, You are Capable and I am not. You know and I know not, and You are the Knower of the unseen. O Allah, if You know that this matter [then mention the thing to be decided] is good for me in my religion and in my life and for my welfare in the life to come, - [or say: in this life and the afterlife] - then ordain it for me and make it easy for me, then bless me in it. And if You know that this matter is bad for me in my religion and in my life and for my welfare in the life to come, - [or say: in this life and the afterlife] - then distance it from me, and distance me from it, and ordain for me what is good wherever it may be, and help me to be content with it.\" Whoever seeks the counsel of the Creator will not regret it and whoever seeks the advice of the believers will feel confident about his decisions, for Allah has said in the Qur'an: \"And consult them in the affair. Then when you have taken a decision, put your trust in Allah.\" Reference: Al-Bukhari 7/162. and Aal-'Imran 3:159.",
+   "pos": 19610
+  },
+  {
+   "n": 64,
+   "file": "duas.js",
+   "kind": "@fr",
+   "coll": "tirmidhi",
+   "num": "2140",
+   "ref": "Jami` at-Tirmidhi 2140",
+   "link": "https://sunnah.com/tirmidhi:2140",
+   "grade": [],
+   "api": "collections/tirmidhi/hadiths/2140",
+   "pieces": [
+    "O Changer of the Hearts! Strengthen my heart upon Your Religion."
+   ],
+   "fr": "Ô Toi qui retournes les cœurs, affermis mon cœur sur Ta religion.",
+   "key": "fr",
+   "en": "O Changer of the Hearts! Strengthen my heart upon Your Religion.",
+   "src": "'Anas narrated: \"The Messenger of Allah (s.a.w) would often say: Ya Muqallibal-qulub, thabbit qalbi 'ala dinik('O Changer of the Hearts! Strengthen my heart upon Your Religion.)' So I said: 'O Prophet of Allah! We believe in you and what you have come with, but do you fear for us?' He said: 'Yes. Indeed the hearts are between two Fingers of Allah's Fingers, He changes them as He wills.'\"",
+   "pos": 19993
+  },
+  {
+   "n": 65,
+   "file": "duas.js",
+   "kind": "tr-fr",
+   "coll": "muslim",
+   "num": "408",
+   "ref": "Sahih Muslim 408",
+   "link": "https://sunnah.com/muslim:408",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/muslim/hadiths/408",
+   "pieces": [
+    "He who blesses me once, Allah would bless him ten times."
+   ],
+   "fr": "« Quiconque prie sur moi une seule fois, Allah prie sur lui dix fois. »",
+   "en": "“He who blesses me once, Allah would bless him ten times.”",
+   "src": "Abu Huraira reported: The Messenger of Allah (ﷺ) said: He who blesses me once, Allah would bless him ten times.",
+   "pos": 20254
+  },
+  {
+   "n": 66,
+   "file": "duas.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "98",
+   "ref": "Hisn al-Muslim 98",
+   "link": "https://sunnah.com/hisn:98",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "O Allah, we ask for your peace and blessings upon our Prophet Muhammad."
+   ],
+   "fr": "Ô Allah, prie sur notre Prophète Muhammad et accorde-lui le salut.",
+   "key": "fr",
+   "en": "O Allah, we ask for your peace and blessings upon our Prophet Muhammad.",
+   "src": "Allāhumma ṣalli wa sallim `alā nabiyyinā Muḥammad. O Allah, we ask for your peace and blessings upon our Prophet Muhammad. (Recite ten times in Arabic.) Reference: The Prophet (ﷺ) said: \"Who recites blessings upon me ten times in the morning and ten times in the evening will obtain my intercession on the Day of Resurrection.\" At-Tabarani reported this Hadith together with two chains of transmission. One of them is reliable (Jayyid). See Haythami's Majma'uz-Zawa'id 10/120, and Al-Albani's Sahihut-Targhib wat-Tarhib 1/273.",
+   "pos": 20645
+  },
+  {
+   "n": 67,
+   "file": "lessons_a.js",
+   "kind": "tr-fr",
+   "coll": "hisn",
+   "num": "176",
+   "ref": "Hisn al-Muslim 176",
+   "link": "https://sunnah.com/hisn:176",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=2",
+   "pieces": [
+    "The thirst is gone, the veins are moistened, and the reward is confirmed, if Allah wills."
+   ],
+   "fr": "« La soif est partie, les veines sont irriguées et la récompense est acquise, si Allah le veut. »",
+   "en": "“The thirst is gone, the veins are moistened, and the reward is confirmed, if Allah wills.”",
+   "src": "Dhahabaẓ-ẓama', wabtallati ‘l-`urūq, wa thabata ‘l-'ajru in shā Allāh. The thirst is gone, the veins are moistened, and the reward is confirmed, if Allah wills. Reference: Abu Dawud 2/306 and others. See also Al- Albani, Sahihul-Jami' As-Saghir 4/209.",
+   "pos": 5526
+  },
+  {
+   "n": 68,
+   "file": "lessons_a.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "1549",
+   "ref": "Sahih al-Bukhari 1549",
+   "link": "https://sunnah.com/bukhari:1549",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/1549",
+   "pieces": [
+    "I respond to Your call O Allah"
+   ],
+   "fr": "Me voici, ô Allah",
+   "en": "I respond to Your call O Allah",
+   "src": "Narrated `Abdullah bin `Umar: The Talbiya of Allah's Messenger (ﷺ) was : 'Labbaika Allahumma labbaik, Labbaika la sharika Laka labbaik, Inna-l-hamda wan-ni'mata Laka walmulk, La sharika Laka' (I respond to Your call O Allah, I respond to Your call, and I am obedient to Your orders, You have no partner, I respond to Your call All the praises and blessings are for You, All the sovereignty is for You, And You have no partners with you.",
+   "pos": 27437
+  },
+  {
+   "n": 69,
+   "file": "lessons_a.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "1521",
+   "ref": "Sahih al-Bukhari 1521",
+   "link": "https://sunnah.com/bukhari:1521",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/1521",
+   "pieces": [
+    "Whoever performs Hajj for Allah's pleasure and does not have sexual relations with his wife, and does not do evil or sins then he will return (after Hajj free from all sins) as if he were born anew."
+   ],
+   "fr": "« Celui qui accomplit le Hajj sans obscénité ni désobéissance revient (pur) comme au jour où sa mère l'a enfanté. »",
+   "en": "“Whoever performs Hajj for Allah's pleasure and does not have sexual relations with his wife, and does not do evil or sins then he will return (after Hajj free from all sins) as if he were born anew.”",
+   "src": "Narrated Abu Huraira: The Prophet (p.b.u.h) said, \"Whoever performs Hajj for Allah's pleasure and does not have sexual relations with his wife, and does not do evil or sins then he will return (after Hajj free from all sins) as if he were born anew.\"",
+   "pos": 28079
+  },
+  {
+   "n": 71,
+   "file": "lessons_a.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "6094",
+   "ref": "Sahih al-Bukhari 6094",
+   "link": "https://sunnah.com/bukhari:6094",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/6094",
+   "pieces": [
+    "Truthfulness leads to righteousness, and righteousness leads to Paradise"
+   ],
+   "trail": 1,
+   "fr": "« La véracité mène à la piété, et la piété mène au Paradis. »",
+   "en": "“Truthfulness leads to righteousness, and righteousness leads to Paradise…”",
+   "src": "Narrated `Abdullah: The Prophet (ﷺ) said, \"Truthfulness leads to righteousness, and righteousness leads to Paradise. And a man keeps on telling the truth until he becomes a truthful person. Falsehood leads to Al-Fajur (i.e. wickedness, evil-doing), and Al-Fajur (wickedness) leads to the (Hell) Fire, and a man may keep on telling lies till he is written before Allah, a liar.\"",
+   "pos": 32422
+  },
+  {
+   "n": 73,
+   "file": "lessons_a.js",
+   "kind": "tr-fr",
+   "coll": "tirmidhi",
+   "num": "1956",
+   "ref": "Jami` at-Tirmidhi 1956",
+   "link": "https://sunnah.com/tirmidhi:1956",
+   "grade": [
+    "Hasan"
+   ],
+   "api": "collections/tirmidhi/hadiths/1956",
+   "pieces": [
+    "Your smiling in the face of your brother is charity"
+   ],
+   "fr": "« ton sourire à ton frère est une aumône »",
+   "en": "“Your smiling in the face of your brother is charity”",
+   "src": "Abu Dharr narrated that the Messenger of Allah (ﷺ) said : \"Your smiling in the face of your brother is charity, commanding good and forbidding evil is charity, your giving directions to a man lost in the land is charity for you. Your seeing for a man with bad sight is a charity for you, your removal of a rock, a thorn or a bone from the road is charity for you. Your pouring what remains from your bucket into the bucket of your brother is charity for you.\"",
+   "pos": 33066
+  },
+  {
+   "n": 75,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "muslim",
+   "num": "963 a, 963 b",
+   "ref": "Sahih Muslim 963a",
+   "link": "https://sunnah.com/muslim:963a",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/muslim/books/11/hadiths?limit=100&page=2",
+   "pieces": [
+    "O Allah! forgive him, have mercy upon him, give him peace and absolve him"
+   ],
+   "trail": 1,
+   "fr": "« Ô Allah, pardonne-lui, fais-lui miséricorde, préserve-le et efface ses fautes. »",
+   "en": "“O Allah! forgive him, have mercy upon him, give him peace and absolve him…”",
+   "src": "Jubair b. Nufair says: I heard it from 'Auf b. Malik that the Prophet (ﷺ) said prayer on the dead body, and I remembered his prayer:\" O Allah! forgive him, have mercy upon him, give him peace and absolve him. Receive him with honour and make his grave spacious; wash him with water, snow and hail. Cleanse him from faults as Thou wouldst cleanse a white garment from impurity. Requite him with an abode more excellent than his abode, with a family better than his family, and with a mate better than his mate. Admit him to the Garden, and protect him from the torment of the grave and the torment of the Fire.\" ('Auf bin Malik) said: I earnestly desired that I were this dead body.",
+   "pos": 2198
+  },
+  {
+   "n": 76,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "muslim",
+   "num": "728 a",
+   "ref": "Sahih Muslim 728a",
+   "link": "https://sunnah.com/muslim:728a",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/muslim/hadiths/728%20a",
+   "pieces": [
+    "A house will be built in Paradise, for anyone who prays in a day and a night twelve rak'ahs"
+   ],
+   "fr": "« <b>Quiconque prie douze rak'ât dans un jour et une nuit, une maison lui sera construite au Paradis.</b> »",
+   "en": "“<b>A house will be built in Paradise, for anyone who prays in a day and a night twelve rak'ahs</b>”",
+   "src": "Umm Habiba (the wife of the Holy Prophet) reported Allah's Messenger (ﷺ) as saying: A house will be built in Paradise, for anyone who prays in a day and a night twelve rak'ahs; and she added: I have never abandoned (observing them) since I heard it from the Messenger of Allah (ﷺ). Some of the other narrators said the same words: I have never abandoned (observing them) since I heard (from so and so).",
+   "pos": 6065
+  },
+  {
+   "n": 77,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "muslim",
+   "num": "728 a",
+   "ref": "Sahih Muslim 728a",
+   "link": "https://sunnah.com/muslim:728a",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/muslim/hadiths/728%20a",
+   "pieces": [
+    "I have never abandoned (observing them) since I heard it from the Messenger of Allah (ﷺ)."
+   ],
+   "fr": "« Je ne les ai plus jamais délaissées depuis que je l'ai entendu du Messager d'Allah ﷺ. »",
+   "en": "“I have never abandoned (observing them) since I heard it from the Messenger of Allah (ﷺ).”",
+   "src": "Umm Habiba (the wife of the Holy Prophet) reported Allah's Messenger (ﷺ) as saying: A house will be built in Paradise, for anyone who prays in a day and a night twelve rak'ahs; and she added: I have never abandoned (observing them) since I heard it from the Messenger of Allah (ﷺ). Some of the other narrators said the same words: I have never abandoned (observing them) since I heard (from so and so).",
+   "pos": 6259
+  },
+  {
+   "n": 78,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "muslim",
+   "num": "725 a",
+   "ref": "Sahih Muslim 725a",
+   "link": "https://sunnah.com/muslim:725a",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/muslim/hadiths/725%20a",
+   "pieces": [
+    "The two rak'ahs at dawn are better than this world and what it contains."
+   ],
+   "fr": "« <b>Les deux rak'ât de l'aube valent mieux que ce bas-monde et tout ce qu'il contient.</b> »",
+   "en": "“<b>The two rak'ahs at dawn are better than this world and what it contains.</b>”",
+   "src": "'A'isha reported Allah's Messenger (ﷺ) as saying: The two rak'ahs at dawn are better than this world and what it contains.",
+   "pos": 7046
+  },
+  {
+   "n": 79,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "1183",
+   "ref": "Sahih al-Bukhari 1183",
+   "link": "https://sunnah.com/bukhari:1183",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/1183",
+   "pieces": [
+    "Pray before the Maghrib (compulsory) prayer."
+   ],
+   "fr": "« Priez avant Maghrib »",
+   "en": "“Pray before the Maghrib (compulsory) prayer.”",
+   "src": "Narrated `Abdullah Al-Muzni: The Prophet (ﷺ) said, \"Pray before the Maghrib (compulsory) prayer.\" He (said it thrice) and in the third time, he said, \"Whoever wants to offer it can do so.\" He said so because he did not like the people to take it as a tradition.",
+   "pos": 7627
+  },
+  {
+   "n": 80,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "1183",
+   "ref": "Sahih al-Bukhari 1183",
+   "link": "https://sunnah.com/bukhari:1183",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/1183",
+   "pieces": [
+    "Whoever wants to offer it can do so."
+   ],
+   "fr": "« <b>pour qui le veut</b> »",
+   "en": "“<b>Whoever wants to offer it can do so.</b>”",
+   "src": "Narrated `Abdullah Al-Muzni: The Prophet (ﷺ) said, \"Pray before the Maghrib (compulsory) prayer.\" He (said it thrice) and in the third time, he said, \"Whoever wants to offer it can do so.\" He said so because he did not like the people to take it as a tradition.",
+   "pos": 7713
+  },
+  {
+   "n": 81,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "624",
+   "ref": "Sahih al-Bukhari 624",
+   "link": "https://sunnah.com/bukhari:624",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/624",
+   "pieces": [
+    "There is a prayer between the two Adhans (Adhan and Iqama),",
+    "For the one who wants to pray."
+   ],
+   "fr": "« Entre les deux appels, il y a une prière… pour qui le veut. »",
+   "en": "“There is a prayer between the two Adhans (Adhan and Iqama), … For the one who wants to pray.”",
+   "src": "Narrated `Abdullah bin Mughaffal Al-Muzani: Allah's Messenger (ﷺ) said thrice, \"There is a prayer between the two Adhans (Adhan and Iqama),\" and added, \"For the one who wants to pray.\"",
+   "pos": 7864
+  },
+  {
+   "n": 82,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "401",
+   "ref": "Sahih al-Bukhari 401",
+   "link": "https://sunnah.com/bukhari:401",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/401",
+   "pieces": [
+    "I am a human being like you and liable to forget like you."
+   ],
+   "lead": 1,
+   "fr": "« <b>Je ne suis qu'un être humain comme vous, j'oublie comme vous oubliez.</b> »",
+   "en": "“<b>…I am a human being like you and liable to forget like you.</b>”",
+   "src": "Narrated `Abdullah: The Prophet (ﷺ) prayed (and the sub-narrator Ibrahim said, \"I do not know whether he prayed more or less than usual\"), and when he had finished the prayers he was asked, \"O Allah's Messenger! Has there been any change in the prayers?\" He said, \"What is it?' The people said, \"You have prayed so much and so much.\" So the Prophet (ﷺ) bent his legs, faced the Qibla and performed two prostration's (of Sahu) and finished his prayers with Taslim (by turning his face to right and left saying: 'As-Salamu `Alaikum- Warahmat-ullah'). When he turned his face to us he said, \"If there had been anything changed in the prayer, surely I would have informed you but I am a human being like you and liable to forget like you. So if I forget remind me and if anyone of you is doubtful about his prayer, he should follow what he thinks to be correct and complete his prayer accordingly and finish it and do two prostrations (of Sahu).",
+   "pos": 9233
+  },
+  {
+   "n": 83,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "1229",
+   "ref": "Sahih al-Bukhari 1229",
+   "link": "https://sunnah.com/bukhari:1229",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/1229",
+   "pieces": [
+    "like his ordinary prostration or a bit longer"
+   ],
+   "fr": "« <b>comme sa prosternation habituelle, ou un peu plus longue</b> »",
+   "en": "“<b>like his ordinary prostration or a bit longer</b>”",
+   "src": "Narrated Abu Huraira: The Prophet (ﷺ) offered one of the evening prayers (the sub-narrator Muhammad said, \"I think that it was most probably the `Asr prayer\") and he finished it after offering two rak`at only. He then stood near a price of wood in front of the Mosque and put his hand over it. Abu Bakr and `Umar were amongst those who were present, but they dared not talk to him about that (because of excessive respect for him), and those who were in a hurry went out. They said, \"Has the prayer been reduced?\" A man who was called Dhul-Yadain by the Prophet (ﷺ) said (to the Prophet), \"Has the prayer been reduced or have you forgotten?\" He said, \"Neither have I forgotten, nor has the prayer been reduced.\" He said, \"Certainly you have forgotten.\" So the Prophet (ﷺ) offered two more rak`at and performed Taslim and then said Takbir and performed a prostration of Sahu like his ordinary prostration or a bit longer and then raised his head and said Takbir and then put his head down and performed a prostration like his ordinary prostration or a bit longer, and then raised his head and said Takbir.",
+   "pos": 9937
+  },
+  {
+   "n": 85,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "muslim",
+   "num": "798 a",
+   "ref": "Sahih Muslim 798a",
+   "link": "https://sunnah.com/muslim:798a",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/muslim/hadiths/798%20a",
+   "pieces": [
+    "One who is proficient in the Qur'an is associated with the noble, upright, recording angels; and he who falters in it, and finds it difficult for him, will have two rewards."
+   ],
+   "bold": [
+    "he who falters in it, and finds it difficult for him, will have two rewards"
+   ],
+   "fr": "« Celui qui récite le Coran avec aisance sera avec les nobles anges scripteurs, et <b>celui qui le récite en butant, avec difficulté, aura deux récompenses</b>. »",
+   "en": "“One who is proficient in the Qur'an is associated with the noble, upright, recording angels; and <b>he who falters in it, and finds it difficult for him, will have two rewards</b>.”",
+   "src": "`A'isha reported Allah's Messenger (ﷺ) (as saying): One who is proficient in the Qur'an is associated with the noble, upright, recording angels; and he who falters in it, and finds it difficult for him, will have two rewards.",
+   "pos": 12294
+  },
+  {
+   "n": 87,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "2311",
+   "ref": "Sahih al-Bukhari 2311",
+   "link": "https://sunnah.com/bukhari:2311",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/2311",
+   "pieces": [
+    "Allah will appoint a guard for you who will stay with you and no satan will come near you till morning."
+   ],
+   "fr": "« Allah t'enverra un gardien qui restera avec toi, et aucun diable ne t'approchera jusqu'au matin. »",
+   "en": "“Allah will appoint a guard for you who will stay with you and no satan will come near you till morning.”",
+   "src": "Narrated Abu Huraira: Allah's Messenger (ﷺ) deputed me to keep Sadaqat (al-Fitr) of Ramadan. A comer came and started taking handfuls of the foodstuff (of the Sadaqa) (stealthily). I took hold of him and said, \"By Allah, I will take you to Allah's Messenger (ﷺ) .\" He said, \"I am needy and have many dependents, and I am in great need.\" I released him, and in the morning Allah's Messenger (ﷺ) asked me, \"What did your prisoner do yesterday?\" I said, \"O Allah's Messenger! The person complained of being needy and of having many dependents, so, I pitied him and let him go.\" Allah's Messenger (ﷺ) said, \"Indeed, he told you a lie and he will be coming again.\" I believed that he would show up again as Allah's Messenger (ﷺ) had told me that he would return. So, I waited for him watchfully. When he (showed up and) started stealing handfuls of foodstuff, I caught hold of him again and said, \"I will definitely take you to Allah's Messenger. He said, \"Leave me, for I am very needy and have many dependents. I promise I will not come back again.\" I pitied him and let him go. In the morning Allah's Messenger (ﷺ) asked me, \"What did your prisoner do.\" I replied, \"O Allah's Messenger! He complained of his great need and of too many dependents, so I took pity on him and set him free.\" Allah's Apostle said, \"Verily, he told you a lie and he will return.\" I waited for him attentively for the third time, and when he (came and) started stealing handfuls of the foodstuff, I caught hold of him and said, \"I will surely take you to Allah's Messenger (ﷺ) as it is the third time you promise not to return, yet you break your promise and come.\" He said, \"(Forgive me and) I will teach you some words with which Allah will benefit you.\" I asked, \"What are they?\" He replied, \"Whenever you go to bed, recite \"Ayat-al-Kursi\"-- 'Allahu la ilaha illa huwa-l-Haiy-ul Qaiyum' till you finish the whole verse. (If you do so), Allah will appoint a guard for you who will stay with you and no satan will come near you till morning. \" So, I released him. In the morning, Allah's Apostle asked, \"What did your prisoner do yesterday?\" I replied, \"He claimed that he would teach me some words by which Allah will benefit me, so I let him go.\" Allah's Messenger (ﷺ) asked, \"What are they?\" I replied, \"He said to me, 'Whenever you go to bed, recite Ayat-al-Kursi from the beginning to the end ---- Allahu la ilaha illa huwa-lHaiy-ul-Qaiyum----.' He further said to me, '(If you do so), Allah will appoint a guard for you who will stay with you, and no satan will come near you till morning.' (Abu Huraira or another sub-narrator) added that they (the companions) were very keen to do good deeds. The Prophet (ﷺ) said, \"He really spoke the truth, although he is an absolute liar. Do you know whom you were talking to, these three nights, O Abu Huraira?\" Abu Huraira said, \"No.\" He said, \"It was Satan.\"",
+   "pos": 14178
+  },
+  {
+   "n": 88,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "2311",
+   "ref": "Sahih al-Bukhari 2311",
+   "link": "https://sunnah.com/bukhari:2311",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/2311",
+   "pieces": [
+    "He really spoke the truth"
+   ],
+   "trail": 1,
+   "fr": "« Il a dit vrai. »",
+   "en": "“He really spoke the truth…”",
+   "src": "Narrated Abu Huraira: Allah's Messenger (ﷺ) deputed me to keep Sadaqat (al-Fitr) of Ramadan. A comer came and started taking handfuls of the foodstuff (of the Sadaqa) (stealthily). I took hold of him and said, \"By Allah, I will take you to Allah's Messenger (ﷺ) .\" He said, \"I am needy and have many dependents, and I am in great need.\" I released him, and in the morning Allah's Messenger (ﷺ) asked me, \"What did your prisoner do yesterday?\" I said, \"O Allah's Messenger! The person complained of being needy and of having many dependents, so, I pitied him and let him go.\" Allah's Messenger (ﷺ) said, \"Indeed, he told you a lie and he will be coming again.\" I believed that he would show up again as Allah's Messenger (ﷺ) had told me that he would return. So, I waited for him watchfully. When he (showed up and) started stealing handfuls of foodstuff, I caught hold of him again and said, \"I will definitely take you to Allah's Messenger. He said, \"Leave me, for I am very needy and have many dependents. I promise I will not come back again.\" I pitied him and let him go. In the morning Allah's Messenger (ﷺ) asked me, \"What did your prisoner do.\" I replied, \"O Allah's Messenger! He complained of his great need and of too many dependents, so I took pity on him and set him free.\" Allah's Apostle said, \"Verily, he told you a lie and he will return.\" I waited for him attentively for the third time, and when he (came and) started stealing handfuls of the foodstuff, I caught hold of him and said, \"I will surely take you to Allah's Messenger (ﷺ) as it is the third time you promise not to return, yet you break your promise and come.\" He said, \"(Forgive me and) I will teach you some words with which Allah will benefit you.\" I asked, \"What are they?\" He replied, \"Whenever you go to bed, recite \"Ayat-al-Kursi\"-- 'Allahu la ilaha illa huwa-l-Haiy-ul Qaiyum' till you finish the whole verse. (If you do so), Allah will appoint a guard for you who will stay with you and no satan will come near you till morning. \" So, I released him. In the morning, Allah's Apostle asked, \"What did your prisoner do yesterday?\" I replied, \"He claimed that he would teach me some words by which Allah will benefit me, so I let him go.\" Allah's Messenger (ﷺ) asked, \"What are they?\" I replied, \"He said to me, 'Whenever you go to bed, recite Ayat-al-Kursi from the beginning to the end ---- Allahu la ilaha illa huwa-lHaiy-ul-Qaiyum----.' He further said to me, '(If you do so), Allah will appoint a guard for you who will stay with you, and no satan will come near you till morning.' (Abu Huraira or another sub-narrator) added that they (the companions) were very keen to do good deeds. The Prophet (ﷺ) said, \"He really spoke the truth, although he is an absolute liar. Do you know whom you were talking to, these three nights, O Abu Huraira?\" Abu Huraira said, \"No.\" He said, \"It was Satan.\"",
+   "pos": 14345
+  },
+  {
+   "n": 90,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "hisn",
+   "num": "105",
+   "ref": "Hisn al-Muslim 105",
+   "link": "https://sunnah.com/hisn:105",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=2",
+   "pieces": [
+    "In Your Name, O Allah, I die and I live."
+   ],
+   "fr": "« C'est en Ton nom, ô Allah, que je meurs et que je vis. »",
+   "en": "“In Your Name, O Allah, I die and I live.”",
+   "src": "Bismika Allāhumma amūtu wa aḥyā. In Your Name, O Allah, I die and I live. Reference: Here, dying and living are metaphors for sleep and wakefulness. This explains why the normal order of these words has been reversed in this Hadith. In other contexts the living is mentioned before dying. See Qur'an Al-Baqarah 2:258, Aal-'Imrdn 3:156, Al-A'raf 7:158 among many other examples, (trans.). See also Al-Asqalani, Fathul-Bari 11/113, Muslim 4/ 2083.",
+   "pos": 15354
+  },
+  {
+   "n": 91,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "hisn",
+   "num": "1",
+   "ref": "Hisn al-Muslim 1",
+   "link": "https://sunnah.com/hisn:1",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "Praise is to Allah Who gives us life after He has caused us to die and to Him is the return."
+   ],
+   "fr": "« Louange à Allah qui nous a rendu la vie après nous avoir fait mourir, et c'est vers Lui la résurrection. »",
+   "en": "“Praise is to Allah Who gives us life after He has caused us to die and to Him is the return.”",
+   "src": "Alḥamdu lillāhil-ladhī 'aḥyānā ba`da mā 'amātanā wa 'ilayhin-nushūr. Praise is to Allah Who gives us life after He has caused us to die and to Him is the return. Reference: Al-Bukhari, cf. Al-Asqalani, Fathul-Bari 11/113; Muslim 4/2083",
+   "pos": 15734
+  },
+  {
+   "n": 92,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "162",
+   "ref": "Sahih al-Bukhari 162",
+   "link": "https://sunnah.com/bukhari:162",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/162",
+   "pieces": [
+    "whoever wakes up from his sleep should wash his hands before putting them in the water for ablution, because nobody knows where his hands were during sleep."
+   ],
+   "lead": 1,
+   "bold": [
+    "wash his hands before putting them in the water"
+   ],
+   "fr": "« Celui qui se réveille doit <b>se laver les mains avant de les mettre dans l'eau</b> des ablutions, car il ne sait pas où ses mains ont passé la nuit. »",
+   "en": "“…whoever wakes up from his sleep should <b>wash his hands before putting them in the water</b> for ablution, because nobody knows where his hands were during sleep.”",
+   "src": "Narrated Abu Huraira: Allah's Messenger (ﷺ) said, \"If anyone of you performs ablution he should put water in his nose and then blow it out and whoever cleans his private parts with stones should do so with odd numbers. And whoever wakes up from his sleep should wash his hands before putting them in the water for ablution, because nobody knows where his hands were during sleep.\"",
+   "pos": 16272
+  },
+  {
+   "n": 93,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "3295",
+   "ref": "Sahih al-Bukhari 3295",
+   "link": "https://sunnah.com/bukhari:3295",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/3295",
+   "pieces": [
+    "Satan has stayed in the upper part of his nose all the night."
+   ],
+   "lead": 1,
+   "fr": "« Satan a passé la nuit dans le haut de son nez. »",
+   "en": "“…Satan has stayed in the upper part of his nose all the night.”",
+   "src": "Narrated Abu Huraira: The Prophet (ﷺ) said, \"If anyone of you rouses from sleep and performs the ablution, he should wash his nose by putting water in it and then blowing it out thrice, because Satan has stayed in the upper part of his nose all the night.\"",
+   "pos": 16566
+  },
+  {
+   "n": 94,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "1142",
+   "ref": "Sahih al-Bukhari 1142",
+   "link": "https://sunnah.com/bukhari:1142",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/1142",
+   "pieces": [
+    "The night is long, so stay asleep."
+   ],
+   "fr": "« Dors, la nuit est longue. »",
+   "en": "“The night is long, so stay asleep.”",
+   "src": "Narrated Abu Huraira: Allah's Messenger (ﷺ) said, \"Satan puts three knots at the back of the head of any of you if he is asleep. On every knot he reads and exhales the following words, 'The night is long, so stay asleep.' When one wakes up and remembers Allah, one knot is undone; and when one performs ablution, the second knot is undone, and when one prays the third knot is undone and one gets up energetic with a good heart in the morning; otherwise one gets up lazy and with a mischievous heart.\"",
+   "pos": 16836
+  },
+  {
+   "n": 95,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "527",
+   "ref": "Sahih al-Bukhari 527",
+   "link": "https://sunnah.com/bukhari:527",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/527",
+   "pieces": [
+    "To offer the prayers at their early stated fixed times."
+   ],
+   "fr": "« <b>La prière accomplie en son temps</b> »",
+   "en": "“<b>To offer the prayers at their early stated fixed times.</b>”",
+   "src": "Narrated `Abdullah: I asked the Prophet (ﷺ) \"Which deed is the dearest to Allah?\" He replied, \"To offer the prayers at their early stated fixed times.\" I asked, \"What is the next (in goodness)?\" He replied, \"To be good and dutiful to your parents\" I again asked, \"What is the next (in goodness)?\" He replied, 'To participate in Jihad (religious fighting) in Allah's cause.\" `Abdullah added, \"I asked only that much and if I had asked more, the Prophet (ﷺ) would have told me more.\"",
+   "pos": 19450
+  },
+  {
+   "n": 96,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "597",
+   "ref": "Sahih al-Bukhari 597",
+   "link": "https://sunnah.com/bukhari:597",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/597",
+   "pieces": [
+    "If anyone forgets a prayer he should pray that prayer when he remembers it."
+   ],
+   "fr": "« Que celui qui oublie une prière la prie dès qu'il s'en souvient. »",
+   "en": "“If anyone forgets a prayer he should pray that prayer when he remembers it.”",
+   "src": "Narrated Anas: The Prophet (ﷺ) said, \"If anyone forgets a prayer he should pray that prayer when he remembers it. There is no expiation except to pray the same.\" Then he recited: \"Establish prayer for My (i.e. Allah's) remembrance.\" (20.14).",
+   "pos": 20547
+  },
+  {
+   "n": 97,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "muslim",
+   "num": "102",
+   "ref": "Sahih Muslim 102",
+   "link": "https://sunnah.com/muslim:102",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/muslim/hadiths/102",
+   "pieces": [
+    "Why did you not place this (the drenched part of the heap) over other eatables so that the people could see it? He who deceives is not of me (is not my follower)."
+   ],
+   "fr": "« <b>Pourquoi ne l'as-tu pas mis au-dessus pour que les gens le voient ? Celui qui triche n'est pas des nôtres.</b> »",
+   "en": "“<b>Why did you not place this (the drenched part of the heap) over other eatables so that the people could see it? He who deceives is not of me (is not my follower).</b>”",
+   "src": "It is narrated on the authority of Abu Huraira that the Messenger of Allah (ﷺ) happened to pass by a heap of eatables (corn). He thrust his hand in that (heap) and his fingers were moistened. He said to the owner of that heap of eatables (corn): What is this? He replied: Messenger of Allah, these have been drenched by rainfall. He (the Holy Prophet) remarked: Why did you not place this (the drenched part of the heap) over other eatables so that the people could see it? He who deceives is not of me (is not my follower).",
+   "pos": 23998
+  },
+  {
+   "n": 99,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "ibnmajah",
+   "num": "224",
+   "ref": "Sunan Ibn Majah 224",
+   "link": "https://sunnah.com/ibnmajah:224",
+   "grade": [
+    "Chain is Da'if Jaddan (very weak)"
+   ],
+   "api": "collections/ibnmajah/hadiths/224",
+   "pieces": [
+    "Seeking knowledge is a duty upon every Muslim"
+   ],
+   "trail": 1,
+   "fr": "« <b>La recherche du savoir est une obligation pour tout musulman</b> »",
+   "en": "“<b>Seeking knowledge is a duty upon every Muslim…</b>”",
+   "src": "It was narrated from Anas bin Malik that the Messenger of Allah (ﷺ) said: \"Seeking knowledge is a duty upon every Muslim, and he who imparts knowledge to those who do not deserve it, is like one who puts a necklace of jewels, pearls and gold around the neck of swines.\" Note: \"Seeking knowledge is a duty upon every Muslim\" is authentic through many sources, but the remaining text is not acceptable.",
+   "pos": 24718
+  },
+  {
+   "n": 100,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "2262",
+   "ref": "Sahih al-Bukhari 2262",
+   "link": "https://sunnah.com/bukhari:2262",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/2262",
+   "pieces": [
+    "Allah did not send any prophet but shepherded sheep."
+   ],
+   "fr": "« Aucun prophète n'a été envoyé sans avoir gardé les moutons. »",
+   "en": "“Allah did not send any prophet but shepherded sheep.”",
+   "src": "Narrated Abu Huraira: The Prophet (ﷺ) said, \"Allah did not send any prophet but shepherded sheep.\" His companions asked him, \"Did you do the same?\" The Prophet (ﷺ) replied, \"Yes, I used to shepherd the sheep of the people of Mecca for some Qirats.\"",
+   "pos": 26595
+  },
+  {
+   "n": 103,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "tirmidhi",
+   "num": "1209",
+   "ref": "Jami` at-Tirmidhi 1209",
+   "link": "https://sunnah.com/tirmidhi:1209",
+   "grade": [
+    "Da'if"
+   ],
+   "api": "collections/tirmidhi/hadiths/1209",
+   "pieces": [
+    "The truthful, trustworthy merchant is with the Prophets, the truthful, and the martyrs."
+   ],
+   "fr": "« <b>Le commerçant véridique et digne de confiance sera avec les prophètes, les véridiques et les martyrs.</b> »",
+   "en": "“<b>The truthful, trustworthy merchant is with the Prophets, the truthful, and the martyrs.</b>”",
+   "src": "Abu Sa'eed narrated that the Prophet (ﷺ) said: \"The truthful, trustworthy merchant is with the Prophets, the truthful, and the martyrs.\" [Abu 'Eisa said:] This Hadith is Hasan, we do not know it except from this route, a narration of Ath-Thawri from Abu Hamzah. Abu Hamzah's name is 'Abdullah bin Jabir, and he is a Shaikh from Al-Basrah.",
+   "pos": 28224
+  },
+  {
+   "n": 104,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "abudawud",
+   "num": "1641",
+   "ref": "Sunan Abi Dawud 1641",
+   "link": "https://sunnah.com/abudawud:1641",
+   "grade": [
+    "Da'if"
+   ],
+   "api": "collections/abudawud/hadiths/1641",
+   "pieces": [
+    "Go, gather firewood and sell it, and do not let me see you for a fortnight."
+   ],
+   "fr": "« <b>Va couper du bois et vends-le, et que je ne te revoie pas avant quinze jours.</b> »",
+   "en": "“<b>Go, gather firewood and sell it, and do not let me see you for a fortnight.</b>”",
+   "src": "Narrated Anas ibn Malik: A man of the Ansar came to the Prophet (ﷺ) and begged from him. He (the Prophet) asked: Have you nothing in your house? He replied: Yes, a piece of cloth, a part of which we wear and a part of which we spread (on the ground), and a wooden bowl from which we drink water. He said: Bring them to me. He then brought these articles to him and he (the Prophet) took them in his hands and asked: Who will buy these? A man said: I shall buy them for one dirham. He said twice or thrice: Who will offer more than one dirham? A man said: I shall buy them for two dirhams. He gave these to him and took the two dirhams and, giving them to the Ansari, he said: Buy food with one of them and hand it to your family, and buy an axe and bring it to me. He then brought it to him. The Messenger of Allah (ﷺ) fixed a handle on it with his own hands and said: Go, gather firewood and sell it, and do not let me see you for a fortnight. The man went away and gathered firewood and sold it. When he had earned ten dirhams, he came to him and bought a garment with some of them and food with the others. The Messenger of Allah (ﷺ) then said: This is better for you than that begging should come as a spot on your face on the Day of Judgment. Begging is right only for three people: one who is in grinding poverty, one who is seriously in debt, or one who is responsible for compensation and finds it difficult to pay.",
+   "pos": 28757
+  },
+  {
+   "n": 105,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "1429",
+   "ref": "Sahih al-Bukhari 1429",
+   "link": "https://sunnah.com/bukhari:1429",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/1429",
+   "pieces": [
+    "The upper hand is better than the lower hand."
+   ],
+   "fr": "« <b>La main du dessus est meilleure que la main du dessous</b> »",
+   "en": "“<b>The upper hand is better than the lower hand.</b>”",
+   "src": "Narrated Ibn `Umar: I heard Allah's Messenger (p.b.u.h) while he was on the pulpit speaking about charity, to abstain from asking others for some financial help and about begging others, saying, \"The upper hand is better than the lower hand. The upper hand is that of the giver and the lower (hand) is that of the beggar.\"",
+   "pos": 29014
+  },
+  {
+   "n": 107,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "3158",
+   "ref": "Sahih al-Bukhari 3158",
+   "link": "https://sunnah.com/bukhari:3158",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/3158",
+   "pieces": [
+    "I am not afraid of your poverty but I am afraid that you will lead a life of luxury as past nations did, whereupon you will compete with each other for it, as they competed for it, and it will destroy you as it destroyed them."
+   ],
+   "lead": 1,
+   "fr": "« <b>Ce n'est pas la pauvreté que je crains pour vous. Ce que je crains, c'est que la dounia vous soit ouverte largement comme elle l'a été à ceux d'avant vous, que vous rivalisiez pour elle comme ils ont rivalisé, et qu'elle vous détruise comme elle les a détruits.</b> »",
+   "en": "“<b>…I am not afraid of your poverty but I am afraid that you will lead a life of luxury as past nations did, whereupon you will compete with each other for it, as they competed for it, and it will destroy you as it destroyed them.</b>”",
+   "src": "Narrated `Amr bin `Auf Al-Ansari: (who was an ally of Bam `Amr bin Lu'ai and one of those who had taken part in (the Ghazwa of) Badr): Allah's Messenger (ﷺ) sent Abu 'Ubaida bin Al-Jarreh to Bahrain to collect the Jizya. Allah's Messenger (ﷺ) had established peace with the people of Bahrain and appointed Al-`Ala' bin Al-Hadrami as their governor. When Abu 'Ubaida came from Bahrain with the money, the Ansar heard of Abu 'Ubaida's arrival which coincided with the time of the morning prayer with the Prophet. When Allah's Messenger (ﷺ) led them in the morning prayer and finished, the Ansar approached him, and he looked at them and smiled on seeing them and said, \"I feel that you have heard that Abu. 'Ubaida has brought something?\" They said, \"Yes, O Allah's Messenger' He said, \"Rejoice and hope for what will please you! By Allah, I am not afraid of your poverty but I am afraid that you will lead a life of luxury as past nations did, whereupon you will compete with each other for it, as they competed for it, and it will destroy you as it destroyed them.\"",
+   "pos": 31948
+  },
+  {
+   "n": 110,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "6412",
+   "ref": "Sahih al-Bukhari 6412",
+   "link": "https://sunnah.com/bukhari:6412",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/6412",
+   "pieces": [
+    "There are two blessings that many people are deceived into losing: health and free time."
+   ],
+   "fr": "« <b>Deux bienfaits dont beaucoup de gens sont dupés : la santé et le temps libre.</b> »",
+   "en": "“<b>There are two blessings that many people are deceived into losing: health and free time.</b>”",
+   "src": "Narrated Ibn `Abbas: The Prophet (ﷺ) said: \"There are two blessings that many people are deceived into losing: health and free time.\"",
+   "pos": 34807
+  },
+  {
+   "n": 111,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "6412",
+   "ref": "Sahih al-Bukhari 6412",
+   "link": "https://sunnah.com/bukhari:6412",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/6412",
+   "pieces": [
+    "deceived"
+   ],
+   "fr": "« Dupés »",
+   "en": "“deceived”",
+   "src": "Narrated Ibn `Abbas: The Prophet (ﷺ) said: \"There are two blessings that many people are deceived into losing: health and free time.\"",
+   "pos": 34962
+  },
+  {
+   "n": 114,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "abudawud",
+   "num": "4833",
+   "ref": "Sunan Abi Dawud 4833",
+   "link": "https://sunnah.com/abudawud:4833",
+   "grade": [
+    "Hasan"
+   ],
+   "api": "collections/abudawud/hadiths/4833",
+   "pieces": [
+    "A man follows the religion of his friend; so each one should consider whom he makes his friend."
+   ],
+   "fr": "« <b>L'homme suit la religion de son ami intime : que chacun regarde donc bien qui il prend pour ami.</b> »",
+   "en": "“<b>A man follows the religion of his friend; so each one should consider whom he makes his friend.</b>”",
+   "src": "Narrated AbuHurayrah: The Prophet (ﷺ) said: A man follows the religion of his friend; so each one should consider whom he makes his friend.",
+   "pos": 36219
+  },
+  {
+   "n": 115,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "5534",
+   "ref": "Sahih al-Bukhari 5534",
+   "link": "https://sunnah.com/bukhari:5534",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/5534",
+   "pieces": [
+    "The example of a good pious companion and an evil one is that of a person carrying musk and another blowing a pair of bellows. The one who is carrying musk will either give you some perfume as a present, or you will buy some from him, or you will get a good smell from him, but the one who is blowing a pair of bellows will either burn your clothes or you will get a bad smell from him."
+   ],
+   "bold": [
+    "a person carrying musk",
+    "another blowing a pair of bellows"
+   ],
+   "fr": "« Le bon compagnon et le mauvais compagnon sont comme le <b>porteur de musc</b> et le <b>souffleur de forge</b>. Du porteur de musc, ou bien il t'en offrira, ou bien tu lui en achèteras, ou bien tu sentiras une bonne odeur. Du souffleur de forge, ou bien il te brûlera tes vêtements, ou bien tu prendras une odeur désagréable. »",
+   "en": "“The example of a good pious companion and an evil one is that of <b>a person carrying musk</b> and <b>another blowing a pair of bellows</b>. The one who is carrying musk will either give you some perfume as a present, or you will buy some from him, or you will get a good smell from him, but the one who is blowing a pair of bellows will either burn your clothes or you will get a bad smell from him.”",
+   "src": "Narrated Abu Musa: The Prophet (ﷺ) said, 'The example of a good pious companion and an evil one is that of a person carrying musk and another blowing a pair of bellows. The one who is carrying musk will either give you some perfume as a present, or you will buy some from him, or you will get a good smell from him, but the one who is blowing a pair of bellows will either burn your clothes or you will get a bad smell from him.\"",
+   "pos": 36428
+  },
+  {
+   "n": 116,
+   "file": "lessons_b.js",
+   "kind": "tr-fr",
+   "coll": "muslim",
+   "num": "783 b",
+   "ref": "Sahih Muslim 783b",
+   "link": "https://sunnah.com/muslim:783b",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/muslim/hadiths/783%20b",
+   "pieces": [
+    "The acts most pleasing to Allah are those which are done continuously, even if they are small."
+   ],
+   "fr": "« <b>Les actes les plus aimés d'Allah sont les plus constants, même s'ils sont peu.</b> »",
+   "en": "“<b>The acts most pleasing to Allah are those which are done continuously, even if they are small.</b>”",
+   "src": "'A'isha reported Allah's Messenger (ﷺ) as saying: The acts most pleasing to Allah are those which are done continuously, even if they are small. and when 'A'isha did any act she did it continuously.",
+   "pos": 36950
+  },
+  {
+   "n": 117,
+   "file": "quiz.js",
+   "kind": "tr-fr",
+   "coll": "hisn",
+   "num": "2",
+   "ref": "Hisn al-Muslim 2",
+   "link": "https://sunnah.com/hisn:2",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "Praise is to Allah"
+   ],
+   "fr": "Louange à Allah",
+   "en": "Praise is to Allah",
+   "src": "Lā 'ilāha 'illallāhu waḥdahu la sharīka lahu, lahul-mulku wa lahul-ḥamdu, wa huwa 'alā kulli shay'in qadīr Subḥānallāhi, walḥamdu lillāhi, wa lā 'ilāha 'illallāhu, wallāhu 'akbar, wa lā ḥaula wa lā quwwata 'illā billāhil-`aliyyil-`aẓīm, rabbighfir lī. There is none worthy of worship but Allah alone, Who has no partner, His is the dominion and to Him belongs all praise, and He is able to do all things. Glory is to Allah. Praise is to Allah. There is none worthy of worship but Allah. Allah is the Most Great. There is no might and no power except by Allah's leave, the Exalted, the Mighty. My Lord, forgive me. Reference: Whoever says this will be forgiven, and if he supplicates Allah, his prayer will be answered; if he performs ablution and prays, his prayer will be accepted. Al-Bukhari, cf. Al-Asqalani, Fathul-Bari 3/39, among others. The wording here is from Ibn Majah 2/335.",
+   "pos": 5034
+  },
+  {
+   "n": 118,
+   "file": "quiz.js",
+   "kind": "tr-fr",
+   "coll": "hisn",
+   "num": "2",
+   "ref": "Hisn al-Muslim 2",
+   "link": "https://sunnah.com/hisn:2",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "Allah is the Most Great"
+   ],
+   "fr": "Allah est le plus grand",
+   "en": "Allah is the Most Great",
+   "src": "Lā 'ilāha 'illallāhu waḥdahu la sharīka lahu, lahul-mulku wa lahul-ḥamdu, wa huwa 'alā kulli shay'in qadīr Subḥānallāhi, walḥamdu lillāhi, wa lā 'ilāha 'illallāhu, wallāhu 'akbar, wa lā ḥaula wa lā quwwata 'illā billāhil-`aliyyil-`aẓīm, rabbighfir lī. There is none worthy of worship but Allah alone, Who has no partner, His is the dominion and to Him belongs all praise, and He is able to do all things. Glory is to Allah. Praise is to Allah. There is none worthy of worship but Allah. Allah is the Most Great. There is no might and no power except by Allah's leave, the Exalted, the Mighty. My Lord, forgive me. Reference: Whoever says this will be forgiven, and if he supplicates Allah, his prayer will be answered; if he performs ablution and prays, his prayer will be accepted. Al-Bukhari, cf. Al-Asqalani, Fathul-Bari 3/39, among others. The wording here is from Ibn Majah 2/335.",
+   "pos": 5100
+  },
+  {
+   "n": 119,
+   "file": "quiz.js",
+   "kind": "tr-fr",
+   "coll": "hisn",
+   "num": "9",
+   "ref": "Hisn al-Muslim 9",
+   "link": "https://sunnah.com/hisn:9",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "In the Name of Allah"
+   ],
+   "fr": "Au nom d'Allah",
+   "en": "In the Name of Allah",
+   "src": "Bismillāhi In the Name of Allah. Reference: At-Tirmidhi 2/505, among others. See 'Irwa'ul Ghalil no. 49 and Sahihul-Jami' 3/203",
+   "pos": 5174
+  },
+  {
+   "n": 120,
+   "file": "quiz.js",
+   "kind": "tr-fr",
+   "coll": "hisn",
+   "num": "2",
+   "ref": "Hisn al-Muslim 2",
+   "link": "https://sunnah.com/hisn:2",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "Allah is the Most Great"
+   ],
+   "fr": "« Allah est le plus grand »",
+   "en": "“Allah is the Most Great”",
+   "src": "Lā 'ilāha 'illallāhu waḥdahu la sharīka lahu, lahul-mulku wa lahul-ḥamdu, wa huwa 'alā kulli shay'in qadīr Subḥānallāhi, walḥamdu lillāhi, wa lā 'ilāha 'illallāhu, wallāhu 'akbar, wa lā ḥaula wa lā quwwata 'illā billāhil-`aliyyil-`aẓīm, rabbighfir lī. There is none worthy of worship but Allah alone, Who has no partner, His is the dominion and to Him belongs all praise, and He is able to do all things. Glory is to Allah. Praise is to Allah. There is none worthy of worship but Allah. Allah is the Most Great. There is no might and no power except by Allah's leave, the Exalted, the Mighty. My Lord, forgive me. Reference: Whoever says this will be forgiven, and if he supplicates Allah, his prayer will be answered; if he performs ablution and prays, his prayer will be accepted. Al-Bukhari, cf. Al-Asqalani, Fathul-Bari 3/39, among others. The wording here is from Ibn Majah 2/335.",
+   "pos": 5250
+  },
+  {
+   "n": 130,
+   "file": "rappels.js",
+   "kind": "tr-fr",
+   "coll": "muslim",
+   "num": "2749",
+   "ref": "Sahih Muslim 2749",
+   "link": "https://sunnah.com/muslim:2749",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/muslim/hadiths/2749",
+   "pieces": [
+    "if you were not to commit sin, Allah would sweep you out of existence and He would replace (you by) those people who would commit sin and seek forgiveness from Allah, and He would have pardoned them."
+   ],
+   "lead": 1,
+   "fr": "« Si vous ne commettiez pas de péchés, Allah vous ferait disparaître et amènerait un peuple qui pécherait puis Lui demanderait pardon, et Il leur pardonnerait. »",
+   "en": "“…if you were not to commit sin, Allah would sweep you out of existence and He would replace (you by) those people who would commit sin and seek forgiveness from Allah, and He would have pardoned them.”",
+   "src": "Abu Huraira reported Allah's Messenger (ﷺ) having said: By Him in Whose Hand is my life, if you were not to commit sin, Allah would sweep you out of existence and He would replace (you by) those people who would commit sin and seek forgiveness from Allah, and He would have pardoned them.",
+   "pos": 1479
+  },
+  {
+   "n": 132,
+   "file": "rappels.js",
+   "kind": "tr-fr",
+   "coll": "abudawud",
+   "num": "3764",
+   "ref": "Sunan Abi Dawud 3764",
+   "link": "https://sunnah.com/abudawud:3764",
+   "grade": [
+    "Hasan"
+   ],
+   "api": "collections/abudawud/hadiths/3764",
+   "pieces": [
+    "Perhaps you eat separately.",
+    "If you gather together at your food and mention Allah's name, you will be blessed in it."
+   ],
+   "fr": "« Peut-être mangez-vous séparément ? Réunissez-vous autour de votre repas et mentionnez le nom d'Allah, il sera béni pour vous. »",
+   "en": "“Perhaps you eat separately. … If you gather together at your food and mention Allah's name, you will be blessed in it.”",
+   "src": "Narrated Wahshi ibn Harb: The Companions of the Prophet (ﷺ) said: Messenger of Allah (ﷺ) we eat but we are not satisfied. He said: Perhaps you eat separately. They replied: Yes. He said: If you gather together at your food and mention Allah's name, you will be blessed in it. Abu Dawud said: If you are invited to a wedding feast before you, do not take it until the owner of the house (i.e. the host) allows you (to eat).",
+   "pos": 3242
+  },
+  {
+   "n": 134,
+   "file": "rappels.js",
+   "kind": "tr-fr",
+   "coll": "muslim",
+   "num": "2626",
+   "ref": "Sahih Muslim 2626",
+   "link": "https://sunnah.com/muslim:2626",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/muslim/hadiths/2626",
+   "pieces": [
+    "Don't consider anything insignificant out of good things even if it is that you meet your brother with a cheerful countenance."
+   ],
+   "fr": "« Ne méprise aucune bonne action, même celle d'accueillir ton frère avec un visage souriant. »",
+   "en": "“Don't consider anything insignificant out of good things even if it is that you meet your brother with a cheerful countenance.”",
+   "src": "Abu Dharr reported: Allah's Messenger (ﷺ) said to me: Don't consider anything insignificant out of good things even if it is that you meet your brother with a cheerful countenance.",
+   "pos": 4869
+  },
+  {
+   "n": 135,
+   "file": "rappels.js",
+   "kind": "tr-fr",
+   "coll": "tirmidhi",
+   "num": "1956",
+   "ref": "Jami` at-Tirmidhi 1956",
+   "link": "https://sunnah.com/tirmidhi:1956",
+   "grade": [
+    "Hasan"
+   ],
+   "api": "collections/tirmidhi/hadiths/1956",
+   "pieces": [
+    "Your smiling in the face of your brother is charity"
+   ],
+   "trail": 1,
+   "fr": "« Ton sourire à ton frère est une aumône. »",
+   "en": "“Your smiling in the face of your brother is charity…”",
+   "src": "Abu Dharr narrated that the Messenger of Allah (ﷺ) said : \"Your smiling in the face of your brother is charity, commanding good and forbidding evil is charity, your giving directions to a man lost in the land is charity for you. Your seeing for a man with bad sight is a charity for you, your removal of a rock, a thorn or a bone from the road is charity for you. Your pouring what remains from your bucket into the bucket of your brother is charity for you.\"",
+   "pos": 5010
+  },
+  {
+   "n": 136,
+   "file": "rappels.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "5649",
+   "ref": "Sahih al-Bukhari 5649",
+   "link": "https://sunnah.com/bukhari:5649",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/books/75/hadiths?limit=100&page=1",
+   "pieces": [
+    "Feed the hungry, visit the sick, and set free the captives."
+   ],
+   "fr": "« Nourrissez l'affamé, visitez le malade et libérez le captif. »",
+   "en": "“Feed the hungry, visit the sick, and set free the captives.”",
+   "src": "Narrated Abu Muisa Al-Ash`ari: The Prophet (ﷺ) said, \"Feed the hungry, visit the sick, and set free the captives.\"",
+   "pos": 5590
+  },
+  {
+   "n": 137,
+   "file": "rappels.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "5855",
+   "ref": "Sahih al-Bukhari 5855",
+   "link": "https://sunnah.com/bukhari:5855",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/5855",
+   "pieces": [
+    "If you want to put on your shoes, put on the right shoe first; and if you want to take them off, take the left one first"
+   ],
+   "trail": 1,
+   "fr": "« Quand tu te chausses, commence par le pied droit, et quand tu te déchausses, commence par le gauche. »",
+   "en": "“If you want to put on your shoes, put on the right shoe first; and if you want to take them off, take the left one first…”",
+   "src": "Narrated Abu Huraira: Allah's Messenger (ﷺ) said, \"If you want to put on your shoes, put on the right shoe first; and if you want to take them off, take the left one first. Let the right shoe be the first to be put on and the last to be taken off.\"",
+   "pos": 6484
+  },
+  {
+   "n": 138,
+   "file": "rappels.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "887",
+   "ref": "Sahih al-Bukhari 887",
+   "link": "https://sunnah.com/bukhari:887",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/887",
+   "pieces": [
+    "If I had not found it hard for my followers or the people, I would have ordered them to clean their teeth with Siwak for every prayer."
+   ],
+   "fr": "« Si je n'avais pas craint de trop charger ma communauté, je lui aurais ordonné le siwak à chaque prière. »",
+   "en": "“If I had not found it hard for my followers or the people, I would have ordered them to clean their teeth with Siwak for every prayer.”",
+   "src": "Narrated Abu Huraira: Allah's Messenger (ﷺ) said, \"If I had not found it hard for my followers or the people, I would have ordered them to clean their teeth with Siwak for every prayer.\"",
+   "pos": 6754
+  },
+  {
+   "n": 139,
+   "file": "rappels.js",
+   "kind": "tr-fr",
+   "coll": "muslim",
+   "num": "2995 a",
+   "ref": "Sahih Muslim 2995a",
+   "link": "https://sunnah.com/muslim:2995a",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/muslim/hadiths/2995%20a",
+   "pieces": [
+    "When one of you yawns, he should keep his mouth shut with the help of his hand"
+   ],
+   "trail": 1,
+   "fr": "« Quand l'un de vous bâille, qu'il mette sa main sur sa bouche »",
+   "en": "“When one of you yawns, he should keep his mouth shut with the help of his hand…”",
+   "src": "The son of Abu Said al-Khudri reported on the authority of his father that Allah's Messenger (ﷺ) said: When one of you yawns, he should keep his mouth shut with the help of his hand, for it is the devil that enters therein.",
+   "pos": 7012
+  },
+  {
+   "n": 140,
+   "file": "rappels.js",
+   "kind": "tr-fr",
+   "coll": "hisn",
+   "num": "214",
+   "ref": "Hisn al-Muslim 214",
+   "link": "https://sunnah.com/hisn:214",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=3",
+   "pieces": [
+    "Whenever we went up a hill we would say Allāhu Akbar (Allah is the Most Great) and when we descended we would say Subḥānallāh (Glory is to Allah)."
+   ],
+   "fr": "« Quand nous montions, nous disions Allahou akbar, et quand nous descendions, Subhân Allah. »",
+   "en": "“Whenever we went up a hill we would say Allāhu Akbar (Allah is the Most Great) and when we descended we would say Subḥānallāh (Glory is to Allah).”",
+   "src": "-- Jabir (ra), said: Whenever we went up a hill we would say Allāhu Akbar (Allah is the Most Great) and when we descended we would say Subḥānallāh (Glory is to Allah). Reference: Al-Bukhari, cf. Al-Asqalani, Fathul-Bari 6/135.",
+   "pos": 8211
+  },
+  {
+   "n": 141,
+   "file": "rappels.js",
+   "kind": "tr-fr",
+   "coll": "muslim",
+   "num": "721 a",
+   "ref": "Sahih Muslim 721a",
+   "link": "https://sunnah.com/muslim:721a",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/muslim/hadiths/721%20a",
+   "pieces": [
+    "My friend (the Holy Prophet, may peace be upon him) has instructed me to do three things: three fasts during every month, two rak'ahs of the forenoon prayer, and observing Witr prayer before going to bed."
+   ],
+   "fr": "« Mon ami ﷺ m'a recommandé trois choses : jeûner trois jours par mois, prier les deux rak'ât de Duhâ, et faire le witr avant de dormir. »",
+   "en": "“My friend (the Holy Prophet, may peace be upon him) has instructed me to do three things: three fasts during every month, two rak'ahs of the forenoon prayer, and observing Witr prayer before going to bed.”",
+   "src": "Abu Huraira reported. My friend (the Holy Prophet, may peace be upon him) has instructed me to do three things: three fasts during every month, two rak'ahs of the forenoon prayer, and observing Witr prayer before going to bed.",
+   "pos": 9006
+  },
+  {
+   "n": 142,
+   "file": "rappels.js",
+   "kind": "tr-fr",
+   "coll": "tirmidhi",
+   "num": "2516",
+   "ref": "Jami` at-Tirmidhi 2516",
+   "link": "https://sunnah.com/tirmidhi:2516",
+   "grade": [
+    "Hasan"
+   ],
+   "api": "collections/tirmidhi/hadiths/2516",
+   "pieces": [
+    "When you ask, ask Allah"
+   ],
+   "trail": 1,
+   "fr": "« Si tu demandes, demande à Allah. »",
+   "en": "“When you ask, ask Allah…”",
+   "src": "Ibn 'Abbas narrated: \"I was behind the Prophet(s.a.w) one day when he said: 'O boy! I will teach you a statement: Be mindful of Allah and He will protect you. Be mindful of Allah and you will find Him before you. When you ask, ask Allah, and when you seek aid, seek Allah's aid. Know that if the entire creation were to gather together to do something to benefit you- you would never get any benefit except that Allah had written for you. And if they were to gather to do something to harm you- you would never be harmed except that Allah had written for you. The pens are lifted and the pages are dried.'\"",
+   "pos": 9382
+  },
+  {
+   "n": 143,
+   "file": "repetitions.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "98",
+   "ref": "Hisn al-Muslim 98",
+   "link": "https://sunnah.com/hisn:98",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "O Allah, we ask for your peace and blessings upon our Prophet Muhammad."
+   ],
+   "fr": "Ô Allah, prie sur notre Prophète Muhammad et accorde-lui le salut.",
+   "key": "fr",
+   "en": "O Allah, we ask for your peace and blessings upon our Prophet Muhammad.",
+   "src": "Allāhumma ṣalli wa sallim `alā nabiyyinā Muḥammad. O Allah, we ask for your peace and blessings upon our Prophet Muhammad. (Recite ten times in Arabic.) Reference: The Prophet (ﷺ) said: \"Who recites blessings upon me ten times in the morning and ten times in the evening will obtain my intercession on the Day of Resurrection.\" At-Tabarani reported this Hadith together with two chains of transmission. One of them is reliable (Jayyid). See Haythami's Majma'uz-Zawa'id 10/120, and Al-Albani's Sahihut-Targhib wat-Tarhib 1/273.",
+   "pos": 270
+  },
+  {
+   "n": 144,
+   "file": "repetitions.js",
+   "kind": "tr-fr",
+   "coll": "muslim",
+   "num": "408",
+   "ref": "Sahih Muslim 408",
+   "link": "https://sunnah.com/muslim:408",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/muslim/hadiths/408",
+   "pieces": [
+    "He who blesses me once, Allah would bless him ten times."
+   ],
+   "fr": "« Quiconque prie sur moi une seule fois, Allah prie sur lui dix fois »",
+   "en": "“He who blesses me once, Allah would bless him ten times.”",
+   "src": "Abu Huraira reported: The Messenger of Allah (ﷺ) said: He who blesses me once, Allah would bless him ten times.",
+   "pos": 409
+  },
+  {
+   "n": 145,
+   "file": "repetitions.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "96",
+   "ref": "Hisn al-Muslim 96",
+   "link": "https://sunnah.com/hisn:96",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "I seek the forgiveness of Allah and repent to Him."
+   ],
+   "fr": "Je demande pardon à Allah et je me repens à Lui.",
+   "key": "fr",
+   "en": "I seek the forgiveness of Allah and repent to Him.",
+   "src": "Astaghfirullāha wa atūbu ilayh. I seek the forgiveness of Allah and repent to Him. (Recite one hundred times in Arabic during the day.) Reference: Al-Bukhari, cf. Al-Asqalani, Fathul-Bari 11/101, Muslim 4/2075.",
+   "pos": 678
+  },
+  {
+   "n": 146,
+   "file": "repetitions.js",
+   "kind": "tr-fr",
+   "coll": "muslim",
+   "num": "2702 b",
+   "ref": "Sahih Muslim 2702b",
+   "link": "https://sunnah.com/muslim:2702b",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/muslim/books/48/hadiths?limit=100&page=1",
+   "pieces": [
+    "I seek repentance from Him a hundred times a day."
+   ],
+   "lead": 1,
+   "fr": "« Je me repens à Lui cent fois par jour »",
+   "en": "“…I seek repentance from Him a hundred times a day.”",
+   "src": "Al-Agharr al-Muzani who was from amongst the Companions of Allah's Messenger (ﷺ) reported that Ibn 'Umar stated to him that Allah's Messenger (may peace 'be upon him) said: O people, seek repentance from Allah. Verily, I seek repentance from Him a hundred times a day.",
+   "pos": 702
+  },
+  {
+   "n": 147,
+   "file": "repetitions.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "6307",
+   "ref": "Sahih al-Bukhari 6307",
+   "link": "https://sunnah.com/bukhari:6307",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/6307",
+   "pieces": [
+    "more than seventy times"
+   ],
+   "fr": "« plus de soixante-dix fois »",
+   "en": "“more than seventy times”",
+   "src": "Narrated Abu Huraira: I heard Allah's Messenger (ﷺ) saying.\" By Allah! I ask for forgiveness from Allah and turn to Him in repentance more than seventy times a day.\"",
+   "pos": 838
+  },
+  {
+   "n": 148,
+   "file": "repetitions.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "91",
+   "ref": "Hisn al-Muslim 91",
+   "link": "https://sunnah.com/hisn:91",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "Glory is to Allah and praise is to Him."
+   ],
+   "fr": "Gloire et louange à Allah.",
+   "key": "fr",
+   "en": "Glory is to Allah and praise is to Him.",
+   "src": "Subḥānallāhi wa biḥamdih. Glory is to Allah and praise is to Him. (Recite one hundred times in Arabic). Reference: \"Whoever recites this one hundred times in the morning and in the evening will not be surpassed on the Day of Resurrection by anyone having done better than this except for someone who had recited it more. \" Al-Bukhari 4/2071.",
+   "pos": 1040
+  },
+  {
+   "n": 149,
+   "file": "repetitions.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "93",
+   "ref": "Hisn al-Muslim 93",
+   "link": "https://sunnah.com/hisn:93",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "None has the right to be worshipped but Allah alone, Who has no partner. His is the dominion and His is the praise and He is Able to do all things."
+   ],
+   "fr": "Nulle divinité sauf Allah, Seul, sans associé. À Lui la royauté, à Lui la louange, et Il est capable de toute chose.",
+   "key": "fr",
+   "en": "None has the right to be worshipped but Allah alone, Who has no partner. His is the dominion and His is the praise and He is Able to do all things.",
+   "src": "Lā ilāha illallāhu waḥdahu lā sharīka lah, lahu ‘l-mulku walahu ‘l-ḥamd, wa huwa `alā kulli shay'in qadīr. None has the right to be worshipped but Allah alone, Who has no partner. His is the dominion and His is the praise and He is Able to do all things. (Recite 100 times in Arabic upon rising in the morning). Reference: Whoever recites this one hundred times a day will have the reward of freeing ten slaves. One hundred Hasanaat (rewards) will be written for him and one hundred misdeeds will be washed away. He will be shielded from Satan until the evening. No one will be able to present anything better than this except for someone who has recited more than this. Al-Bukhari 4/95, Muslim 4/2071.",
+   "pos": 1445
+  },
+  {
+   "n": 150,
+   "file": "repetitions.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "3293",
+   "ref": "Sahih al-Bukhari 3293",
+   "link": "https://sunnah.com/bukhari:3293",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/3293",
+   "pieces": [
+    "If one says one-hundred times in one day",
+    "one will get the reward of manumitting ten slaves, and one-hundred good deeds will be written in his account, and one-hundred bad deeds will be wiped off or erased from his account, and on that day he will be protected from the morning till evening from Satan"
+   ],
+   "trail": 1,
+   "fr": "« Celui qui la dit cent fois dans une journée a la récompense de dix esclaves affranchis ; cent bonnes actions lui sont inscrites, cent péchés lui sont effacés, et elle le protège du diable ce jour-là jusqu'au soir »",
+   "en": "“If one says one-hundred times in one day … one will get the reward of manumitting ten slaves, and one-hundred good deeds will be written in his account, and one-hundred bad deeds will be wiped off or erased from his account, and on that day he will be protected from the morning till evening from Satan…”",
+   "src": "Narrated Abu Huraira: Allah's Messenger (ﷺ) said, \"If one says one-hundred times in one day: \"None has the right to be worshipped but Allah, the Alone Who has no partners, to Him belongs Dominion and to Him belong all the Praises, and He has power over all things (i.e. Omnipotent)\", one will get the reward of manumitting ten slaves, and one-hundred good deeds will be written in his account, and one-hundred bad deeds will be wiped off or erased from his account, and on that day he will be protected from the morning till evening from Satan, and nobody will be superior to him except one who has done more than that which he has done.\"",
+   "pos": 1469
+  },
+  {
+   "n": 151,
+   "file": "repetitions.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "22",
+   "ref": "Hisn al-Muslim 22",
+   "link": "https://sunnah.com/hisn:22",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "There is no might and no power except by Allah."
+   ],
+   "fr": "Il n'y a de force ni de puissance qu'en Allah.",
+   "key": "fr",
+   "en": "There is no might and no power except by Allah.",
+   "src": "Repeat what the Mu'adh-dhin says, except for when he says: Hayya 'alas-Salāh (hasten to the prayer) and Hayya 'alal-Falāh (hasten to salvation). Here you should say: Lā ḥawla wa lā quwwata 'illā billāh. There is no might and no power except by Allah. Reference: Al-Bukhari 1/152, Muslim 1/288.",
+   "pos": 1988
+  },
+  {
+   "n": 152,
+   "file": "repetitions.js",
+   "kind": "tr-fr",
+   "coll": "muslim",
+   "num": "2704 a",
+   "ref": "Sahih Muslim 2704a",
+   "link": "https://sunnah.com/muslim:2704a",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/muslim/books/48/hadiths?limit=100&page=1",
+   "pieces": [
+    "a treasure from amongst the treasures of Paradise"
+   ],
+   "fr": "« Un trésor parmi les trésors du Paradis »",
+   "en": "“a treasure from amongst the treasures of Paradise”",
+   "src": "Abu Musa reported: We were along with Allah's Messenger (ﷺ) on a journey when the people began to pronounce \"Allahu Akbar\" in a loud voice. Thereupon Allah's Messenger (ﷺ) said: O people, show mercy to yourselves for you are not calling One who is deaf or absent. Verily, you are calling One who is All-Hearing (and) Near to you and is with you. Abu Musa said that he had been behind him (the Prophet) and reciting: \"There is neither might nor power but that of Allah.\" He (the Prophet), while addressing 'Abdullah b. Qais, said: Should I not direct you to a treasure from amongst the treasures of Paradise? I ('Abdullah b. Qais) said: Allah's Messenger, do it, of course. Thereupon he (the Prophet) said: Then recite: \"There is no might and no power but that of Allah.\"",
+   "pos": 2012
+  },
+  {
+   "n": 153,
+   "file": "repetitions.js",
+   "kind": "@fr",
+   "coll": "tirmidhi",
+   "num": "3524",
+   "ref": "Jami` at-Tirmidhi 3524",
+   "link": "https://sunnah.com/tirmidhi:3524",
+   "grade": [
+    "Hasan"
+   ],
+   "api": "collections/tirmidhi/hadiths/3524",
+   "pieces": [
+    "O Living, O Self-Sustaining Sustainer! In Your Mercy do I seek relief"
+   ],
+   "fr": "Ô Vivant, ô Subsistant, par Ta miséricorde j'implore secours.",
+   "key": "fr",
+   "en": "O Living, O Self-Sustaining Sustainer! In Your Mercy do I seek relief",
+   "src": "Anas bin Malik said: “Whenever a matter would distress him, the Prophet (ﷺ) would say: ‘O Living, O Self-Sustaining Sustainer! In Your Mercy do I seek relief (Yā Ḥayyu yā Qayyūm, bi-raḥmatika astaghīth).’” And with this chain, that he said: “The Messenger of Allah (ﷺ) said: ‘Be constant with: “O Possessor of Majesty and Honor (Yā Dhal-Jalāli wal-Ikrām).’”",
+   "pos": 2323
+  },
+  {
+   "n": 154,
+   "file": "repetitions.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "86",
+   "ref": "Hisn al-Muslim 86",
+   "link": "https://sunnah.com/hisn:86",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "In the Name of Allah, Who with His Name nothing can cause harm in the earth nor in the heavens, and He is the All-Hearing, the All-Knowing."
+   ],
+   "fr": "Au nom d'Allah, avec le nom duquel rien sur terre ni au ciel ne peut nuire. Il est l'Audient, l'Omniscient.",
+   "key": "fr",
+   "en": "In the Name of Allah, Who with His Name nothing can cause harm in the earth nor in the heavens, and He is the All-Hearing, the All-Knowing.",
+   "src": "Bismillāhi ‘l-ladhī lā yaḍurru ma`a-smihi shay'un fil-'arḍi wa lā fis-samā' wa huwas-Samī `ul-`Alīm. In the Name of Allah, Who with His Name nothing can cause harm in the earth nor in the heavens, and He is the All-Hearing, the All-Knowing. (Recite three times in Arabic). Reference: \"Whoever recites it three times in the morning will not be afflicted by any calamity before evening, and whoever recites it three times in the evening will not be overtaken by any calamity before morning.\" Abu Dawud 4/323, At-Tirmidhi 5/465, Ibn Majah 2/332, Ahmad. Ibn Majah's chain of transmission is good (Hasan), Ibn Baz, p. 39.",
+   "pos": 3093
+  },
+  {
+   "n": 155,
+   "file": "repetitions.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "87",
+   "ref": "Hisn al-Muslim 87",
+   "link": "https://sunnah.com/hisn:87",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad (peace and blessings of Allah be upon him) as my Prophet."
+   ],
+   "fr": "Je suis satisfait d'Allah comme Seigneur, de l'Islam comme religion et de Muhammad ﷺ comme Prophète.",
+   "key": "fr",
+   "en": "I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad (peace and blessings of Allah be upon him) as my Prophet.",
+   "src": "Raḍītu billāhi Rabba, wa bil-Islāmi dīna, wa bi-Muḥammadin (ṣallallāhu `alayhi wa sallama) nabiyya. I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad (peace and blessings of Allah be upon him) as my Prophet. (Recite three times in Arabic.) Reference: \"Allah has promised that anyone who says this three times every morning or evening will be pleased on the Day of Resurrection.\" Ahmad 4/ 337, An-Nasa'i, 'Amalul-Yawm wal-Laylah p. 4, Ibn As-Sunni (no. 68), At-Tirmidhi 5/465. Its chain of transmission is good (Hasan), Ibn Baz, p. 39.",
+   "pos": 3320
+  },
+  {
+   "n": 156,
+   "file": "repetitions.js",
+   "kind": "@fr",
+   "coll": "hisn",
+   "num": "66",
+   "ref": "Hisn al-Muslim 66",
+   "link": "https://sunnah.com/hisn:66",
+   "grade": [],
+   "api": "collections/hisn/books/1/hadiths?limit=100&page=1",
+   "pieces": [
+    "I seek the forgiveness of Allah"
+   ],
+   "fr": "Je demande pardon à Allah.",
+   "key": "fr",
+   "en": "I seek the forgiveness of Allah",
+   "src": "Astaghfirullāh (three times) Allāhumma antas-salām, wa minkas-salām, tabārakta yā dhal-Jalāli wal-'Ikrām. I seek the forgiveness of Allah (three times). O Allah, You are Peace and from You comes peace. Blessed are You, O Owner of majesty and honor. Reference: Muslim 1/414.",
+   "pos": 3539
+  },
+  {
+   "n": 157,
+   "file": "sens.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "4474",
+   "ref": "Sahih al-Bukhari 4474",
+   "link": "https://sunnah.com/bukhari:4474",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/4474",
+   "pieces": [
+    "Al-Sab'a Al-Mathani (i.e. seven repeatedly recited Verses) and the Grand Qur'an"
+   ],
+   "fr": "« les sept versets répétés et le Coran sublime »",
+   "en": "“Al-Sab'a Al-Mathani (i.e. seven repeatedly recited Verses) and the Grand Qur'an”",
+   "src": "Narrated Abu Sa`id bin Al-Mu'alla: While I was praying in the Mosque, Allah's Messenger (ﷺ) called me but I did not respond to him. Later I said, \"O Allah's Messenger! I was praying.\" He said, \"Didn't Allah say'--\"Give your response to Allah (by obeying Him) and to His Apostle when he calls you.\" (8.24) He then said to me, \"I will teach you a Sura which is the greatest Sura in the Qur'an, before you leave the Mosque.\" Then he got hold of my hand, and when he intended to leave (the Mosque), I said to him, \"Didn't you say to me, 'I will teach you a Sura which is the greatest Sura in the Qur'an?' He said, \"Al-Hamdu-Li l-lah Rabbi-l-`alamin (i.e. Praise be to Allah, the Lord of the worlds) which is Al-Sab'a Al-Mathani (i.e. seven repeatedly recited Verses) and the Grand Qur'an which has been given to me.\"",
+   "pos": 1692
+  },
+  {
+   "n": 158,
+   "file": "sens.js",
+   "kind": "tr-fr",
+   "coll": "muslim",
+   "num": "395 a",
+   "ref": "Sahih Muslim 395a",
+   "link": "https://sunnah.com/muslim:395a",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/muslim/hadiths/395%20a",
+   "pieces": [
+    "My servant will receive what he asks for"
+   ],
+   "fr": "« Mon serviteur aura ce qu'il a demandé »",
+   "en": "“My servant will receive what he asks for”",
+   "src": "Abu Huraira reported: The Messenger of Allah (ﷺ) said: If anyone observes prayer in which he does not recite Umm al-Qur'an, It is deficient [he said this three times] and not complete. It was said to Abu Huraira: At times we are behind the Imam. He said: Recite it inwardly, for he had heard the Messenger of Allah (ﷺ) declare that Allah the Exalted had said: I have divided the prayer into two halves between Me and My servant, and My servant will receive what he asks. When the servant says: Praise be to Allah, the Lord of the universe, Allah the Most High says: My servant has praised Me. And when he (the servant) says: The Most Compassionate, the Merciful, Allah the Most High says: My servant has lauded Me. And when he (the servant) says: Master of the Day of judg- ment, He remarks: My servant has glorified Me. and sometimes He would say: My servant entrusted (his affairs) to Me. And when he (the worshipper) says: Thee do we worship and of Thee do we ask help, He (Allah) says: This is between Me and My servant, and My servant will receive what he asks for. Then, when he (the worshipper) says: Guide us to the straight path, the path of those to whom Thou hast been Gracious not of those who have incurred Thy displeasure, nor of those who have gone astray, He (Allah) says: This is for My servant, and My servant will receive what he asks for. Sufyan said: 'Ala b. 'Abd al-Rahman b. Ya'qub narrated it to me when I went to him and he was confined to his home on account of illness, and I asked him about it.",
+   "pos": 1917
+  },
+  {
+   "n": 160,
+   "file": "sens.js",
+   "kind": "tr-fr",
+   "coll": "muslim",
+   "num": "400 a",
+   "ref": "Sahih Muslim 400a",
+   "link": "https://sunnah.com/muslim:400a",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/muslim/hadiths/400%20a",
+   "pieces": [
+    "A Sura has just been revealed to me"
+   ],
+   "fr": "« Une sourate vient de m'être révélée »",
+   "en": "“A Sura has just been revealed to me”",
+   "src": "Anas reported: One day the Messenger of Allah (ﷺ) was sitting amongst us that he dozed off. He then raised his head smilingly. We said: What makes you smile. Messenger of Allah? He said: A Sura has just been revealed to me, and then recited: In the name of Allah, the Compassionate, the Merciful. Verily We have given thee Kauthar (fount of abundance). Therefore turn to thy Lord for prayer and offer sacrifice, and surely thy enemy is cut off (from the good). Then he (the Holy Prophet) said: Do you know what Kauthar is? We said: Allah and His Messenger know best. The Prophet (ﷺ) said: It (Kauthar) is a canal which my Lord, the Exalted and Glorious has promised me, and there is an abundance of good in it. It is a cistern and my people would come to it on the Day of Resurrection, and tumblers there would be equal to the number of stars. A servant would be turned away from (among the people gathered there). Upon this I would say: My Lord, he is one of my people, and He (the Lord) would say: You do not know that he innovated new things (in Islam) after you. Ibn Hujr made this addition in the hadith:\" He (the Holy Prophet) was sitting amongst us in the mosque, and He (Allah) said: (You don't know) what he innovated after you\"",
+   "pos": 6179
+  },
+  {
+   "n": 161,
+   "file": "sens.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "4971",
+   "ref": "Sahih al-Bukhari 4971",
+   "link": "https://sunnah.com/bukhari:4971",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/4971",
+   "pieces": [
+    "May you perish! You gathered us only for this reason?"
+   ],
+   "fr": "« Que tu périsses ! C'est pour ça que tu nous as réunis ? »",
+   "en": "“May you perish! You gathered us only for this reason?”",
+   "src": "Narrated Ibn `Abbas: When the Verse:-- 'And warn your tribe of near kindred.' (26.214) was revealed. Allah's Messenger (ﷺ) went out, and when he had ascended As-Safa mountain, he shouted, \"O Sabahah!\" The people said, \"Who is that?\" \"Then they gathered around him, whereupon he said, \"Do you see? If I inform you that cavalrymen are proceeding up the side of this mountain, will you believe me?\" They said, \"We have never heard you telling a lie.\" Then he said, \"I am a plain warner to you of a coming severe punishment.\" Abu Lahab said, \"May you perish! You gathered us only for this reason? \" Then Abu Lahab went away. So the \"Surat:--ul--LAHAB\" 'Perish the hands of Abu Lahab!' (111.1) was revealed.",
+   "pos": 10943
+  },
+  {
+   "n": 162,
+   "file": "sens.js",
+   "kind": "tr-fr",
+   "coll": "muslim",
+   "num": "1355 a",
+   "ref": "Sahih Muslim 1355a",
+   "link": "https://sunnah.com/muslim:1355a",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/muslim/hadiths/1355%20a",
+   "pieces": [
+    "Allah held back the elephants from Mecca"
+   ],
+   "lead": 1,
+   "trail": 1,
+   "fr": "« Allah a retenu l'Éléphant loin de La Mecque »",
+   "en": "“…Allah held back the elephants from Mecca…”",
+   "src": "Abu Huraira, (Allah be pleased with him) reported. When Allah, the Exalted and Majestic, granted Allah's Messenger (ﷺ) victory over Mecca, he stood before people and praised and extolled Allah and then said: Verily Allah held back the elephants from Mecca and gave the domination of it to His Messenger and believers, and it (this territory) was not violable to anyone before me and it was made violable to me for an hour of a day, and it shall not be violable to anyone after me. So neither molest the game, nor weed out thorns from it. And it is not lawful for anyone to pick up a thing dropped but one who makes public announcement of it. And it a relative of anyone is killed he is entitled to opt for one of two things. Either he should be paid blood-money or he can take life as (a just retribution). 'Abbas (Allah be pleased with him) said: Allah's Messenger, but Idhkhir (a kind of herbage), for we use it for our graves and for our houses, whereupon Allah's Messenger (ﷺ) said: With the exception of Idhkhir. A person known as Abu Shah, one of the people of Yemen, stood up and said: Messenger of Allah, (kindly) write it for me. Thereupon Allah's Messenger (ﷺ) said I Write it for Abu Shah. Walid said: I asked al-Auzai': What did his saying mean:\" Write it for me, Messenger of Allah\"? He said: This very address that he had heard from Allah's Messenger (ﷺ).",
+   "pos": 14795
+  },
+  {
+   "n": 163,
+   "file": "sens.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "2371",
+   "ref": "Sahih al-Bukhari 2371",
+   "link": "https://sunnah.com/bukhari:2371",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/2371",
+   "pieces": [
+    "the general unique verse which is applicable to everything"
+   ],
+   "fr": "« verset unique qui englobe tout »",
+   "en": "“the general unique verse which is applicable to everything”",
+   "src": "Narrated Abu Huraira: Allah's Messenger (ﷺ) said, \"Keeping horses may be a source of reward to some (man), a shelter to another (i.e. means of earning one's living), or a burden to a third. He to whom the horse will be a source of reward is the one who keeps it in Allah's Cause (prepare it for holy battles) and ties it by a long rope in a pasture (or a garden). He will get a reward equal to what its long rope allows it to eat in the pasture or the garden, and if that horse breaks its rope and crosses one or two hills, then all its footsteps and its dung will be counted as good deeds for its owner; and if it passes by a river and drinks from it, then that will also be regarded as a good deed for its owner even if he has had no intention of watering it then. Horses are a shelter from poverty to the second person who keeps horses for earning his living so as not to ask others, and at the same time he gives Allah's right (i.e. rak`at) (from the wealth he earns through using them in trading etc.,) and does not overburden them. He who keeps horses just out of pride and for showing off and as a means of harming the Muslims, his horses will be a source of sins to him.\" When Allah's Messenger (ﷺ) was asked about donkeys, he replied, \"Nothing particular was revealed to me regarding them except the general unique verse which is applicable to everything: \"Whoever does goodness equal to the weight of an atom (or small ant) shall see it (its reward) on the Day of Resurrection.\"",
+   "pos": 20762
+  },
+  {
+   "n": 164,
+   "file": "sens.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "4950",
+   "ref": "Sahih al-Bukhari 4950",
+   "link": "https://sunnah.com/bukhari:4950",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/4950",
+   "pieces": [
+    "O Muhammad! I think that your Satan has forsaken you, for I have not seen him with you for two or three nights!"
+   ],
+   "fr": "« Muhammad, j'espère que ton démon t'a laissé : je ne l'ai pas vu s'approcher de toi depuis deux ou trois nuits. »",
+   "en": "“O Muhammad! I think that your Satan has forsaken you, for I have not seen him with you for two or three nights!”",
+   "src": "Narrated Jundub bin Sufyan: Once Allah's Messenger (ﷺ) became sick and could not offer his night prayer (Tahajjud) for two or three nights. Then a lady (the wife of Abu Lahab) came and said, \"O Muhammad! I think that your Satan has forsaken you, for I have not seen him with you for two or three nights!\" On that Allah revealed: 'By the fore-noon, and by the night when it darkens, your Lord (O Muhammad) has neither forsaken you, nor hated you.' (93.1-3)",
+   "pos": 25462
+  },
+  {
+   "n": 165,
+   "file": "tasbih.js",
+   "kind": "tr-fr",
+   "coll": "nasai",
+   "num": "1350",
+   "ref": "Sunan an-Nasa'i 1350",
+   "link": "https://sunnah.com/nasai:1350",
+   "grade": [
+    "Hasan"
+   ],
+   "api": "collections/nasai/hadiths/1350",
+   "pieces": [
+    "say each one twenty-five times, and include the tahlil among them"
+   ],
+   "fr": "« faites-en vingt-cinq chacune, et incluez-y le tahlîl »",
+   "en": "“say each one twenty-five times, and include the tahlil among them”",
+   "src": "It was narrated that Zaid bin Thabit said: \"They were commanded to say the tasbih thirty-three times following the prayer, and to say the tahmid thirty-three times, and to say the takbir thirty-four times, then a man from among the Ansar was told in a dream: 'Did the Messenger of Allah (ﷺ) command you to say the tasbih thirty-three times following the prayer, and to say the tahmid thirty-three times, and to say the takbir thirty-four times?' He said: 'Yes.' 'Instead of that, say each one twenty-five times, and include the tahlil among them.' The next morning he came to the Messenger of Allah (ﷺ) and told him about that, and he said: 'Do that.'\"",
+   "pos": 957
+  },
+  {
+   "n": 166,
+   "file": "tasbih.js",
+   "kind": "tr-fr",
+   "coll": "tirmidhi",
+   "num": "3410",
+   "ref": "Jami` at-Tirmidhi 3410",
+   "link": "https://sunnah.com/tirmidhi:3410",
+   "grade": [
+    "Hasan"
+   ],
+   "api": "collections/tirmidhi/hadiths/3410",
+   "pieces": [
+    "There are two characteristics over which a Muslim man does not guard, except that he enters Paradise. And indeed, they are easy, and those who act upon them are few"
+   ],
+   "fr": "« Deux pratiques qu'aucun musulman n'observe assidûment sans entrer au Paradis ; elles sont faciles, mais peu de gens les font. »",
+   "en": "“There are two characteristics over which a Muslim man does not guard, except that he enters Paradise. And indeed, they are easy, and those who act upon them are few”",
+   "src": "Abdullah bin `Amr [may Allah be pleased with both of them] said: “The Messenger of Allah (ﷺ) said: ‘There are two characteristics over which a Muslim man does not guard, except that he enters Paradise. And indeed, they are easy, and those who act upon them are few: He glorifies Allah at the end of every prayer ten times (saying Subḥān Allāh) and praises Him ten times saying (Al-Ḥamdulillāh) and extols His greatness ten times (saying Allāhu Akbar).’”He said: “And I have seen the Messenger of Allah (ﷺ) counting them with his hand. He said: ‘So this is one hundred and fifty with the tongue, and one thousand and five hundred on the Scale. When you go to bed, you glorify Him, extol His greatness, and praise Him a hundred times, so this is one hundred with the tongue and one thousand on the Scale. Which of you perform two thousand and five hundred evil deeds in a single day and night?’ They said: ‘How could we not guard over them?’ He said: ‘Shaitan comes to one of you when he is in his Salat and says: “Remember such and such, remember such and such” until he turns perhaps he will not do it. And he comes to him and he is lying down and makes him sleepy until he falls asleep.’”",
+   "pos": 1424
+  },
+  {
+   "n": 167,
+   "file": "tasbih.js",
+   "kind": "tr-fr",
+   "coll": "muslim",
+   "num": "2137 a",
+   "ref": "Sahih Muslim 2137a",
+   "link": "https://sunnah.com/muslim:2137a",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/muslim/hadiths/2137%20a",
+   "pieces": [
+    "The dearest phrases to Allah"
+   ],
+   "fr": "« les paroles les plus aimées d'Allah »",
+   "en": "“The dearest phrases to Allah”",
+   "src": "Samura b. Jundub reported: The Messenger of Allah (peace and blessings of Allah be upon him) said \"The dearest phrases to Allah are four: Subhan Allah (Hallowed be Allah), Al-Hamdulillah (Praise be to Allah), La ilaha illa-Allah (There is no deity but Allah), Allahu Akbar (Allah is Greater). There is no harm for you in which of them begin with (while remembering Allah). And do not give these names to your servants: Yasar and Rabah and Najih and Aflah.",
+   "pos": 1927
+  },
+  {
+   "n": 168,
+   "file": "tibb.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "5688",
+   "ref": "Sahih al-Bukhari 5688",
+   "link": "https://sunnah.com/bukhari:5688",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/books/76/hadiths?limit=100&page=1",
+   "pieces": [
+    "There is healing in black cumin for all diseases except death."
+   ],
+   "fr": "« Dans la graine noire, il y a une guérison contre toute maladie, sauf la mort. »",
+   "en": "“There is healing in black cumin for all diseases except death.”",
+   "src": "Narrated Abu Huraira: I heard Allah's Messenger (ﷺ) saying, \"There is healing in black cumin for all diseases except death.\"",
+   "pos": 579
+  },
+  {
+   "n": 169,
+   "file": "tibb.js",
+   "kind": "tr-fr",
+   "coll": "ibnmajah",
+   "num": "3319",
+   "ref": "Sunan Ibn Majah 3319",
+   "link": "https://sunnah.com/ibnmajah:3319",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/ibnmajah/hadiths/3319",
+   "pieces": [
+    "Season (your food) with olive oil and anoint yourselves with it, for it comes from a blessed tree."
+   ],
+   "fr": "« Mangez de l'huile d'olive et enduisez-vous-en, car elle provient d'un arbre béni. »",
+   "en": "“Season (your food) with olive oil and anoint yourselves with it, for it comes from a blessed tree.”",
+   "src": "It was narrated from ‘Umar that the Messenger of Allah (ﷺ) said: ‘Season (your food) with olive oil and anoint yourselves with it, for it comes from a blessed tree.”",
+   "pos": 934
+  },
+  {
+   "n": 170,
+   "file": "tibb.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "5445",
+   "ref": "Sahih al-Bukhari 5445",
+   "link": "https://sunnah.com/bukhari:5445",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/5445",
+   "pieces": [
+    "He who eats seven 'Ajwa dates every morning, will not be affected by poison or magic on the day he eats them."
+   ],
+   "fr": "« Celui qui mange 7 dattes 'Ajwa le matin, ni poison ni sorcellerie ne lui nuiront ce jour-là. »",
+   "en": "“He who eats seven 'Ajwa dates every morning, will not be affected by poison or magic on the day he eats them.”",
+   "src": "Narrated Sa`d: Allah's Messenger (ﷺ) said, \"He who eats seven 'Ajwa dates every morning, will not be affected by poison or magic on the day he eats them.\"",
+   "pos": 1305
+  },
+  {
+   "n": 171,
+   "file": "tibb.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "5692, 5693",
+   "ref": "Sahih al-Bukhari 5692",
+   "link": "https://sunnah.com/bukhari:5692",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/books/76/hadiths?limit=100&page=1",
+   "pieces": [
+    "Treat with the Indian incense, for it has healing for seven diseases; it is to be sniffed by one having throat trouble, and to be put into one side of the mouth of one suffering from pleurisy."
+   ],
+   "fr": "« Utilisez ce bois d'Inde, il contient 7 remèdes ; on l'inhale contre l'angine et on l'applique contre la pleurésie. »",
+   "en": "“Treat with the Indian incense, for it has healing for seven diseases; it is to be sniffed by one having throat trouble, and to be put into one side of the mouth of one suffering from pleurisy.”",
+   "src": "Narrated Um Qais bint Mihsan: I heard the Prophet (ﷺ) saying, \"Treat with the Indian incense, for it has healing for seven diseases; it is to be sniffed by one having throat trouble, and to be put into one side of the mouth of one suffering from pleurisy.\" Once I went to Allah's Messenger (ﷺ) with a son of mine who would not eat any food, and the boy passed urine on him whereupon he asked for some water and sprinkled it over the place of urine.",
+   "pos": 1693
+  },
+  {
+   "n": 172,
+   "file": "tibb.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "5417",
+   "ref": "Sahih al-Bukhari 5417",
+   "link": "https://sunnah.com/bukhari:5417",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/5417",
+   "pieces": [
+    "The Talbina soothes the heart of the patient and relieves him from some of his sadness."
+   ],
+   "fr": "« La talbina apaise le cœur du malade et dissipe une partie de la tristesse. »",
+   "en": "“The Talbina soothes the heart of the patient and relieves him from some of his sadness.”",
+   "src": "Narrated `Aisha: (the wife of the Prophet) that whenever one of her relatives died, the women assembled and then dispersed (returned to their houses) except her relatives and close friends. She would order that a pot of Talbina be cooked. Then Tharid (a dish prepared from meat and bread) would be prepared and the Talbina would be poured on it. `Aisha would say (to the women),\"Eat of it, for I heard Allah's Messenger (ﷺ) saying, 'The Talbina soothes the heart of the patient and relieves him from some of his sadness.' \"",
+   "pos": 2098
+  },
+  {
+   "n": 174,
+   "file": "tibb.js",
+   "kind": "tr-fr",
+   "coll": "ibnmajah",
+   "num": "3062",
+   "ref": "Sunan Ibn Majah 3062",
+   "link": "https://sunnah.com/ibnmajah:3062",
+   "grade": [
+    "Hasan"
+   ],
+   "api": "collections/ibnmajah/hadiths/3062",
+   "pieces": [
+    "The water of Zamzam is for whatever it is drunk for."
+   ],
+   "fr": "« L'eau de Zamzam est ce pour quoi on la boit. »",
+   "en": "“The water of Zamzam is for whatever it is drunk for.”",
+   "src": "It was narrated that Jabir bin ‘Abdullah said: “I heard the Messenger of Allah (ﷺ) say: ‘The water of Zamzam is for whatever it is drunk for.’”",
+   "pos": 2776
+  },
+  {
+   "n": 175,
+   "file": "tibb.js",
+   "kind": "tr-fr",
+   "coll": "ibnmajah",
+   "num": "3497",
+   "ref": "Sunan Ibn Majah 3497",
+   "link": "https://sunnah.com/ibnmajah:3497",
+   "grade": [
+    "Hasan"
+   ],
+   "api": "collections/ibnmajah/hadiths/3497",
+   "pieces": [
+    "The best of your kohl is antimony, for it improves the eyesight and makes the hair (eyelashes) grow."
+   ],
+   "fr": "« Le meilleur de vos khôls est l'ithmid : il éclaircit la vue et fait pousser les cils. »",
+   "en": "“The best of your kohl is antimony, for it improves the eyesight and makes the hair (eyelashes) grow.”",
+   "src": "It was narrated from Ibn ‘Abbas that the Messenger of Allah (ﷺ) said: “The best of your kohl is antimony, for it improves the eyesight and makes the hair (eyelashes) grow.”",
+   "pos": 3092
+  },
+  {
+   "n": 176,
+   "file": "tibb.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "5708",
+   "ref": "Sahih al-Bukhari 5708",
+   "link": "https://sunnah.com/bukhari:5708",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/books/76/hadiths?limit=100&page=1",
+   "pieces": [
+    "Truffles are like Manna (i.e. they grow naturally without man's care) and their water heals eye diseases."
+   ],
+   "fr": "« La truffe fait partie de la manne, et son eau est un remède pour l'œil. »",
+   "en": "“Truffles are like Manna (i.e. they grow naturally without man's care) and their water heals eye diseases.”",
+   "src": "Narrated Sa`id bin Zaid: I heard the Prophet (ﷺ) saying, \"Truffles are like Manna (i.e. they grow naturally without man's care) and their water heals eye diseases.\"",
+   "pos": 3435
+  },
+  {
+   "n": 177,
+   "file": "tibb.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "5696",
+   "ref": "Sahih al-Bukhari 5696",
+   "link": "https://sunnah.com/bukhari:5696",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/books/76/hadiths?limit=100&page=1",
+   "pieces": [
+    "The best medicines you may treat yourselves with are cupping"
+   ],
+   "trail": 1,
+   "fr": "« Le meilleur de vos remèdes est la hijama. »",
+   "en": "“The best medicines you may treat yourselves with are cupping…”",
+   "src": "Narrated Anas: that he was asked about the wages of the one who cups others. He said, 'Allah's Messenger (ﷺ) was cupped by `Abd Taiba, to whom he gave two Sa of food and interceded for him with his masters who consequently reduced what they used to charge him daily. Then the Prophet (ﷺ) s said, \"The best medicines you may treat yourselves with are cupping and sea incense.' He added, \"You should not torture your children by treating tonsillitis by pressing the tonsils or the palate with the finger, but use incense.\"",
+   "pos": 4245
+  },
+  {
+   "n": 179,
+   "file": "tibb.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "5379",
+   "ref": "Sahih al-Bukhari 5379",
+   "link": "https://sunnah.com/bukhari:5379",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/5379",
+   "pieces": [
+    "saw him seeking to eat the pieces of gourd from the various sides of the dish."
+   ],
+   "lead": 1,
+   "fr": "« Je voyais le Prophète ﷺ rechercher la courge tout autour du plat. »",
+   "en": "“…saw him seeking to eat the pieces of gourd from the various sides of the dish.”",
+   "src": "Narrated Anas bin Malik: A tailor invited Allah's Messenger (ﷺ) to a meal which he had prepared. I went along with Allah's Messenger (ﷺ) and saw him seeking to eat the pieces of gourd from the various sides of the dish. Since that day I have liked to eat gourd. `Umar bin Abi Salama said: The Prophet, said to me, \"Eat with your right hand.\"",
+   "pos": 8043
+  },
+  {
+   "n": 184,
+   "file": "tibb.js",
+   "kind": "tr-fr",
+   "coll": "muslim",
+   "num": "2043",
+   "ref": "Sahih Muslim 2043",
+   "link": "https://sunnah.com/muslim:2043",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/muslim/hadiths/2043",
+   "pieces": [
+    "I saw Allah's Messenger (ﷺ) eating cucumber with fresh dates."
+   ],
+   "fr": "« Je voyais le Prophète ﷺ manger le concombre avec les dattes fraîches. »",
+   "en": "“I saw Allah's Messenger (ﷺ) eating cucumber with fresh dates.”",
+   "src": "'Abdullah b. Ja'far reported: I saw Allah's Messenger (ﷺ) eating cucumber with fresh dates.",
+   "pos": 10026
+  },
+  {
+   "n": 185,
+   "file": "tibb.js",
+   "kind": "tr-fr",
+   "coll": "tirmidhi",
+   "num": "1843",
+   "ref": "Jami` at-Tirmidhi 1843",
+   "link": "https://sunnah.com/tirmidhi:1843",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/tirmidhi/hadiths/1843",
+   "pieces": [
+    "The Prophet (ﷺ) would eat melon with fresh dates."
+   ],
+   "fr": "« Le Prophète ﷺ mangeait la pastèque avec les dattes fraîches. »",
+   "en": "“The Prophet (ﷺ) would eat melon with fresh dates.”",
+   "src": "Narrated 'Aishah: \"The Prophet (ﷺ) would eat melon with fresh dates.\" He said: There is something on about this from Anas. [Abu 'Eisa said:] This Hadith is Hasan Gharib. Some of them reported it form Hisham bin 'Urwah from his father in Mursal form from the Prophet (ﷺ), without mentioning \"from 'Aishah\" in it, And Yazid bin Ruman reported this Hadith from 'Urwah, from 'Aishah.",
+   "pos": 10382
+  },
+  {
+   "n": 187,
+   "file": "tibb.js",
+   "kind": "tr-fr",
+   "coll": "muslim",
+   "num": "2252 a",
+   "ref": "Sahih Muslim 2252a",
+   "link": "https://sunnah.com/muslim:2252a",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/muslim/hadiths/2252%20a",
+   "pieces": [
+    "musk is the best of scents"
+   ],
+   "lead": 1,
+   "trail": 1,
+   "fr": "« Le meilleur des parfums est le musc. »",
+   "en": "“…musk is the best of scents…”",
+   "src": "Abd Sa'id Khudri reported Allah's Messenger (ﷺ) as saying: There was a woman from Bani Isra'il who was short-statured and she walked in the company of two tall women with wooden sandals in her feet and a ring of gold made of plates with musk filled in them and then looked up, and musk is the best of scents; then she walked between two women and they (the people) did not recognise her, and she made a gesture with her hand like this, and Shu'ba shook his hand in order to give an indication how she shook her hand.",
+   "pos": 10986
+  },
+  {
+   "n": 188,
+   "file": "tibb.js",
+   "kind": "tr-fr",
+   "coll": "ibnmajah",
+   "num": "3315",
+   "ref": "Sunan Ibn Majah 3315",
+   "link": "https://sunnah.com/ibnmajah:3315",
+   "grade": [
+    "Da’if"
+   ],
+   "api": "collections/ibnmajah/hadiths/3315",
+   "pieces": [
+    "The best of your seasonings is salt."
+   ],
+   "fr": "« Le sel est le maître de votre nourriture. »",
+   "en": "“The best of your seasonings is salt.”",
+   "src": "It was narrated from Anas bin Malik that the Messenger of Allah (ﷺ) said: ‘The best of your seasonings is salt.”",
+   "pos": 11516
+  },
+  {
+   "n": 189,
+   "file": "tibb.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "5680",
+   "ref": "Sahih al-Bukhari 5680",
+   "link": "https://sunnah.com/bukhari:5680",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/books/76/hadiths?limit=100&page=1",
+   "pieces": [
+    "Healing is in three things: A gulp of honey, cupping, and branding with fire (cauterizing).",
+    "But I forbid my followers to use (cauterization) branding with fire."
+   ],
+   "joins": [
+    " "
+   ],
+   "fr": "« La guérison est dans trois : une gorgée de miel, une incision de hijama, une cautérisation par le feu ; et j'interdis à ma communauté la cautérisation. »",
+   "en": "“Healing is in three things: A gulp of honey, cupping, and branding with fire (cauterizing). But I forbid my followers to use (cauterization) branding with fire.”",
+   "src": "Narrated Ibn `Abbas: (The Prophet (ﷺ) said), \"Healing is in three things: A gulp of honey, cupping, and branding with fire (cauterizing).\" But I forbid my followers to use (cauterization) branding with fire.\"",
+   "pos": 11832
+  },
+  {
+   "n": 191,
+   "file": "tibb.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "5736",
+   "ref": "Sahih al-Bukhari 5736",
+   "link": "https://sunnah.com/bukhari:5736",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/books/76/hadiths?limit=100&page=1",
+   "pieces": [
+    "How do you know that Surat-al-Fatiha is a Ruqya?"
+   ],
+   "fr": "« Et qu'est-ce qui t'a dit qu'elle [Al-Fâtiha] est une roqya ? »",
+   "en": "“How do you know that Surat-al-Fatiha is a Ruqya?”",
+   "src": "Narrated Abu Sa`id Al-Khudri: Some of the companions of the Prophet (ﷺ) came across a tribe amongst the tribes of the Arabs, and that tribe did not entertain them. While they were in that state, the chief of that tribe was bitten by a snake (or stung by a scorpion). They said, (to the companions of the Prophet (ﷺ) ), \"Have you got any medicine with you or anybody who can treat with Ruqya?\" The Prophet's companions said, \"You refuse to entertain us, so we will not treat (your chief) unless you pay us for it.\" So they agreed to pay them a flock of sheep. One of them (the Prophet's companions) started reciting Surat-al-Fatiha and gathering his saliva and spitting it (at the snake-bite). The patient got cured and his people presented the sheep to them, but they said, \"We will not take it unless we ask the Prophet (whether it is lawful).\" When they asked him, he smiled and said, \"How do you know that Surat-al-Fatiha is a Ruqya? Take it (flock of sheep) and assign a share for me.\"",
+   "pos": 12582
+  },
+  {
+   "n": 192,
+   "file": "tibb.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "5675",
+   "ref": "Sahih al-Bukhari 5675",
+   "link": "https://sunnah.com/bukhari:5675",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/books/75/hadiths?limit=100&page=1",
+   "pieces": [
+    "Take away the disease, O the Lord of the people! Cure him as You are the One Who cures. There is no cure but Yours"
+   ],
+   "trail": 1,
+   "fr": "« Ô Seigneur des hommes ! Fais partir le mal, guéris, Tu es le Guérisseur ; il n'est de guérison que la Tienne. »",
+   "en": "“Take away the disease, O the Lord of the people! Cure him as You are the One Who cures. There is no cure but Yours…”",
+   "src": "Narrated `Aisha: Whenever Allah's Messenger (ﷺ) paid a visit to a patient, or a patient was brought to him, he used to invoke Allah, saying, \"Take away the disease, O the Lord of the people! Cure him as You are the One Who cures. There is no cure but Yours, a cure that leaves no disease.\"",
+   "pos": 13330
+  },
+  {
+   "n": 195,
+   "file": "tibb.js",
+   "kind": "tr-fr",
+   "coll": "bukhari",
+   "num": "1923",
+   "ref": "Sahih al-Bukhari 1923",
+   "link": "https://sunnah.com/bukhari:1923",
+   "grade": [
+    "Sahih"
+   ],
+   "api": "collections/bukhari/hadiths/1923",
+   "pieces": [
+    "Take Suhur as there is a blessing in it."
+   ],
+   "fr": "« Prenez le suhûr, car dans le suhûr il y a une bénédiction (baraka). »",
+   "en": "“Take Suhur as there is a blessing in it.”",
+   "src": "Narrated Anas bin Malik: The Prophet (ﷺ) said, \"Take Suhur as there is a blessing in it.\"",
+   "pos": 15195
+  },
+  {
+   "n": 196,
+   "file": "tibb.js",
+   "kind": "tr-fr",
+   "coll": "abudawud",
+   "num": "2355",
+   "ref": "Sunan Abi Dawud 2355",
+   "link": "https://sunnah.com/abudawud:2355",
+   "grade": [
+    "Da'if"
+   ],
+   "api": "collections/abudawud/hadiths/2355",
+   "pieces": [
+    "When one of you is fasting, he should break his fast with dates; but if he cannot get any, then (he should break his fast) with water, for water is purifying."
+   ],
+   "fr": "« Que celui qui jeûne rompe avec des dattes ; s'il n'en trouve pas, avec de l'eau, car elle est pure. »",
+   "en": "“When one of you is fasting, he should break his fast with dates; but if he cannot get any, then (he should break his fast) with water, for water is purifying.”",
+   "src": "Narrated Salman ibn Amir: The Prophet (ﷺ) said: When one of you is fasting, he should break his fast with dates; but if he cannot get any, then (he should break his fast) with water, for water is purifying.",
+   "pos": 15558
+  }
+ ]
+}

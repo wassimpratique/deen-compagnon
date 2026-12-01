@@ -504,7 +504,7 @@ DC_I18N.content("en", "salat", [
  {
   "n": "Takbîrat al-ihrâm",
   "d": "Standing, raise your hands (palms towards the Qibla, at shoulder or ear height) and say:",
-  "x": "<span class=\"tr-fr\" lang=\"fr\">« Allah est le plus grand »</span>"
+  "x": "“Allah is the Most Great”"
  },
  {
   "n": "Opening supplication (istiftâh)",
@@ -519,7 +519,7 @@ DC_I18N.content("en", "salat", [
  {
   "n": "Roukoû' (bowing)",
   "d": "Say « Allâhou akbar » as you bow (back straight, hands on the knees). Then say ×3:",
-  "x": "×3 — <span class=\"tr-fr\" lang=\"fr\">« Gloire à mon Seigneur, l'Immense »</span>"
+  "x": "×3 — “Glory to my Lord the Exalted”"
  },
  {
   "n": "Standing up again (I'tidâl)",
@@ -529,12 +529,12 @@ DC_I18N.content("en", "salat", [
  {
   "n": "Soujoûd (prostration)",
   "d": "« Allâhou akbar » as you go down. 7 points touch the ground (forehead, nose, hands, knees, toes). Say ×3:",
-  "x": "×3 — <span class=\"tr-fr\" lang=\"fr\">« Gloire à mon Seigneur, le Très-Haut »</span>"
+  "x": "×3 — “Glory is to my Lord, the Most High”"
  },
  {
   "n": "Jalsa (sitting)",
   "d": "Sit up (« Allâhou akbar »), sit on the left foot and say ×2:",
-  "x": "×2 — <span class=\"tr-fr\" lang=\"fr\">« Seigneur, pardonne-moi »</span>"
+  "x": "×2 — “My Lord, forgive me”"
  },
  {
   "n": "2nd Soujoûd",
@@ -613,7 +613,7 @@ DC_I18N.content("en", "pg_isti", {
 });
 DC_I18N.content("en", "pg_takbir", {
  "lbl": "Takbîr — change of position",
- "fr": "@fr"
+ "fr": "Allah is the Most Great."
 });
 DC_I18N.content("en", "pg_basmala", {
  "fr": "In the name of Allāh,[2] the Entirely Merciful, the Especially Merciful.[3]"

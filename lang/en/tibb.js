@@ -16,7 +16,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Explicit remedies",
   "name": "Nigella seed",
-  "q": "<span class=\"tr-fr\" lang=\"fr\">« Dans la graine noire, il y a une guérison contre toute maladie, sauf la mort. »</span>",
+  "q": "“There is healing in black cumin for all diseases except death.”",
   "agit": "Universal remedy — immunity, breathing, digestion, inflammation.",
   "src": "Bukhârî & Muslim"
  },
@@ -26,7 +26,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Explicit remedies",
   "name": "Olive oil",
-  "q": "<span class=\"tr-fr\" lang=\"fr\">« Mangez de l'huile d'olive et enduisez-vous-en, car elle provient d'un arbre béni. »</span>",
+  "q": "“Season (your food) with olive oil and anoint yourselves with it, for it comes from a blessed tree.”",
   "agit": "Skin and hair (external), heart/cholesterol and digestion (internal).",
   "src": "Tirmidhî · Ibn Mâjah"
  },
@@ -36,7 +36,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Explicit remedies",
   "name": "'Ajwa dates",
-  "q": "<span class=\"tr-fr\" lang=\"fr\">« Celui qui mange 7 dattes 'Ajwa le matin, ni poison ni sorcellerie ne lui nuiront ce jour-là. »</span>",
+  "q": "“He who eats seven 'Ajwa dates every morning, will not be affected by poison or magic on the day he eats them.”",
   "agit": "Protection (poison & sorcery), heart, energy.",
   "src": "Bukhârî & Muslim (‘Ajwa of Medina)"
  },
@@ -46,7 +46,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Explicit remedies",
   "name": "Sea / Indian costus",
-  "q": "<span class=\"tr-fr\" lang=\"fr\">« Utilisez ce bois d'Inde, il contient 7 remèdes ; on l'inhale contre l'angine et on l'applique contre la pleurésie. »</span>",
+  "q": "“Treat with the Indian incense, for it has healing for seven diseases; it is to be sniffed by one having throat trouble, and to be put into one side of the mouth of one suffering from pleurisy.”",
   "agit": "Throat, tonsils (tonsillitis), lungs / pleurisy.",
   "src": "Bukhârî & Muslim"
  },
@@ -56,7 +56,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Explicit remedies",
   "name": "Talbina (barley porridge)",
-  "q": "<span class=\"tr-fr\" lang=\"fr\">« La talbina apaise le cœur du malade et dissipe une partie de la tristesse. »</span>",
+  "q": "“The Talbina soothes the heart of the patient and relieves him from some of his sadness.”",
   "agit": "The sick person's morale and heart, sadness / depression, convalescence.",
   "src": "Bukhârî & Muslim"
  },
@@ -76,7 +76,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Explicit remedies",
   "name": "Zamzam water",
-  "q": "<span class=\"tr-fr\" lang=\"fr\">« L'eau de Zamzam est ce pour quoi on la boit. »</span>",
+  "q": "“The water of Zamzam is for whatever it is drunk for.”",
   "agit": "According to the intention (thirst, hunger, healing).",
   "src": "Ibn Mâjah · Ahmad"
  },
@@ -86,7 +86,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Explicit remedies",
   "name": "Ithmid (kohl)",
-  "q": "<span class=\"tr-fr\" lang=\"fr\">« Le meilleur de vos khôls est l'ithmid : il éclaircit la vue et fait pousser les cils. »</span>",
+  "q": "“The best of your kohl is antimony, for it improves the eyesight and makes the hair (eyelashes) grow.”",
   "agit": "The eyes — eyesight, eyelashes.",
   "src": "Tirmidhî · Abû Dâwûd"
  },
@@ -96,7 +96,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Explicit remedies",
   "name": "Desert truffle",
-  "q": "<span class=\"tr-fr\" lang=\"fr\">« La truffe fait partie de la manne, et son eau est un remède pour l'œil. »</span>",
+  "q": "“Truffles are like Manna (i.e. they grow naturally without man's care) and their water heals eye diseases.”",
   "agit": "The eyes (its water as eye drops).",
   "src": "Bukhârî & Muslim"
  },
@@ -126,7 +126,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Explicit remedies",
   "name": "Hijama (cupping)",
-  "q": "<span class=\"tr-fr\" lang=\"fr\">« Le meilleur de vos remèdes est la hijama. »</span>",
+  "q": "“The best medicines you may treat yourselves with are cupping…”",
   "agit": "Circulation, pain, tension, detox. 17th/19th/21st day of the lunar month.",
   "src": "Bukhârî & Muslim"
  },
@@ -256,7 +256,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Foods & remedies of the Sunna",
   "name": "Squash / gourd",
-  "q": "<span class=\"tr-fr\" lang=\"fr\">« Je voyais le Prophète ﷺ rechercher la courge tout autour du plat. »</span>",
+  "q": "“…saw him seeking to eat the pieces of gourd from the various sides of the dish.”",
   "agit": "Light digestion, hydration.",
   "src": "Bukhârî & Muslim"
  },
@@ -316,7 +316,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Foods & remedies of the Sunna",
   "name": "Cucumber + dates",
-  "q": "<span class=\"tr-fr\" lang=\"fr\">« Je voyais le Prophète ﷺ manger le concombre avec les dattes fraîches. »</span>",
+  "q": "“I saw Allah's Messenger (ﷺ) eating cucumber with fresh dates.”",
   "agit": "Hot/cold balance of the body, healthy weight gain.",
   "src": "Bukhârî & Muslim"
  },
@@ -326,7 +326,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Foods & remedies of the Sunna",
   "name": "Watermelon + dates",
-  "q": "<span class=\"tr-fr\" lang=\"fr\">« Le Prophète ﷺ mangeait la pastèque avec les dattes fraîches. »</span>",
+  "q": "“The Prophet (ﷺ) would eat melon with fresh dates.”",
   "agit": "Hydration, the body's thermal balance.",
   "src": "Abû Dâwûd · Tirmidhî"
  },
@@ -346,7 +346,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Foods & remedies of the Sunna",
   "name": "Musk",
-  "q": "<span class=\"tr-fr\" lang=\"fr\">« Le meilleur des parfums est le musc. »</span>",
+  "q": "“…musk is the best of scents…”",
   "agit": "Tonic & perfume, used in Tibb.",
   "src": "Muslim"
  },
@@ -366,7 +366,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Foods & remedies of the Sunna",
   "name": "Salt",
-  "q": "<span class=\"tr-fr\" lang=\"fr\">« Le sel est le maître de votre nourriture. »</span>",
+  "q": "“The best of your seasonings is salt.”",
   "agit": "Seasoning, balance.",
   "src": "Attributed — weak chain"
  },
@@ -376,7 +376,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Healing practices",
   "name": "Honey + Hijama + Cauterisation",
-  "q": "<span class=\"tr-fr\" lang=\"fr\">« La guérison est dans trois : une gorgée de miel, une incision de hijama, une cautérisation par le feu ; et j'interdis à ma communauté la cautérisation. »</span>",
+  "q": "“Healing is in three things: A gulp of honey, cupping, and branding with fire (cauterizing). But I forbid my followers to use (cauterization) branding with fire.”",
   "agit": "The 3 ways of treatment; cauterisation (al-kayy) = last resort, discouraged.",
   "src": "Bukhârî"
  },
@@ -396,7 +396,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Spiritual remedies",
   "name": "Roqya",
-  "q": "<span class=\"tr-fr\" lang=\"fr\">« Et qu'est-ce qui t'a dit qu'elle [Al-Fâtiha] est une roqya ? »</span>",
+  "q": "“How do you know that Surat-al-Fatiha is a Ruqya?”",
   "agit": "Evil eye, sorcery, anxiety, pain — Fâtiha, Âyat al-Kursî, Mu‘awwidhât.",
   "src": "Bukhârî & Muslim"
  },
@@ -416,7 +416,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Spiritual remedies",
   "name": "Healing supplications",
-  "q": "<span class=\"tr-fr\" lang=\"fr\">« Ô Seigneur des hommes ! Fais partir le mal, guéris, Tu es le Guérisseur ; il n'est de guérison que la Tienne. »</span>",
+  "q": "“Take away the disease, O the Lord of the people! Cure him as You are the One Who cures. There is no cure but Yours…”",
   "agit": "Any ailment — with the hand placed on the pain.",
   "src": "Bukhârî & Muslim"
  },
@@ -466,7 +466,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Prophetic foods & practices",
   "name": "Suhûr (the pre-dawn meal)",
-  "q": "<span class=\"tr-fr\" lang=\"fr\">« Prenez le suhûr, car dans le suhûr il y a une bénédiction (baraka). »</span>",
+  "q": "“Take Suhur as there is a blessing in it.”",
   "agit": "Energy and regulation during the fast.",
   "src": "Bukhârî & Muslim"
  },
@@ -476,7 +476,7 @@ DC_I18N.content("en", "tibb", [
   },
   "cat": "Prophetic foods & practices",
   "name": "Breaking the fast with dates",
-  "q": "<span class=\"tr-fr\" lang=\"fr\">« Que celui qui jeûne rompe avec des dattes ; s'il n'en trouve pas, avec de l'eau, car elle est pure. »</span>",
+  "q": "“When one of you is fasting, he should break his fast with dates; but if he cannot get any, then (he should break his fast) with water, for water is purifying.”",
   "agit": "Quick recharge, rehydration, gentle digestion.",
   "src": "Abû Dâwûd · Tirmidhî"
  },

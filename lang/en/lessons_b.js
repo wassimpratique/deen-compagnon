@@ -36,7 +36,7 @@ DC_I18N.content("en", "lessons_b", {
    },
    {
     "h": "Supplication for the deceased",
-    "b": "<i>Allâhumma-ghfir lahu wa-rhamhu, wa 'âfihi wa-'fu 'anhu</i> — <span class=\"tr-fr\" lang=\"fr\">« Ô Allah, pardonne-lui, fais-lui miséricorde, préserve-le et efface ses fautes. »</span> (Muslim) Then the deceased is buried, with the head turned towards the Qibla."
+    "b": "<i>Allâhumma-ghfir lahu wa-rhamhu, wa 'âfihi wa-'fu 'anhu</i> — “O Allah! forgive him, have mercy upon him, give him peace and absolve him…” (Muslim) Then the deceased is buried, with the head turned towards the Qibla."
    }
   ],
   "src": "Sunna · Al-Bukhârî, Muslim"
@@ -88,7 +88,7 @@ DC_I18N.content("en", "lessons_b", {
    },
    {
     "h": "The reward: a house in Paradise",
-    "b": "The Prophet ﷺ said: <span class=\"tr-fr\" lang=\"fr\">« <b>Quiconque prie douze rak'ât dans un jour et une nuit, une maison lui sera construite au Paradis.</b> »</span> Umm Habîba, who reported this hadith, added: <span class=\"tr-fr\" lang=\"fr\">« Je ne les ai plus jamais délaissées depuis que je l'ai entendu du Messager d'Allah ﷺ. »</span> <i>(Muslim 728)</i>"
+    "b": "The Prophet ﷺ said: “<b>A house will be built in Paradise, for anyone who prays in a day and a night twelve rak'ahs</b>” Umm Habîba, who reported this hadith, added: “I have never abandoned (observing them) since I heard it from the Messenger of Allah (ﷺ).” <i>(Muslim 728)</i>"
    },
    {
     "h": "The 12 rak'ât in detail",
@@ -96,11 +96,11 @@ DC_I18N.content("en", "lessons_b", {
    },
    {
     "h": "The 2 rak'ât before Fajr: the most important",
-    "b": "The Prophet ﷺ said: <span class=\"tr-fr\" lang=\"fr\">« <b>Les deux rak'ât de l'aube valent mieux que ce bas-monde et tout ce qu'il contient.</b> »</span> <i>(Muslim 725)</i> If you keep only one, keep that one. It is prayed <b>after the adhân of Fajr</b>, before the obligatory prayer <i>(Bukhârî 1180)</i>."
+    "b": "The Prophet ﷺ said: “<b>The two rak'ahs at dawn are better than this world and what it contains.</b>” <i>(Muslim 725)</i> If you keep only one, keep that one. It is prayed <b>after the adhân of Fajr</b>, before the obligatory prayer <i>(Bukhârî 1180)</i>."
    },
    {
     "h": "Extra sunna (not regular)",
-    "b": "<b>4 rak'ât before 'Asr</b>: “May Allah have mercy on whoever offers four Rak‘ahs before the ‘Asr prayer.” <i>(Abû Dâwûd 1271, at-Tirmidhî 430, hadith hasan)</i><br><b>2 rak'ât before Maghrib</b>: the Prophet ﷺ said three times <span class=\"tr-fr\" lang=\"fr\">« Priez avant Maghrib »</span>, and the third time: <span class=\"tr-fr\" lang=\"fr\">« <b>pour qui le veut</b> »</span> <i>(Bukhârî 1183)</i>.<br><b>Between the adhân and the iqâma</b> of every prayer: <span class=\"tr-fr\" lang=\"fr\">« Entre les deux appels, il y a une prière… pour qui le veut. »</span> <i>(Bukhârî 624)</i><br><br>These are bonuses: good, but without the regularity of the 12."
+    "b": "<b>4 rak'ât before 'Asr</b>: “May Allah have mercy on whoever offers four Rak‘ahs before the ‘Asr prayer.” <i>(Abû Dâwûd 1271, at-Tirmidhî 430, hadith hasan)</i><br><b>2 rak'ât before Maghrib</b>: the Prophet ﷺ said three times “Pray before the Maghrib (compulsory) prayer.”, and the third time: “<b>Whoever wants to offer it can do so.</b>” <i>(Bukhârî 1183)</i>.<br><b>Between the adhân and the iqâma</b> of every prayer: “There is a prayer between the two Adhans (Adhan and Iqama), … For the one who wants to pray.” <i>(Bukhârî 624)</i><br><br>These are bonuses: good, but without the regularity of the 12."
    },
    {
     "h": "How to pray them",
@@ -116,11 +116,11 @@ DC_I18N.content("en", "lessons_b", {
   "sections": [
    {
     "h": "First: it's normal",
-    "b": "Even the Prophet ﷺ forgot in his prayer. He said: <span class=\"tr-fr\" lang=\"fr\">« <b>Je ne suis qu'un être humain comme vous, j'oublie comme vous oubliez.</b> »</span> <i>(Bukhârî 401)</i> When you're starting out, you often make mistakes: Allah has provided a simple repair, the <b>soujoud as-sahw</b> (the prostrations of forgetfulness)."
+    "b": "Even the Prophet ﷺ forgot in his prayer. He said: “<b>…I am a human being like you and liable to forget like you.</b>” <i>(Bukhârî 401)</i> When you're starting out, you often make mistakes: Allah has provided a simple repair, the <b>soujoud as-sahw</b> (the prostrations of forgetfulness)."
    },
    {
     "h": "The soujoud as-sahw: how is it done?",
-    "b": "They are <b>2 extra prostrations</b>, at the end of the prayer, while you are sitting:<br>1. “<b>Allâhou akbar</b>”, and you prostrate as usual (<i>Soubhâna rabbiya-l-a'lâ</i>).<br>2. “Allâhou akbar”, you sit back up.<br>3. “Allâhou akbar”, 2<sup>nd</sup> prostration.<br>4. “Allâhou akbar”, you sit back up.<br>The Prophet ﷺ did them <span class=\"tr-fr\" lang=\"fr\">« <b>comme sa prosternation habituelle, ou un peu plus longue</b> »</span>. <i>(Bukhârî 1229)</i>"
+    "b": "They are <b>2 extra prostrations</b>, at the end of the prayer, while you are sitting:<br>1. “<b>Allâhou akbar</b>”, and you prostrate as usual (<i>Soubhâna rabbiya-l-a'lâ</i>).<br>2. “Allâhou akbar”, you sit back up.<br>3. “Allâhou akbar”, 2<sup>nd</sup> prostration.<br>4. “Allâhou akbar”, you sit back up.<br>The Prophet ﷺ did them “<b>like his ordinary prostration or a bit longer</b>”. <i>(Bukhârî 1229)</i>"
    },
    {
     "h": "You forgot the middle sitting",
@@ -144,7 +144,7 @@ DC_I18N.content("en", "lessons_b", {
    },
    {
     "h": "Pronunciation mistakes",
-    "b": "The soujoud as-sahw concerns <b>forgetting and doubts</b>, not pronunciation. When you're learning, you stumble over words: that's normal, keep practising (the auto mode of the Prayer tab is made for that). The Prophet ﷺ said: <span class=\"tr-fr\" lang=\"fr\">« Celui qui récite le Coran avec aisance sera avec les nobles anges scripteurs, et <b>celui qui le récite en butant, avec difficulté, aura deux récompenses</b>. »</span> <i>(Muslim 798, Bukhârî 4937)</i>"
+    "b": "The soujoud as-sahw concerns <b>forgetting and doubts</b>, not pronunciation. When you're learning, you stumble over words: that's normal, keep practising (the auto mode of the Prayer tab is made for that). The Prophet ﷺ said: “One who is proficient in the Qur'an is associated with the noble, upright, recording angels; and <b>he who falters in it, and finds it difficult for him, will have two rewards</b>.” <i>(Muslim 798, Bukhârî 4937)</i>"
    }
   ],
   "src": "Sources: Sahîh al-Bukhârî 401, 1224, 1229 and 4937 · Sahîh Muslim 570, 571 and 798 (texts verified on sunnah.com on 18/10/2026). The points of detail (before or after the salâm, a forgotten pillar) vary according to the schools: ask the imam."
@@ -168,7 +168,7 @@ DC_I18N.content("en", "lessons_b", {
    },
    {
     "h": "3. Ayat al-Kursi",
-    "b": "Recite <b>Ayat al-Kursi</b> (2:255): <span class=\"tr-fr\" lang=\"fr\">« Allah t'enverra un gardien qui restera avec toi, et aucun diable ne t'approchera jusqu'au matin. »</span> The Prophet ﷺ confirmed: <span class=\"tr-fr\" lang=\"fr\">« Il a dit vrai. »</span> <i>(Bukhârî 2311)</i> → the <b>Surahs</b> tab."
+    "b": "Recite <b>Ayat al-Kursi</b> (2:255): “Allah will appoint a guard for you who will stay with you and no satan will come near you till morning.” The Prophet ﷺ confirmed: “He really spoke the truth…” <i>(Bukhârî 2311)</i> → the <b>Surahs</b> tab."
    },
    {
     "h": "4. The 3 “Qoul”, blown into the hands",
@@ -180,11 +180,11 @@ DC_I18N.content("en", "lessons_b", {
    },
    {
     "h": "6. On the right side, and the last words",
-    "b": "Lie down <b>on your right side</b> <i>(Bukhârî 247)</i> and say: <i>Bismika-llâhumma amûtu wa ahyâ</i> — <span class=\"tr-fr\" lang=\"fr\">« C'est en Ton nom, ô Allah, que je meurs et que je vis. »</span> <i>(Bukhârî 6312)</i><br><button class=\"pgbtn pg-apres pg-apres-fin\" data-cit=\"28\">😴 All the supplications before sleeping</button>"
+    "b": "Lie down <b>on your right side</b> <i>(Bukhârî 247)</i> and say: <i>Bismika-llâhumma amûtu wa ahyâ</i> — “In Your Name, O Allah, I die and I live.” <i>(Bukhârî 6312)</i><br><button class=\"pgbtn pg-apres pg-apres-fin\" data-cit=\"28\">😴 All the supplications before sleeping</button>"
    },
    {
     "h": "On waking up: 1. Thank Allah",
-    "b": "<i>Al-hamdu li-llâhi-lladhî ahyânâ ba'da mâ amâtanâ wa ilayhi-n-nushûr</i> — <span class=\"tr-fr\" lang=\"fr\">« Louange à Allah qui nous a rendu la vie après nous avoir fait mourir, et c'est vers Lui la résurrection. »</span> <i>(Bukhârî 6312)</i><br><button class=\"pgbtn pg-apres pg-apres-fin\" data-cit=\"1\">☀️ All the supplications for waking up</button>"
+    "b": "<i>Al-hamdu li-llâhi-lladhî ahyânâ ba'da mâ amâtanâ wa ilayhi-n-nushûr</i> — “Praise is to Allah Who gives us life after He has caused us to die and to Him is the return.” <i>(Bukhârî 6312)</i><br><button class=\"pgbtn pg-apres pg-apres-fin\" data-cit=\"1\">☀️ All the supplications for waking up</button>"
    },
    {
     "h": "2. The siwâk",
@@ -192,11 +192,11 @@ DC_I18N.content("en", "lessons_b", {
    },
    {
     "h": "3. The hands, then ablution",
-    "b": "<span class=\"tr-fr\" lang=\"fr\">« Celui qui se réveille doit <b>se laver les mains avant de les mettre dans l'eau</b> des ablutions, car il ne sait pas où ses mains ont passé la nuit. »</span> <i>(Bukhârî 162)</i><br>During ablution, <b>draw water into your nose and blow it out 3 times</b>: <span class=\"tr-fr\" lang=\"fr\">« Satan a passé la nuit dans le haut de son nez. »</span> <i>(Bukhârî 3295)</i>"
+    "b": "“…whoever wakes up from his sleep should <b>wash his hands before putting them in the water</b> for ablution, because nobody knows where his hands were during sleep.” <i>(Bukhârî 162)</i><br>During ablution, <b>draw water into your nose and blow it out 3 times</b>: “…Satan has stayed in the upper part of his nose all the night.” <i>(Bukhârî 3295)</i>"
    },
    {
     "h": "4. Pray: the last of the 3 knots",
-    "b": "The Prophet ﷺ said that Satan ties <b>3 knots</b> at the back of the sleeper's neck: <span class=\"tr-fr\" lang=\"fr\">« Dors, la nuit est longue. »</span> <b>When he wakes up and remembers Allah, one knot comes undone; when he makes ablution, the 2<sup>nd</sup> comes undone; when he prays, the 3<sup>rd</sup> comes undone</b>, and he gets up full of energy, in good spirits. <i>(Bukhârî 1142)</i><br>👉 The 2 sunna rak'ât of Fajr, then Fajr: lesson <b>The sunna prayers</b>."
+    "b": "The Prophet ﷺ said that Satan ties <b>3 knots</b> at the back of the sleeper's neck: “The night is long, so stay asleep.” <b>When he wakes up and remembers Allah, one knot comes undone; when he makes ablution, the 2<sup>nd</sup> comes undone; when he prays, the 3<sup>rd</sup> comes undone</b>, and he gets up full of energy, in good spirits. <i>(Bukhârî 1142)</i><br>👉 The 2 sunna rak'ât of Fajr, then Fajr: lesson <b>The sunna prayers</b>."
    }
   ],
   "src": "Sources: Sahîh al-Bukhârî 162, 245, 247, 568, 1142, 2311, 3295, 3705, 5017, 6312 and 6320 (texts verified on sunnah.com on 18/10/2026)."
@@ -220,7 +220,7 @@ DC_I18N.content("en", "lessons_b", {
    },
    {
     "h": "Best: pray at the START of the window",
-    "b": "You are allowed to pray at any time within the window, but the Prophet ﷺ, asked about the deed most loved by Allah, replied: <span class=\"tr-fr\" lang=\"fr\">« <b>La prière accomplie en son temps</b> »</span> — meaning: as soon as it comes in. The window is a <b>margin</b> so that you are not put in difficulty, not a reason to delay."
+    "b": "You are allowed to pray at any time within the window, but the Prophet ﷺ, asked about the deed most loved by Allah, replied: “<b>To offer the prayers at their early stated fixed times.</b>” — meaning: as soon as it comes in. The window is a <b>margin</b> so that you are not put in difficulty, not a reason to delay."
    },
    {
     "h": "The 3 moments when no voluntary prayer is prayed",
@@ -228,7 +228,7 @@ DC_I18N.content("en", "lessons_b", {
    },
    {
     "h": "Two nuances to know",
-    "b": "<b>A missed obligatory prayer</b> is made up <b>as soon as you think of it</b>, including during these three windows: <span class=\"tr-fr\" lang=\"fr\">« Que celui qui oublie une prière la prie dès qu'il s'en souvient. »</span><br><br><b>Prayers “with a cause” </b>(dhawât al-asbâb: istikhâra for an urgent matter, greeting the mosque, prayer after ablution…): the <b>Shâfi'is</b> allow them in these windows, the <b>Hanafis and Hanbalis</b> are stricter. If it isn't urgent, wait — it's simpler and everyone agrees."
+    "b": "<b>A missed obligatory prayer</b> is made up <b>as soon as you think of it</b>, including during these three windows: “If anyone forgets a prayer he should pray that prayer when he remembers it.”<br><br><b>Prayers “with a cause” </b>(dhawât al-asbâb: istikhâra for an urgent matter, greeting the mosque, prayer after ablution…): the <b>Shâfi'is</b> allow them in these windows, the <b>Hanafis and Hanbalis</b> are stricter. If it isn't urgent, wait — it's simpler and everyone agrees."
    },
    {
     "h": "What it changes in practice",
@@ -256,11 +256,11 @@ DC_I18N.content("en", "lessons_b", {
    },
    {
     "h": "At school: a grade is worth nothing without honesty",
-    "b": "The Prophet ﷺ passed by a pile of wheat, plunged his hand into it and found it wet underneath. The merchant explained that it was the rain. He ﷺ replied: <span class=\"tr-fr\" lang=\"fr\">« <b>Pourquoi ne l'as-tu pas mis au-dessus pour que les gens le voient ? Celui qui triche n'est pas des nôtres.</b> »</span> (Muslim 102)<br><br>It was said to a trader, but the rule is general: a diploma obtained by cheating is a skill you don't have and a trust you take from people. Work, and ask Allah for help."
+    "b": "The Prophet ﷺ passed by a pile of wheat, plunged his hand into it and found it wet underneath. The merchant explained that it was the rain. He ﷺ replied: “<b>Why did you not place this (the drenched part of the heap) over other eatables so that the people could see it? He who deceives is not of me (is not my follower).</b>” (Muslim 102)<br><br>It was said to a trader, but the rule is general: a diploma obtained by cheating is a skill you don't have and a trust you take from people. Work, and ask Allah for help."
    },
    {
     "h": "⚠️ Two famous sayings — handle with care",
-    "b": "• <span class=\"tr-fr\" lang=\"fr\">« <b>Cherchez le savoir jusqu'en Chine</b> »</span>: you see it everywhere, but the hadith specialists (Ibn al-Jawzî, al-Albânî) judge it <b>very weak, or even fabricated</b>. We don't need it — the verses and hadiths above are more than enough.<br><br>• <span class=\"tr-fr\" lang=\"fr\">« <b>La recherche du savoir est une obligation pour tout musulman</b> »</span> (Ibn Mâjah 224): its chain is <b>disputed</b> among scholars, even though its meaning is established by other texts.<br><br>Better a solid proof than a beautiful made-up saying."
+    "b": "• <span class=\"tr-fr\" lang=\"fr\">« <b>Cherchez le savoir jusqu'en Chine</b> »</span>: you see it everywhere, but the hadith specialists (Ibn al-Jawzî, al-Albânî) judge it <b>very weak, or even fabricated</b>. We don't need it — the verses and hadiths above are more than enough.<br><br>• “<b>Seeking knowledge is a duty upon every Muslim…</b>” (Ibn Mâjah 224): its chain is <b>disputed</b> among scholars, even though its meaning is established by other texts.<br><br>Better a solid proof than a beautiful made-up saying."
    },
    {
     "h": "The supplication to say before studying",
@@ -280,7 +280,7 @@ DC_I18N.content("en", "lessons_b", {
    },
    {
     "h": "The prophets worked with their hands",
-    "b": "“<b>No one has ever eaten food better than that which his hands have earned. Indeed, Prophet Dawūd (peace be upon him) used to eat from the earnings of his own hands.</b>” (al-Bukhârî 2072): he was a <b>blacksmith</b>, even though he was a king.<br><br>• <b>Mûsâ</b> ﷺ worked eight years as a shepherd to pay for his marriage (Quran 28:27).<br>• <span class=\"tr-fr\" lang=\"fr\">« Aucun prophète n'a été envoyé sans avoir gardé les moutons. »</span> (al-Bukhârî 2262)<br>• The Prophet ﷺ himself was a shepherd, then a <b>merchant</b>, to the point of leading the caravans of Khadîja رضي الله عنها.<br><br>If work took people away from Allah, the best of men would not have done it."
+    "b": "“<b>No one has ever eaten food better than that which his hands have earned. Indeed, Prophet Dawūd (peace be upon him) used to eat from the earnings of his own hands.</b>” (al-Bukhârî 2072): he was a <b>blacksmith</b>, even though he was a king.<br><br>• <b>Mûsâ</b> ﷺ worked eight years as a shepherd to pay for his marriage (Quran 28:27).<br>• “Allah did not send any prophet but shepherded sheep.” (al-Bukhârî 2262)<br>• The Prophet ﷺ himself was a shepherd, then a <b>merchant</b>, to the point of leading the caravans of Khadîja رضي الله عنها.<br><br>If work took people away from Allah, the best of men would not have done it."
    },
    {
     "h": "Tawakkul isn't sitting still",
@@ -288,11 +288,11 @@ DC_I18N.content("en", "lessons_b", {
    },
    {
     "h": "What really counts: the source, not the amount",
-    "b": "It is never the <b>amount</b> of money that is judged — it is <b>where it comes from</b> and <b>where it goes</b>. Work becomes worship when it is clean:<br><br>• no lying about the goods or on your CV;<br>• keeping your word and your deadlines;<br>• not stealing your employer's time — it's a contract, so an <i>amâna</i>;<br>• no <i>ribâ</i> (interest), no deceit, no unlawful goods;<br>• paying your <b>Zakât</b> when you reach the threshold.<br><br><span class=\"tr-fr\" lang=\"fr\">« <b>Le commerçant véridique et digne de confiance sera avec les prophètes, les véridiques et les martyrs.</b> »</span> (at-Tirmidhî 1209 — good) — the highest rank, for a completely ordinary job."
+    "b": "It is never the <b>amount</b> of money that is judged — it is <b>where it comes from</b> and <b>where it goes</b>. Work becomes worship when it is clean:<br><br>• no lying about the goods or on your CV;<br>• keeping your word and your deadlines;<br>• not stealing your employer's time — it's a contract, so an <i>amâna</i>;<br>• no <i>ribâ</i> (interest), no deceit, no unlawful goods;<br>• paying your <b>Zakât</b> when you reach the threshold.<br><br>“<b>The truthful, trustworthy merchant is with the Prophets, the truthful, and the martyrs.</b>” (at-Tirmidhî 1209 — good) — the highest rank, for a completely ordinary job."
    },
    {
     "h": "The dignity of depending on no one",
-    "b": "A man from the Ansâr came to beg from the Prophet ﷺ. He asked him what he owned: a blanket and a bowl. He had them auctioned for two dirhams, told him to keep one to feed his family, and with the other had him buy an <b>axe</b>: <span class=\"tr-fr\" lang=\"fr\">« <b>Va couper du bois et vends-le, et que je ne te revoie pas avant quinze jours.</b> »</span> The man came back with ten dirhams. (Abû Dâwûd 1641 — good)<br><br>He didn't give him charity: he gave him a <b>tool</b>. And: <span class=\"tr-fr\" lang=\"fr\">« <b>La main du dessus est meilleure que la main du dessous</b> »</span> (al-Bukhârî 1429) — the hand that gives is better than the one that receives."
+    "b": "A man from the Ansâr came to beg from the Prophet ﷺ. He asked him what he owned: a blanket and a bowl. He had them auctioned for two dirhams, told him to keep one to feed his family, and with the other had him buy an <b>axe</b>: “<b>Go, gather firewood and sell it, and do not let me see you for a fortnight.</b>” The man came back with ten dirhams. (Abû Dâwûd 1641 — good)<br><br>He didn't give him charity: he gave him a <b>tool</b>. And: “<b>The upper hand is better than the lower hand.</b>” (al-Bukhârî 1429) — the hand that gives is better than the one that receives."
    },
    {
     "h": "“My rizq is already written, so why work?”",
@@ -320,7 +320,7 @@ DC_I18N.content("en", "lessons_b", {
    },
    {
     "h": "So where is the real danger?",
-    "b": "Listen to what he ﷺ feared for us: <span class=\"tr-fr\" lang=\"fr\">« <b>Ce n'est pas la pauvreté que je crains pour vous. Ce que je crains, c'est que la dounia vous soit ouverte largement comme elle l'a été à ceux d'avant vous, que vous rivalisiez pour elle comme ils ont rivalisé, et qu'elle vous détruise comme elle les a détruits.</b> »</span> (al-Bukhârî 3158, Muslim 2961)<br><br>The danger isn't having. It's the <b>race</b> — always wanting more because someone else has more. And: “<b>Be in this world as if you are a stranger or a wayfarer.</b>” (al-Bukhârî 6416). Note well: a traveller <b>prepares his journey</b> with care — he doesn't stop living, he simply doesn't forget where he is going."
+    "b": "Listen to what he ﷺ feared for us: “<b>…I am not afraid of your poverty but I am afraid that you will lead a life of luxury as past nations did, whereupon you will compete with each other for it, as they competed for it, and it will destroy you as it destroyed them.</b>” (al-Bukhârî 3158, Muslim 2961)<br><br>The danger isn't having. It's the <b>race</b> — always wanting more because someone else has more. And: “<b>Be in this world as if you are a stranger or a wayfarer.</b>” (al-Bukhârî 6416). Note well: a traveller <b>prepares his journey</b> with care — he doesn't stop living, he simply doesn't forget where he is going."
    },
    {
     "h": "Building, until the last day",
@@ -344,7 +344,7 @@ DC_I18N.content("en", "lessons_b", {
    },
    {
     "h": "Your capital is time",
-    "b": "<span class=\"tr-fr\" lang=\"fr\">« <b>Deux bienfaits dont beaucoup de gens sont dupés : la santé et le temps libre.</b> »</span> (al-Bukhârî 6412)<br><br><span class=\"tr-fr\" lang=\"fr\">« Dupés »</span>: they have them in their hands, and only realise it once they have lost them.<br><br>And this advice: <span class=\"tr-fr\" lang=\"fr\">« <b>Saisis cinq choses avant cinq : ta jeunesse avant ta vieillesse, ta santé avant ta maladie, ta richesse avant ta pauvreté, ton temps libre avant ton occupation, ta vie avant ta mort.</b> »</span> (al-Hâkim — graded authentic)"
+    "b": "“<b>There are two blessings that many people are deceived into losing: health and free time.</b>” (al-Bukhârî 6412)<br><br>“deceived”: they have them in their hands, and only realise it once they have lost them.<br><br>And this advice: <span class=\"tr-fr\" lang=\"fr\">« <b>Saisis cinq choses avant cinq : ta jeunesse avant ta vieillesse, ta santé avant ta maladie, ta richesse avant ta pauvreté, ton temps libre avant ton occupation, ta vie avant ta mort.</b> »</span> (al-Hâkim — graded authentic)"
    },
    {
     "h": "Doing well what you do (al-itqân)",
@@ -352,11 +352,11 @@ DC_I18N.content("en", "lessons_b", {
    },
    {
     "h": "You become who you spend time with",
-    "b": "<span class=\"tr-fr\" lang=\"fr\">« <b>L'homme suit la religion de son ami intime : que chacun regarde donc bien qui il prend pour ami.</b> »</span> (Abû Dâwûd 4833 — good)<br><br>And the most striking image: <span class=\"tr-fr\" lang=\"fr\">« Le bon compagnon et le mauvais compagnon sont comme le <b>porteur de musc</b> et le <b>souffleur de forge</b>. Du porteur de musc, ou bien il t'en offrira, ou bien tu lui en achèteras, ou bien tu sentiras une bonne odeur. Du souffleur de forge, ou bien il te brûlera tes vêtements, ou bien tu prendras une odeur désagréable. »</span> (al-Bukhârî 5534, Muslim 2628)<br><br>No personal development holds up against bad company."
+    "b": "“<b>A man follows the religion of his friend; so each one should consider whom he makes his friend.</b>” (Abû Dâwûd 4833 — good)<br><br>And the most striking image: “The example of a good pious companion and an evil one is that of <b>a person carrying musk</b> and <b>another blowing a pair of bellows</b>. The one who is carrying musk will either give you some perfume as a present, or you will buy some from him, or you will get a good smell from him, but the one who is blowing a pair of bellows will either burn your clothes or you will get a bad smell from him.” (al-Bukhârî 5534, Muslim 2628)<br><br>No personal development holds up against bad company."
    },
    {
     "h": "Little, but every day",
-    "b": "<span class=\"tr-fr\" lang=\"fr\">« <b>Les actes les plus aimés d'Allah sont les plus constants, même s'ils sont peu.</b> »</span> (al-Bukhârî 6464, Muslim 783)<br><br>Two pages of Quran every day beat a juz' gulped down once a month. Ten minutes of daily revision beat an all-nighter before the exam. It's the same law for your faith, your studies and your body: <b>consistency beats intensity</b>."
+    "b": "“<b>The acts most pleasing to Allah are those which are done continuously, even if they are small.</b>” (al-Bukhârî 6464, Muslim 783)<br><br>Two pages of Quran every day beat a juz' gulped down once a month. Ten minutes of daily revision beat an all-nighter before the exam. It's the same law for your faith, your studies and your body: <b>consistency beats intensity</b>."
    },
    {
     "h": "And when you fall?",

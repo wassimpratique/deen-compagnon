@@ -112,7 +112,7 @@ DC_I18N.content("en", "lessons_a", {
    },
    {
     "h": "Du'a for breaking the fast",
-    "b": "<i>Dhahaba-z-zama'u wa-btallati-l-'urûq, wa thabata-l-ajru in shâ'a-llâh</i> — <span class=\"tr-fr\" lang=\"fr\">« La soif est partie, les veines sont irriguées et la récompense est acquise, si Allah le veut. »</span> (Abû Dâwûd)"
+    "b": "<i>Dhahaba-z-zama'u wa-btallati-l-'urûq, wa thabata-l-ajru in shâ'a-llâh</i> — “The thirst is gone, the veins are moistened, and the reward is confirmed, if Allah wills.” (Abû Dâwûd)"
    },
    {
     "h": "What breaks the fast",
@@ -184,7 +184,7 @@ DC_I18N.content("en", "lessons_a", {
    },
    {
     "h": "Ihrâm — the state of consecration",
-    "b": "Before entering, the pilgrim enters the state of ihrâm: two white seamless cloths (for men), the intention, and the <b>talbiya</b>: « Labbayka-llâhumma labbayk… » (<span class=\"tr-fr\" lang=\"fr\">Me voici, ô Allah</span>). Some things become temporarily forbidden (cutting hair/nails, wearing perfume, intimate relations…)."
+    "b": "Before entering, the pilgrim enters the state of ihrâm: two white seamless cloths (for men), the intention, and the <b>talbiya</b>: « Labbayka-llâhumma labbayk… » (I respond to Your call O Allah). Some things become temporarily forbidden (cutting hair/nails, wearing perfume, intimate relations…)."
    },
    {
     "h": "The steps of Omra",
@@ -192,7 +192,7 @@ DC_I18N.content("en", "lessons_a", {
    },
    {
     "h": "The steps of Hajj",
-    "b": "In addition: standing at <b>'Arafa</b> (on 9 Dhû-l-Hijja, a major pillar), the night at <b>Muzdalifa</b>, the <b>stoning</b> of the pillars at Minâ, the <b>sacrifice</b>, then the farewell tawâf. <span class=\"tr-fr\" lang=\"fr\">« Celui qui accomplit le Hajj sans obscénité ni désobéissance revient (pur) comme au jour où sa mère l'a enfanté. »</span> (Bukhârî)"
+    "b": "In addition: standing at <b>'Arafa</b> (on 9 Dhû-l-Hijja, a major pillar), the night at <b>Muzdalifa</b>, the <b>stoning</b> of the pillars at Minâ, the <b>sacrifice</b>, then the farewell tawâf. “Whoever performs Hajj for Allah's pleasure and does not have sexual relations with his wife, and does not do evil or sins then he will return (after Hajj free from all sins) as if he were born anew.” (Bukhârî)"
    }
   ],
   "src": "Quran 3:97; 2:196-197 · Al-Bukhârî, Muslim"
@@ -276,7 +276,7 @@ DC_I18N.content("en", "lessons_a", {
    },
    {
     "h": "Truthfulness (Sidq)",
-    "b": "Telling the truth, keeping your promises. <span class=\"tr-fr\" lang=\"fr\">« La véracité mène à la piété, et la piété mène au Paradis. »</span> (Bukhârî/Muslim) Stay away from lying, even as a joke."
+    "b": "Telling the truth, keeping your promises. “Truthfulness leads to righteousness, and righteousness leads to Paradise…” (Bukhârî/Muslim) Stay away from lying, even as a joke."
    },
    {
     "h": "Patience (Sabr) and gratitude (Shukr)",
@@ -284,7 +284,7 @@ DC_I18N.content("en", "lessons_a", {
    },
    {
     "h": "Kindness to parents and to people",
-    "b": "<b>Treating your parents well</b> comes right after the worship of Allah (Quran 17:23). Gentleness, generosity, holding back your anger, smiling (<span class=\"tr-fr\" lang=\"fr\">« ton sourire à ton frère est une aumône »</span> — Tirmidhî), not speaking ill of others."
+    "b": "<b>Treating your parents well</b> comes right after the worship of Allah (Quran 17:23). Gentleness, generosity, holding back your anger, smiling (“Your smiling in the face of your brother is charity” — Tirmidhî), not speaking ill of others."
    }
   ],
   "src": "Quran 17:23 · Bukhârî, Muslim, Tirmidhî"

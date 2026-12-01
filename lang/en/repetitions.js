@@ -6,8 +6,8 @@ DC_I18N.content("en", "repetitions", [
   },
   "g": "During the day",
   "t": "Blessings upon the Prophet ﷺ",
-  "fr": "@fr",
-  "src": "No number is prescribed: you say it abundantly, and on Friday most of all. The merit, though, is given in numbers: <span class=\"tr-fr\" lang=\"fr\">« Quiconque prie sur moi une seule fois, Allah prie sur lui dix fois »</span> (Sahîh Muslim)."
+  "fr": "O Allah, we ask for your peace and blessings upon our Prophet Muhammad.",
+  "src": "No number is prescribed: you say it abundantly, and on Friday most of all. The merit, though, is given in numbers: “He who blesses me once, Allah would bless him ten times.” (Sahîh Muslim)."
  },
  {
   "_chk": {
@@ -15,8 +15,8 @@ DC_I18N.content("en", "repetitions", [
   },
   "g": "During the day",
   "t": "Istighfâr — asking forgiveness",
-  "fr": "@fr",
-  "src": "<span class=\"tr-fr\" lang=\"fr\">« Je me repens à Lui cent fois par jour »</span> — Sahîh Muslim (n° 2702). Al-Bukhârî (n° 6307) gives <span class=\"tr-fr\" lang=\"fr\">« plus de soixante-dix fois »</span>."
+  "fr": "I seek the forgiveness of Allah and repent to Him.",
+  "src": "“…I seek repentance from Him a hundred times a day.” — Sahîh Muslim (n° 2702). Al-Bukhârî (n° 6307) gives “more than seventy times”."
  },
  {
   "_chk": {
@@ -24,7 +24,7 @@ DC_I18N.content("en", "repetitions", [
   },
   "g": "During the day",
   "t": "Subhânallâhi wa bihamdih",
-  "fr": "@fr",
+  "fr": "Glory is to Allah and praise is to Him.",
   "src": "“Whoever says ‘subhān Allah wa bihamdih (glory be to Allah, and praise be to Him)’ one hundred times a day, his sins will be erased, even if they were as much as the foam of the sea.” — Al-Bukhârî and Muslim."
  },
  {
@@ -33,8 +33,8 @@ DC_I18N.content("en", "repetitions", [
   },
   "g": "During the day",
   "t": "Tâj adh-dhikr — Lâ ilâha illa-llâhou wahdahou",
-  "fr": "@fr",
-  "src": "<span class=\"tr-fr\" lang=\"fr\">« Celui qui la dit cent fois dans une journée a la récompense de dix esclaves affranchis ; cent bonnes actions lui sont inscrites, cent péchés lui sont effacés, et elle le protège du diable ce jour-là jusqu'au soir »</span> — Al-Bukhârî (n° 3293), also reported by Muslim. The Fortress places it among the morning adhkâr (chapter 27)."
+  "fr": "None has the right to be worshipped but Allah alone, Who has no partner. His is the dominion and His is the praise and He is Able to do all things.",
+  "src": "“If one says one-hundred times in one day … one will get the reward of manumitting ten slaves, and one-hundred good deeds will be written in his account, and one-hundred bad deeds will be wiped off or erased from his account, and on that day he will be protected from the morning till evening from Satan…” — Al-Bukhârî (n° 3293), also reported by Muslim. The Fortress places it among the morning adhkâr (chapter 27)."
  },
  {
   "_chk": {
@@ -42,8 +42,8 @@ DC_I18N.content("en", "repetitions", [
   },
   "g": "During the day",
   "t": "Lâ hawla wa lâ quwwata illâ billâh",
-  "fr": "@fr",
-  "src": "<span class=\"tr-fr\" lang=\"fr\">« Un trésor parmi les trésors du Paradis »</span> — Al-Bukhârî (n° 4205), Muslim (n° 2704). No number is set."
+  "fr": "There is no might and no power except by Allah.",
+  "src": "“a treasure from amongst the treasures of Paradise” — Al-Bukhârî (n° 4205), Muslim (n° 2704). No number is set."
  },
  {
   "_chk": {
@@ -51,7 +51,7 @@ DC_I18N.content("en", "repetitions", [
   },
   "g": "During the day",
   "t": "Yâ Hayyu yâ Qayyûm — calling on Allah for help",
-  "fr": "@fr",
+  "fr": "O Living, O Self-Sustaining Sustainer! In Your Mercy do I seek relief",
   "src": "What the Prophet ﷺ would say when something worried him — At-Tirmidhî (n° 3524), graded hasan by al-Albani."
  },
  {
@@ -69,7 +69,7 @@ DC_I18N.content("en", "repetitions", [
   },
   "g": "Morning and evening",
   "t": "Protection — Bismillâh alladhî lâ yadurru",
-  "fr": "@fr",
+  "fr": "In the Name of Allah, Who with His Name nothing can cause harm in the earth nor in the heavens, and He is the All-Hearing, the All-Knowing.",
   "src": "Morning and evening adhkâr — to say three times."
  },
  {
@@ -78,7 +78,7 @@ DC_I18N.content("en", "repetitions", [
   },
   "g": "Morning and evening",
   "t": "Contentment — Radîtu billâhi rabban",
-  "fr": "@fr",
+  "fr": "I am pleased with Allah as my Lord, with Islam as my religion, and with Muhammad (peace and blessings of Allah be upon him) as my Prophet.",
   "src": "Morning and evening adhkâr — to say three times."
  },
  {
@@ -87,7 +87,7 @@ DC_I18N.content("en", "repetitions", [
   },
   "g": "After the prayer",
   "t": "Istighfâr after the closing salutation",
-  "fr": "@fr",
+  "fr": "I seek the forgiveness of Allah",
   "src": "To say three times right after the final salutation, before the supplication « Allâhoumma anta-s-salâm… » — Fortress, chapter 25."
  }
 ]);

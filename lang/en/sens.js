@@ -14,10 +14,10 @@ DC_I18N.content("en", "sens", {
   ],
   "contexte": null,
   "merite": {
-   "txt": "The Prophet ﷺ said that it is the greatest surah of the Quran: <span class=\"tr-fr\" lang=\"fr\">« les sept versets répétés et le Coran sublime »</span> that were given to him.",
+   "txt": "The Prophet ﷺ said that it is the greatest surah of the Quran: “Al-Sab'a Al-Mathani (i.e. seven repeatedly recited Verses) and the Grand Qur'an” that were given to him.",
    "src": "Bukhârî, 4474"
   },
-  "priere": "In a hadith qudsî, Allah answers each of its verses and says: <span class=\"tr-fr\" lang=\"fr\">« Mon serviteur aura ce qu'il a demandé »</span> (Muslim, 395). When I recite it, I am not speaking into the void: I praise Allah, then I ask Him for the straight path."
+  "priere": "In a hadith qudsî, Allah answers each of its verses and says: “My servant will receive what he asks for” (Muslim, 395). When I recite it, I am not speaking into the void: I praise Allah, then I ask Him for the straight path."
  },
  "112": {
   "phrase": "Who Allah is, summed up in 4 verses: He is One, everything depends on Him, He has neither parent nor child, and nothing resembles Him.",
@@ -75,7 +75,7 @@ DC_I18N.content("en", "sens", {
    "Whoever hates the Prophet ﷺ is in reality “cut off” from all good, and his memory will fade. The name of the Prophet ﷺ, however, remains exalted."
   ],
   "contexte": {
-   "txt": "Anas reports that the Prophet ﷺ, sitting among his Companions, dozed off for a moment, then raised his head smiling: <span class=\"tr-fr\" lang=\"fr\">« Une sourate vient de m'être révélée »</span>, and he recited Al-Kawthar.",
+   "txt": "Anas reports that the Prophet ﷺ, sitting among his Companions, dozed off for a moment, then raised his head smiling: “A Sura has just been revealed to me”, and he recited Al-Kawthar.",
    "src": "Muslim, 400"
   },
   "merite": {
@@ -139,7 +139,7 @@ DC_I18N.content("en", "sens", {
    "Around her neck, a rope of twisted palm fibre."
   ],
   "contexte": {
-   "txt": "The Prophet ﷺ climbed Mount Safâ, gathered Quraych and warned them of a severe punishment. Abû Lahab replied: <span class=\"tr-fr\" lang=\"fr\">« Que tu périsses ! C'est pour ça que tu nous as réunis ? »</span> Allah then revealed this surah.",
+   "txt": "The Prophet ﷺ climbed Mount Safâ, gathered Quraych and warned them of a severe punishment. Abû Lahab replied: “May you perish! You gathered us only for this reason?” Allah then revealed this surah.",
    "src": "Bukhârî, 4971"
   },
   "merite": null,
@@ -182,7 +182,7 @@ DC_I18N.content("en", "sens", {
    "And He made them like straw or leaves chewed by cattle: wiped out."
   ],
   "contexte": {
-   "txt": "According to the accounts reported in the tafsîr, Abraha, the Abyssinian governor of Yemen, wanted to destroy the Ka'ba. He marched on Mecca with a large army and elephants; the people of Mecca, unable to defend themselves, took refuge in the mountains. Near Mecca, the elephant refused to advance, and Allah sent the birds that wiped out the army. According to the best-known opinion, it was the year the Prophet ﷺ was born. The Prophet ﷺ himself recalled it: <span class=\"tr-fr\" lang=\"fr\">« Allah a retenu l'Éléphant loin de La Mecque »</span> (Bukhârî, 2434 ; Muslim, 1355).",
+   "txt": "According to the accounts reported in the tafsîr, Abraha, the Abyssinian governor of Yemen, wanted to destroy the Ka'ba. He marched on Mecca with a large army and elephants; the people of Mecca, unable to defend themselves, took refuge in the mountains. Near Mecca, the elephant refused to advance, and Allah sent the birds that wiped out the army. According to the best-known opinion, it was the year the Prophet ﷺ was born. The Prophet ﷺ himself recalled it: “…Allah held back the elephants from Mecca…” (Bukhârî, 2434 ; Muslim, 1355).",
    "src": "Tafsîr Ibn Kathîr ; Tafsîr as-Sa'dî"
   },
   "merite": null,
@@ -256,7 +256,7 @@ DC_I18N.content("en", "sens", {
   ],
   "contexte": null,
   "merite": {
-   "txt": "The Prophet ﷺ described verses 7 and 8 as <span class=\"tr-fr\" lang=\"fr\">« verset unique qui englobe tout »</span> (al-âya al-fâdhdha al-jâmi'a).",
+   "txt": "The Prophet ﷺ described verses 7 and 8 as “the general unique verse which is applicable to everything” (al-âya al-fâdhdha al-jâmi'a).",
    "src": "Bukhârî, 4962"
   },
   "priere": "By reciting it, I remind myself that no deed is lost: even a small good counts, and a small evil too. Every prayer I perform is a good deed I will find again."
@@ -309,7 +309,7 @@ DC_I18N.content("en", "sens", {
    "Speak of your Lord's blessings and thank Him for them, those of the religion as well as those of everyday life."
   ],
   "contexte": {
-   "txt": "The Prophet ﷺ fell ill and did not get up for the night prayer for two or three nights. A woman came and said to him: <span class=\"tr-fr\" lang=\"fr\">« Muhammad, j'espère que ton démon t'a laissé : je ne l'ai pas vu s'approcher de toi depuis deux ou trois nuits. »</span> Allah then revealed the first three verses of this surah.",
+   "txt": "The Prophet ﷺ fell ill and did not get up for the night prayer for two or three nights. A woman came and said to him: “O Muhammad! I think that your Satan has forsaken you, for I have not seen him with you for two or three nights!” Allah then revealed the first three verses of this surah.",
    "src": "Bukhârî, 4950"
   },
   "merite": null,

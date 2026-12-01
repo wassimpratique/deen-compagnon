@@ -15,3 +15,6 @@ __pycache__/
 promo-deen-v0.mp4
 # Brouillon de reponse a une utilisatrice : contient un nom et un e-mail.
 reponse-asfaenti-19septembre.md
+
+# Cache des réponses de l API sunnah.com (tools/sunnah_lib.py) : local seulement.
+tools/sources/sunnah/cache/

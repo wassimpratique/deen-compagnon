@@ -24,7 +24,7 @@ DC_I18N.content("en", "rappels", [
     "x": "In addition to the 3 conditions, you must right the wrong: give the person back what is theirs (stolen property, a hurtful word, backbiting…) and ask them for forgiveness. If that is impossible (the person cannot be found or has died), make supplication for them, dedicate rewards to them (reading the Quran, dhikr, good deeds) and ask Allah to forgive them. The best is still to obtain their forgiveness while they are alive — because on the Day of Resurrection, not even your parents will pay your debt for you."
    }
   ],
-  "note": "📿 Prophetic reminder: <span class=\"tr-fr\" lang=\"fr\">« Si vous ne commettiez pas de péchés, Allah vous ferait disparaître et amènerait un peuple qui pécherait puis Lui demanderait pardon, et Il leur pardonnerait. »</span> (Muslim) — Allah created us fallible so that we always come back to Him.",
+  "note": "📿 Prophetic reminder: “…if you were not to commit sin, Allah would sweep you out of existence and He would replace (you by) those people who would commit sin and seek forgiveness from Allah, and He would have pardoned them.” (Muslim) — Allah created us fallible so that we always come back to Him.",
   "src": "Conditions of repentance (fiqh) · hadith: Sahîh Muslim"
  },
  {
@@ -52,7 +52,7 @@ DC_I18N.content("en", "rappels", [
    },
    {
     "h": "5. 🍽️ Eat with others rather than alone",
-    "x": "Some Companions were eating without feeling full. He said to them: <span class=\"tr-fr\" lang=\"fr\">« Peut-être mangez-vous séparément ? Réunissez-vous autour de votre repas et mentionnez le nom d'Allah, il sera béni pour vous. »</span> This is a recommendation: eating alone is still permitted (Quran 24:61). <i>(Abû Dâwûd 3764 · hasan)</i>"
+    "x": "Some Companions were eating without feeling full. He said to them: “Perhaps you eat separately. … If you gather together at your food and mention Allah's name, you will be blessed in it.” This is a recommendation: eating alone is still permitted (Quran 24:61). <i>(Abû Dâwûd 3764 · hasan)</i>"
    },
    {
     "h": "6. 🍽️ Preferably drink sitting down",
@@ -76,7 +76,7 @@ DC_I18N.content("en", "rappels", [
    },
    {
     "h": "11. 😊 Greet others with a smile",
-    "x": "<span class=\"tr-fr\" lang=\"fr\">« Ne méprise aucune bonne action, même celle d'accueillir ton frère avec un visage souriant. »</span> And: <span class=\"tr-fr\" lang=\"fr\">« Ton sourire à ton frère est une aumône. »</span> <i>(Muslim 2626 · Tirmidhî 1956)</i>"
+    "x": "“Don't consider anything insignificant out of good things even if it is that you meet your brother with a cheerful countenance.” And: “Your smiling in the face of your brother is charity…” <i>(Muslim 2626 · Tirmidhî 1956)</i>"
    },
    {
     "h": "12. 🙈 Don't look for other people's faults",
@@ -88,7 +88,7 @@ DC_I18N.content("en", "rappels", [
    },
    {
     "h": "14. 🤒 Visit the sick",
-    "x": "<span class=\"tr-fr\" lang=\"fr\">« Nourrissez l'affamé, visitez le malade et libérez le captif. »</span> Visiting the sick is one of the rights a Muslim has over another Muslim. <i>(Bukhârî 5649 · Bukhârî 1240)</i>"
+    "x": "“Feed the hungry, visit the sick, and set free the captives.” Visiting the sick is one of the rights a Muslim has over another Muslim. <i>(Bukhârî 5649 · Bukhârî 1240)</i>"
    },
    {
     "h": "15. 📢 Pass on what you have learned, even a single verse",
@@ -100,15 +100,15 @@ DC_I18N.content("en", "rappels", [
    },
    {
     "h": "17. 👟 Put on the right shoe first, take off the left first",
-    "x": "<span class=\"tr-fr\" lang=\"fr\">« Quand tu te chausses, commence par le pied droit, et quand tu te déchausses, commence par le gauche. »</span> <i>(Bukhârî 5855 · Muslim 2097)</i>"
+    "x": "“If you want to put on your shoes, put on the right shoe first; and if you want to take them off, take the left one first…” <i>(Bukhârî 5855 · Muslim 2097)</i>"
    },
    {
     "h": "18. 🪥 Use the siwak, especially before the prayer",
-    "x": "<span class=\"tr-fr\" lang=\"fr\">« Si je n'avais pas craint de trop charger ma communauté, je lui aurais ordonné le siwak à chaque prière. »</span> <i>(Bukhârî 887 · Muslim 252)</i>"
+    "x": "“If I had not found it hard for my followers or the people, I would have ordered them to clean their teeth with Siwak for every prayer.” <i>(Bukhârî 887 · Muslim 252)</i>"
    },
    {
     "h": "19. 🥱 Cover your mouth when you yawn",
-    "x": "<span class=\"tr-fr\" lang=\"fr\">« Quand l'un de vous bâille, qu'il mette sa main sur sa bouche »</span>, and let him hold back the yawn as much as he can. <i>(Muslim 2995 · Bukhârî 6223)</i>"
+    "x": "“When one of you yawns, he should keep his mouth shut with the help of his hand…”, and let him hold back the yawn as much as he can. <i>(Muslim 2995 · Bukhârî 6223)</i>"
    },
    {
     "h": "20. 💧 Don't waste water, even for ablution",
@@ -124,7 +124,7 @@ DC_I18N.content("en", "rappels", [
    },
    {
     "h": "23. ⛰️ “Allahou akbar” going up, “Subhân Allah” going down",
-    "x": "Jâbir reports: <span class=\"tr-fr\" lang=\"fr\">« Quand nous montions, nous disions Allahou akbar, et quand nous descendions, Subhân Allah. »</span> The hadith speaks of going up and down while travelling. <i>(Bukhârî 2993)</i>"
+    "x": "Jâbir reports: “Whenever we went up a hill we would say Allāhu Akbar (Allah is the Most Great) and when we descended we would say Subḥānallāh (Glory is to Allah).” The hadith speaks of going up and down while travelling. <i>(Bukhârî 2993)</i>"
    },
    {
     "h": "24. 🕌 Do your voluntary prayers at home",
@@ -136,11 +136,11 @@ DC_I18N.content("en", "rappels", [
    },
    {
     "h": "26. 🌗 Fast three days every month",
-    "x": "<span class=\"tr-fr\" lang=\"fr\">« Mon ami ﷺ m'a recommandé trois choses : jeûner trois jours par mois, prier les deux rak'ât de Duhâ, et faire le witr avant de dormir. »</span> <i>(Bukhârî 1981 · Muslim 721)</i>"
+    "x": "“My friend (the Holy Prophet, may peace be upon him) has instructed me to do three things: three fasts during every month, two rak'ahs of the forenoon prayer, and observing Witr prayer before going to bed.” <i>(Bukhârî 1981 · Muslim 721)</i>"
    },
    {
     "h": "27. 🤲 Ask Allah for everything you need",
-    "x": "“And your Lord says, \"Call upon Me; I will respond to you.\"…” (Quran 40:60). And: <span class=\"tr-fr\" lang=\"fr\">« Si tu demandes, demande à Allah. »</span> <i>(Tirmidhî 2516 · hasan)</i>"
+    "x": "“And your Lord says, \"Call upon Me; I will respond to you.\"…” (Quran 40:60). And: “When you ask, ask Allah…” <i>(Tirmidhî 2516 · hasan)</i>"
    },
    {
     "h": "28. 🧭 Pray Istikhâra when you are unsure",

@@ -44,7 +44,7 @@ DC_I18N.content("en", "tasbih", [
    "id": "c"
   },
   "label": "Tasbîh (25·25·25·25)",
-  "src": "Sunan an-Nasâ'î 1350 — hadîth of Zayd ibn Thâbit, graded authentic (al-Hâkim, adh-Dhahabî, al-Albânî): <span class=\"tr-fr\" lang=\"fr\">« faites-en vingt-cinq chacune, et incluez-y le tahlîl »</span> = 100.",
+  "src": "Sunan an-Nasâ'î 1350 — hadîth of Zayd ibn Thâbit, graded authentic (al-Hâkim, adh-Dhahabî, al-Albânî): “say each one twenty-five times, and include the tahlil among them” = 100.",
   "steps": [
    {
     "t": "SubhânAllah"
@@ -65,7 +65,7 @@ DC_I18N.content("en", "tasbih", [
    "id": "dix"
   },
   "label": "Tasbîh (10·10·10)",
-  "src": "Sunan Abî Dâwûd 1348 and 5065, at-Tirmidhî 3410, an-Nasâ'î 1349 — hadîth of 'Abdullâh ibn 'Amr: <span class=\"tr-fr\" lang=\"fr\">« Deux pratiques qu'aucun musulman n'observe assidûment sans entrer au Paradis ; elles sont faciles, mais peu de gens les font. »</span> The first is this dhikr after every prayer. Graded authentic by al-Albânî.",
+  "src": "Sunan Abî Dâwûd 1348 and 5065, at-Tirmidhî 3410, an-Nasâ'î 1349 — hadîth of 'Abdullâh ibn 'Amr: “There are two characteristics over which a Muslim man does not guard, except that he enters Paradise. And indeed, they are easy, and those who act upon them are few” The first is this dhikr after every prayer. Graded authentic by al-Albânî.",
   "steps": [
    {
     "t": "SubhânAllah"
@@ -83,7 +83,7 @@ DC_I18N.content("en", "tasbih", [
    "id": "baq"
   },
   "label": "The 4 phrases (free)",
-  "src": "Free dhikr, with no set number: <span class=\"tr-fr\" lang=\"fr\">« les paroles les plus aimées d'Allah »</span> (Sahîh Muslim, Samura ibn Jundub). No count is prescribed after the prayer for this grouped form — say it as much as you like.",
+  "src": "Free dhikr, with no set number: “The dearest phrases to Allah” (Sahîh Muslim, Samura ibn Jundub). No count is prescribed after the prayer for this grouped form — say it as much as you like.",
   "steps": null,
   "phrase": "SubhânAllah wa-l-hamdu lillâh wa lâ ilâha illa-Llâh wa-Llâhu akbar"
  },
