@@ -41,6 +41,21 @@ const ORIGINES = new Set([
 ]);
 const MAX_CORPS = 20000; // octets
 
+/* D'où vient la suggestion, déduit de l'en-tête Origin (posé par le navigateur / la WebView,
+   pas par l'utilisateur) : appli iPhone, appli Android ou site web. */
+function provenance(req) {
+  const h = req.headers || {};
+  const origine = String(h.origin || "");
+  const ua = String(h["user-agent"] || "");
+  if (origine === "capacitor://localhost" || origine === "ionic://localhost") return "appli iPhone";
+  if (origine === "https://localhost" || origine === "http://localhost") return "appli Android";
+  if (origine === "https://deen-compagnon.vercel.app") {
+    const appareil = /iPhone|iPad/i.test(ua) ? "iPhone" : /Android/i.test(ua) ? "Android" : "ordinateur";
+    return "site web (" + appareil + ")";
+  }
+  return "inconnue";
+}
+
 /* Renvoie le nombre de secondes à attendre, ou 0 si l'envoi est autorisé. */
 function attenteRequise(ip) {
   const maintenant = Date.now();
@@ -111,6 +126,7 @@ module.exports = async (req, res) => {
   const nom = sansSautDeLigne(corps.nom).slice(0, MAX_NOM);
   const message = String(corps.message || "").trim().slice(0, MAX_MESSAGE);
   const contact = sansSautDeLigne(corps.contact).slice(0, 120);
+  const depuis = provenance(req);
 
   if (message.length < 10) {
     return res.status(400).json({ erreur: "Le message est trop court." });
@@ -148,6 +164,7 @@ module.exports = async (req, res) => {
       text:
         `De : ${nom || "(anonyme)"}\n` +
         `Contact : ${contact || "(non renseigné)"}\n` +
+        `Depuis : ${depuis}\n` +
         `\n${message}\n`,
     });
 
