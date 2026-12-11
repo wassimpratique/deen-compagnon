@@ -134,9 +134,9 @@
   .step .no{flex:0 0 auto;width:32px;height:32px;border-radius:9px;background:var(--ink);color:#fff;font-family:"Amiri";font-weight:700;display:grid;place-items:center;font-size:16px}
   .step .body{flex:1;min-width:0}
   .step .pose{flex:0 0 auto;width:84px;color:var(--green);align-self:flex-start;text-align:center}
-  .step .pose-img{display:block;margin:0 auto;max-width:78px;max-height:78px;width:auto;height:auto;object-fit:contain}
+  .step .pose-img,.les-pose .pose-img{display:block;margin:0 auto;max-width:78px;max-height:78px;width:auto;height:auto;object-fit:contain}
   .step .pose svg{width:56px;height:46px;fill:currentColor;display:block;margin:0 auto}
-  .step .pose-lbl{display:block;font-size:9.5px;font-weight:700;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:.2px;line-height:1.1;white-space:nowrap;overflow:visible}
+  .step .pose-lbl,.les-pose .pose-lbl{display:block;font-size:9.5px;font-weight:700;color:var(--muted);margin-top:3px;text-transform:uppercase;letter-spacing:.2px;line-height:1.1;white-space:nowrap;overflow:visible}
   /* sélecteur de prière */
   .prayer-pick{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
   .ppick{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:9px 15px;font:inherit;font-weight:700;font-size:14.5px;color:var(--text);cursor:pointer;box-shadow:var(--shadow);transition:.15s;display:flex;align-items:center;gap:8px}
@@ -247,6 +247,17 @@
   .les-sec .b b{color:var(--ink)}
   .les-ar{font-family:"Amiri",serif;direction:rtl;text-align:right;font-size:1.5rem;color:var(--ink);line-height:2;margin:6px 0}
   .les-src{display:inline-block;background:var(--gold-soft);color:#7a5f10;font-weight:700;font-size:12px;padding:3px 10px;border-radius:999px;margin-top:6px}
+  /* Leçon : figure de position à droite du texte (poses/chaise-*.png), cachée tant que l'image n'est pas chargée */
+  .les-sec.has-pose{display:flow-root}
+  .les-pose{float:right;width:84px;text-align:center;margin:0 0 8px 12px}
+  /* Bascule Debout / Assis (chaise) du déroulé de prière — 11/12/2026 */
+  .posture-seg{display:flex;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:3px;margin:0 0 10px;box-shadow:var(--shadow)}
+  .posture-seg button{flex:1;min-width:0;min-height:44px;border:none;background:transparent;border-radius:9px;padding:9px 6px;font:inherit;font-weight:700;font-size:14px;color:var(--muted);cursor:pointer}
+  .posture-seg button.on{background:var(--green);color:#fff}
+  .sit-banner{background:var(--green-soft);color:var(--text);border-radius:12px;padding:10px 12px;font-size:13.5px;line-height:1.55}
+  .posture-host .sunna-line{margin:6px 0 12px}
+  .sit-tip{background:var(--gold-soft);color:#6b530e;border-radius:8px;padding:6px 9px;font-size:13px;font-weight:600;line-height:1.45;margin:4px 0 6px}
+  .sit-tip::before{content:"\1FA91  "}
 
   .memo-bar{display:flex;gap:8px;margin-bottom:14px}
   .toggle{border:1px solid var(--line);background:var(--card);font:inherit;font-weight:600;font-size:13px;color:var(--muted);padding:8px 14px;border-radius:10px;cursor:pointer;transition:.15s}
@@ -339,6 +350,11 @@
   @media(min-width:560px){.times-grid{grid-template-columns:repeat(6,1fr)}}
   .tcell{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.1);border-radius:10px;padding:9px 6px;text-align:center}
   .tcell .tn{font-size:11px;color:#A9C4B9;margin-bottom:3px}
+  .qibla-chip{display:block;margin:10px auto 0;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#e9c46a;font:inherit;font-size:13px;font-weight:700;padding:7px 14px;border-radius:999px;cursor:pointer}
+  .posture-host .qibla-line{margin:0 0 10px}
+  .jumua-note{margin-top:10px;font-size:12.5px;line-height:1.5;color:#d6e6df;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:9px 11px}
+  .jumua-note b{color:#fff}
+  .jumua-note button{border:none;background:none;padding:0;font:inherit;font-weight:700;color:#e9c46a;text-decoration:underline;cursor:pointer}
   .tcell .tt{font-family:"Amiri";font-weight:700;font-size:17px}
   .tcell.soon{background:var(--gold);border-color:var(--gold);color:var(--ink)}
   .tcell.soon .tn{color:#5a4708}
@@ -702,6 +718,7 @@
           <div class="next" id="nextPrayer"></div>
         </div>
         <div class="times-grid" id="timesGrid"><div class="tcell tsk" role="status" aria-label="Chargement des horaires…"><i></i><i></i></div><div class="tcell tsk"><i></i><i></i></div><div class="tcell tsk"><i></i><i></i></div><div class="tcell tsk"><i></i><i></i></div><div class="tcell tsk"><i></i><i></i></div><div class="tcell tsk"><i></i><i></i></div></div>
+        <button class="qibla-chip" type="button" data-tab="outils" data-scroll="qiblaCard">🧭 Direction de la Qibla</button>
       </div>
       <div class="tracker-head">
         <div class="big" id="streak">0</div>
@@ -780,6 +797,8 @@
     <section class="panel" id="wudu">
       <p class="sec-title">Les ablutions — Al-Wudû'</p>
       <p class="lead">Avant chaque prière, on se purifie. Si tu n'as pas rompu tes ablutions, elles restent valables pour plusieurs prières.</p>
+      <button class="sunna-line" data-lesson="woudou-ghusl"><span class="ic">❔</span><span class="tx"><b>Woudou ou ghusl</b> : lequel faire ?</span><span class="fl">›</span></button>
+      <button class="sunna-line" data-lesson="priere-assis" style="margin-bottom:12px"><span class="ic">🪑</span><span class="tx"><b>Malade, blessé, plâtré ?</b> Les ablutions assis</span><span class="fl">›</span></button>
       <div id="wuduSteps"></div>
 
       <h3 style="margin:18px 0 8px;color:var(--ink);font-size:17px">Invocations après les ablutions</h3>
@@ -822,8 +841,10 @@
     <section class="panel" id="salat">
       <p class="sec-title">La prière — As-Salât</p>
       <p class="lead">Conditions : être en état d'ablutions, corps & vêtements & lieu propres, se couvrir, faire face à la Qibla (La Mecque), et l'intention dans le cœur.</p>
+      <button class="sunna-line" data-lesson="woudou-ghusl"><span class="ic">💧</span><span class="tx"><b>Ablutions</b> : woudou ou ghusl, lequel faire ?</span><span class="fl">›</span></button>
 
       <p class="sec-title" style="margin-top:8px">Choisis une prière — déroulé complet</p>
+      <div class="posture-host"></div>
       <div class="prayer-pick" id="prayerPick"></div>
       <div id="prayerHead"></div>
       <div class="memo-bar">
@@ -925,6 +946,7 @@
         <button class="toggle" data-t="hide-ph">Masquer phonétique</button>
         <button class="toggle" data-t="hide-fr">Masquer traduction</button>
       </div>
+      <div class="posture-host"></div>
       <div id="tahajjudSteps"></div>
 
       <!-- SOURATES CONSEILLÉES -->
@@ -1257,7 +1279,7 @@
         <div class="tool-note" id="repTotal">Total compté : 0</div>
       </div>
 
-      <div class="tool-card">
+      <div class="tool-card" id="qiblaCard">
         <div class="tool-h">🧭 Direction de la Qibla</div>
         <div class="qibla-wrap"><div class="qibla-dial" id="qiblaDial"><div class="qibla-ptr"></div><div class="qibla-rose" id="qiblaRose"><span class="qn qlab" data-a="0">N</span><span class="qlab" data-a="90">E</span><span class="qlab" data-a="180">S</span><span class="qlab" data-a="270">O</span><div class="qibla-arrow" id="qiblaArrow">🕋</div></div><div class="qibla-deg" id="qiblaDeg"></div></div></div>
         <div class="tool-note" id="qiblaInfo">Active la boussole pour trouver la direction de La Mecque.</div>
@@ -1891,7 +1913,12 @@
   function renderApprendre(){
     var box=document.querySelector("#apprendreContent"); if(!box) return;
     var cats=[]; LESSONS.forEach(function(l){ if(cats.indexOf(l.cat)<0) cats.push(l.cat); });
-    box.innerHTML=cats.map(function(cat){
+    var ablu='<div class="les-cat">Les ablutions</div>'
+      +'<button class="les-card" data-tab="wudu"><span class="ic">💧</span><span class="tx"><span class="tt">Faire ses ablutions (woudou)</span><span class="sm">Étape par étape, avec les invocations.</span></span><span class="arrow">&#8250;</span></button>'
+      +'<button class="les-card" onclick="openLesson(\'woudou-ghusl\')"><span class="ic">❔</span><span class="tx"><span class="tt">Woudou ou ghusl : lequel faire ?</span><span class="sm">Quand, pourquoi, combien de temps ça reste valable.</span></span><span class="arrow">&#8250;</span></button>'
+      +'<button class="les-card" onclick="openLesson(\'purification\')"><span class="ic">🚿</span><span class="tx"><span class="tt">Le ghusl et le tayammum</span><span class="sm">La grande ablution, et l\'ablution sèche sans eau.</span></span><span class="arrow">&#8250;</span></button>'
+      +'<button class="les-card" onclick="openLesson(\'priere-assis\')"><span class="ic">🪑</span><span class="tx"><span class="tt">Malade ou blessé : ablutions et prière assis</span><span class="sm">Sur une chaise, avec un plâtre, ou sans pouvoir utiliser l\'eau.</span></span><span class="arrow">&#8250;</span></button>';
+    box.innerHTML=ablu+cats.map(function(cat){
       var cards=LESSONS.filter(function(l){return l.cat===cat;}).map(function(l){
         return '<button class="les-card" onclick="openLesson(\''+l.id+'\')"><span class="ic">'+l.ic+'</span><span class="tx"><span class="tt">'+l.title+'</span><span class="sm">'+l.summary+'</span></span><span class="arrow">&#8250;</span></button>';
       }).join("");
@@ -1902,6 +1929,7 @@
     var l=LESSONS.find(function(x){return x.id===id;}); if(!l) return;
     var box=document.querySelector("#apprendreContent");
     var secs=l.sections.map(function(s){
+      if(s.pose) return '<div class="les-sec has-pose"><div class="h">'+s.h+'</div>'+optImgHTML(s.pose,s.pl||"","lesson")+(s.ar?'<div class="les-ar">'+s.ar+'</div>':'')+'<div class="b">'+s.b+'</div></div>';
       return '<div class="les-sec"><div class="h">'+s.h+'</div>'+(s.ar?'<div class="les-ar">'+s.ar+'</div>':'')+'<div class="b">'+s.b+'</div></div>';
     }).join("");
     box.innerHTML='<button class="les-back" onclick="renderApprendre()">&#8249; Toutes les lecons</button>'
@@ -1922,6 +1950,11 @@
   LESSONS.push({"id": "rizq-licite", "cat": "Le savoir & la dounia", "ic": "🌾", "title": "Chercher le rizq — le travail licite", "summary": "Travailler, gagner de l'argent : est-ce que ça m'éloigne d'Allah ? Le Coran répond directement.", "sections": [{"h": "La réponse est dans le Coran, juste après la prière", "ar": "فَإِذَا قُضِيَتِ الصَّلَاةُ فَانتَشِرُوا فِي الأَرْضِ", "b": "« <b>Puis quand la prière est achevée, dispersez-vous sur la terre et recherchez la grâce d'Allah</b> » (Coran 62:10). Ce verset est descendu à propos de la prière du vendredi : à peine sortis de la mosquée, on nous <b>ordonne</b> d'aller travailler.<br><br>Et ailleurs : « C'est Lui qui vous a soumis la terre : parcourez donc ses grandes étendues et mangez de Sa subsistance. » (67:15)<br><br>Chercher le rizq n'est pas toléré du bout des lèvres. C'est commandé."}, {"h": "Les prophètes travaillaient de leurs mains", "b": "« <b>Personne n'a jamais mangé de meilleure nourriture que celle qu'il gagne du travail de sa main. Le prophète Dâwûd — David — mangeait du travail de sa main.</b> » (al-Bukhârî 2072) : il était <b>forgeron</b>, alors qu'il était roi.<br><br>• <b>Mûsâ</b> ﷺ a travaillé huit années comme berger pour payer son mariage (Coran 28:27).<br>• « Aucun prophète n'a été envoyé sans avoir gardé les moutons. » (al-Bukhârî 2262)<br>• Le Prophète ﷺ lui-même fut berger, puis <b>commerçant</b> jusqu'à conduire les caravanes de Khadîja رضي الله عنها.<br><br>Si le travail éloignait d'Allah, les meilleurs des hommes ne l'auraient pas fait."}, {"h": "Le tawakkul, ce n'est pas rester assis", "b": "« <b>Si vous placiez votre confiance en Allah comme il se doit, Il vous accorderait votre subsistance comme Il l'accorde aux oiseaux : ils partent le matin le ventre vide et reviennent le soir repus.</b> » (at-Tirmidhî 2344 — authentique)<br><br>Lis bien : <b>l'oiseau sort</b>. Il ne reçoit pas sa nourriture dans son nid. Le tawakkul, c'est faire ce qui dépend de toi <b>puis</b> t'en remettre à Allah pour le résultat — pas remplacer l'effort par une invocation.<br><br>Un homme demanda : « Dois-je attacher ma chamelle ou m'en remettre à Allah ? » Il ﷺ répondit : « <b>Attache-la, et place ta confiance en Allah.</b> » (at-Tirmidhî 2517)"}, {"h": "Ce qui compte vraiment : la source, pas le montant", "b": "Ce n'est jamais la <b>quantité</b> d'argent qui est jugée — c'est <b>d'où il vient</b> et <b>où il va</b>. Le travail devient adoration quand il est propre :<br><br>• pas de mensonge sur la marchandise ou sur ton CV ;<br>• tenir sa parole et ses délais ;<br>• ne pas voler le temps de son employeur — c'est un contrat, donc une <i>amâna</i> ;<br>• pas de <i>ribâ</i> (intérêt), pas de tromperie, pas de bien illicite ;<br>• payer sa <b>Zakât</b> quand on atteint le seuil.<br><br>« <b>Le commerçant véridique et digne de confiance sera avec les prophètes, les véridiques et les martyrs.</b> » (at-Tirmidhî 1209 — bon) — le rang le plus haut, pour un métier tout à fait ordinaire."}, {"h": "La dignité de ne dépendre de personne", "b": "Un homme des Ansâr vint mendier auprès du Prophète ﷺ. Il lui demanda ce qu'il possédait : une couverture et un bol. Il les fit vendre aux enchères pour deux dirhams, lui dit d'en garder un pour nourrir sa famille, et avec l'autre lui fit acheter une <b>hache</b> : « <b>Va couper du bois et vends-le, et que je ne te revoie pas avant quinze jours.</b> » L'homme revint avec dix dirhams. (Abû Dâwûd 1641 — bon)<br><br>Il ne lui a pas donné l'aumône : il lui a donné un <b>outil</b>. Et : « <b>La main du dessus est meilleure que la main du dessous</b> » (al-Bukhârî 1429) — celle qui donne vaut mieux que celle qui reçoit."}, {"h": "« Mon rizq est déjà écrit, alors pourquoi travailler ? »", "b": "Parce que <b>les moyens font partie du décret</b>. Ta nourriture est écrite — mais le fait que tu te lèves pour aller la chercher est écrit aussi. Tu ne connais pas ton destin ; tu ne connais que ton <b>devoir</b>. Alors fais ta part, et laisse le résultat à Celui qui l'a écrit.<br><br>Et n'oublie pas : <b>le rizq n'est pas que l'argent</b>. La santé, un savoir, une épouse pieuse, un enfant, un ami sincère, la paix du cœur — tout cela est du rizq, et une partie ne s'achète pas."}], "src": "Coran 62:10 · 67:15 · 28:27 · al-Bukhârî 2072, 2262, 1429 · at-Tirmidhî 2344, 2517, 1209 · Abû Dâwûd 1641"});
   LESSONS.push({"id": "construire-dounia", "cat": "Le savoir & la dounia", "ic": "🏗️", "title": "Construire sa dounia sans s'y perdre", "summary": "Réussir ici-bas n'est pas un péché. Le danger n'est pas dans ta main — il est dans ton cœur.", "sections": [{"h": "Le verset qui règle la question", "ar": "وَابْتَغِ فِيمَا آتَاكَ اللَّهُ الدَّارَ الآخِرَةَ وَلَا تَنسَ نَصِيبَكَ مِنَ الدُّنْيَا", "b": "« <b>Et recherche à travers ce qu'Allah t'a donné la Demeure dernière, et n'oublie pas ta part en ce bas monde.</b> » (Coran 28:77)<br><br>Ces mots ont été adressés à Qârûn, l'homme le plus riche de son époque. On ne lui a pas dit de tout jeter : on lui a dit de <b>viser l'au-delà avec</b> ce qu'il avait, sans oublier sa part ici. L'Islam ne demande pas de tourner le dos à la dounia — il demande de ne pas la prendre pour destination."}, {"h": "Moyen, ou but ? Toute la différence est là", "b": "La dounia est comme la mer sous un bateau : tant que l'eau reste <b>sous</b> le bateau, elle le porte et le fait avancer. Dès qu'elle entre <b>dedans</b>, elle le coule.<br><br>L'argent dans ta main te porte : il nourrit ta famille, te rend indépendant, te permet de donner. L'argent dans ton cœur te coule : il décide à ta place, te fait manquer la prière, te fait mentir, te rend jaloux.<br><br>La question n'est donc jamais « combien j'ai ? », mais « <b>qu'est-ce que ça a pris de moi ?</b> »"}, {"h": "La richesse n'est pas blâmée — la preuve", "b": "Le Prophète ﷺ a dit à 'Amr ibn al-'Âs : « <b>Quel excellent bien que le bien licite entre les mains d'un homme de bien !</b> » (Ahmad — authentifié)<br><br>Et regarde qui étaient les plus riches de sa génération : <b>Abû Bakr</b>, qui a dépensé toute sa fortune pour l'Islam ; <b>'Uthmân</b>, qui a acheté le puits de Rawma et équipé une armée entière ; <b>'Abd ar-Rahmân ibn 'Awf</b>, commerçant hors pair. Trois hommes annoncés au Paradis de leur vivant — et trois hommes riches.<br><br>Leur richesse n'était pas un obstacle : c'était leur <b>outil</b>."}, {"h": "Où est le vrai danger, alors ?", "b": "Écoute ce qu'il ﷺ a craint pour nous : « <b>Ce n'est pas la pauvreté que je crains pour vous. Ce que je crains, c'est que la dounia vous soit ouverte largement comme elle l'a été à ceux d'avant vous, que vous rivalisiez pour elle comme ils ont rivalisé, et qu'elle vous détruise comme elle les a détruits.</b> » (al-Bukhârî 3158, Muslim 2961)<br><br>Le danger n'est pas d'avoir. C'est la <b>course</b> — vouloir toujours plus parce que l'autre a plus. Et : « <b>Sois dans ce monde comme un étranger, ou un voyageur de passage.</b> » (al-Bukhârî 6416). Note bien : un voyageur <b>prépare son voyage</b> avec soin — il ne s'arrête pas de vivre, il n'oublie simplement pas où il va."}, {"h": "Bâtir, jusqu'au dernier jour", "b": "« <b>Si l'Heure survient alors que l'un de vous tient en main un jeune plant, qu'il le plante s'il en a la capacité avant qu'elle ne se dresse.</b> » (Ahmad · al-Adab al-Mufrad — authentifié par al-Albânî)<br><br>Même si le monde s'arrête dans une minute : <b>plante</b>. Il n'existe pas de texte plus clair contre l'idée qu'un musulman devrait cesser de construire ici-bas."}, {"h": "Le test, en trois questions", "b": "Pour savoir si ta dounia te sert ou te possède :<br><br><b>1.</b> Est-ce qu'elle te fait manquer tes prières ?<br><b>2.</b> Est-ce qu'elle t'oblige à mentir, tricher, ou prendre de l'illicite ?<br><b>3.</b> Est-ce que tu donnes, sur ce que tu gagnes ?<br><br>Si tes réponses sont non, non, oui — alors ce que tu construis ici-bas est <b>déjà devenu ton au-delà</b>. Une maison où l'on prie, un salaire dont on fait l'aumône, un métier qui soulage les gens : ce n'est plus de la dounia, c'est de l'âkhira déguisée en travail."}], "src": "Coran 28:77 · 18:46 · al-Bukhârî 3158, 6416 · Muslim 2961 · Ahmad · al-Adab al-Mufrad"});
   LESSONS.push({"id": "se-construire", "cat": "Le savoir & la dounia", "ic": "🌱", "title": "Se construire — force, temps et entourage", "summary": "Le développement personnel du musulman, tel qu'il est déjà dans la Sunna.", "sections": [{"h": "Le hadith qui résume tout", "b": "« <b>Le croyant fort est meilleur et plus aimé d'Allah que le croyant faible — et en chacun il y a un bien. Recherche avec ardeur ce qui t'est utile, demande l'aide d'Allah, et ne faiblis pas. Et s'il t'arrive quelque chose, ne dis pas : « si j'avais fait ceci, il serait arrivé cela », mais dis : « Allah a décrété, et ce qu'Il veut, Il le fait » — car « si » ouvre la porte au diable.</b> » (Muslim 2664)<br><br>Tout y est : vise ce qui est <b>utile</b>, agis avec <b>ardeur</b>, appuie-toi sur Allah, ne lâche rien — et une fois que c'est joué, ne te ronge pas avec les regrets. La force ici est celle de la foi, du corps, du caractère et de la résolution."}, {"h": "Ton capital, c'est le temps", "b": "« <b>Deux bienfaits dont beaucoup de gens sont dupés : la santé et le temps libre.</b> » (al-Bukhârî 6412)<br><br>« Dupés » : ils les ont entre les mains, et ils ne s'en rendent compte qu'une fois perdus.<br><br>Et ce conseil : « <b>Saisis cinq choses avant cinq : ta jeunesse avant ta vieillesse, ta santé avant ta maladie, ta richesse avant ta pauvreté, ton temps libre avant ton occupation, ta vie avant ta mort.</b> » (al-Hâkim — authentifié)"}, {"h": "Faire bien ce que tu fais (al-itqân)", "b": "Le Prophète ﷺ a défini l'<b>ihsân</b> : « adorer Allah comme si tu Le voyais ; car si tu ne Le vois pas, Lui te voit. » (al-Bukhârî, Muslim — hadith de Jibrîl). Cette conscience ne s'arrête pas au tapis de prière : elle s'applique à ton travail, même quand personne ne vérifie.<br><br>On cite souvent : « Allah aime, lorsque l'un de vous fait un travail, qu'il le fasse avec <b>maîtrise</b>. » (al-Bayhaqî). <i>⚠️ Honnêtement : sa chaîne est discutée</i> — al-Albânî l'a authentifié par ses témoignages, d'autres savants l'ont affaibli. Mais le <b>sens</b>, lui, est confirmé par l'ihsân ci-dessus. Travaille bien : ton client ne voit peut-être pas, ton chef non plus — Allah, si."}, {"h": "Tu deviendras qui tu fréquentes", "b": "« <b>L'homme suit la religion de son ami intime : que chacun regarde donc bien qui il prend pour ami.</b> » (Abû Dâwûd 4833 — bon)<br><br>Et l'image la plus parlante : « Le bon compagnon et le mauvais compagnon sont comme le <b>porteur de musc</b> et le <b>souffleur de forge</b>. Du porteur de musc, ou bien il t'en offrira, ou bien tu lui en achèteras, ou bien tu sentiras une bonne odeur. Du souffleur de forge, ou bien il te brûlera tes vêtements, ou bien tu prendras une odeur désagréable. » (al-Bukhârî 5534, Muslim 2628)<br><br>Aucun développement personnel ne tient contre un mauvais entourage."}, {"h": "Peu, mais tous les jours", "b": "« <b>Les actes les plus aimés d'Allah sont les plus constants, même s'ils sont peu.</b> » (al-Bukhârî 6464, Muslim 783)<br><br>Deux pages de Coran chaque jour battent un juz' avalé une fois par mois. Dix minutes de révision quotidienne battent une nuit blanche avant l'examen. C'est la même loi pour ta foi, tes études et ton corps : <b>la régularité gagne contre l'intensité</b>."}, {"h": "Et quand tu tombes ?", "b": "Tu te relèves, sans dramatiser et sans t'installer dans la chute. Allah ﷻ est <i>At-Tawwâb</i> : Il accueille le retour, autant de fois que tu reviens.<br><br>→ Va voir le rappel <b>« Les conditions du repentir »</b> dans l'onglet 💡 Rappels."}], "src": "Muslim 2664, 2628, 783 · al-Bukhârî 6412, 5534, 6464 · Abû Dâwûd 4833 · al-Hâkim · al-Bayhaqî (chaîne discutée)"});
+  // 11/12/2026 — demande de Jawad (malade : ne peut ni rester debout ni s'asseoir au sol) : prière assis + ablutions
+  // du malade, woudou ou ghusl, Joumou'a. Sources vérifiées le 11/12/2026 (sunnah.com, dorar via miroirs, binbaz.org.sa, IslamQA).
+  LESSONS.push({"id": "priere-assis", "cat": "Les adorations", "ic": "🪑", "title": "Prier assis : sur une chaise ou au sol (prière du malade)", "summary": "Malade, blessé ou âgé : les ablutions et la prière sur une chaise (ou au sol), étape par étape.", "sections": [{"h": "Allah ne te demande que ce que tu peux", "ar": "صَلِّ قَائِمًا، فَإِنْ لَمْ تَسْتَطِعْ فَقَاعِدًا، فَإِنْ لَمْ تَسْتَطِعْ فَعَلَى جَنْبٍ", "b": "<i>Salli qâ'iman, fa-in lam tastati' fa-qâ'idan, fa-in lam tastati' fa-'alâ janb</i> — « <b>Prie debout ; si tu ne peux pas, alors assis ; et si tu ne peux pas, alors sur le côté.</b> » C'est la réponse du Prophète ﷺ à 'Imrân ibn Husayn, qui souffrait d'hémorroïdes. <i>(Bukhârî 1117)</i><br><br>Allah dit : « <b>Craignez Allah, donc autant que vous pouvez</b> » <i>(Coran 64:16)</i>. Prier assis quand ton corps ne peut pas faire autrement, ce n'est pas une prière au rabais : c'est exactement ce qu'Allah te demande.<br><br>Et ta récompense ne baisse pas : « <b>Lorsque le serviteur tombe malade ou voyage, il lui est inscrit l'équivalent de ce qu'il accomplissait quand il était chez lui et en bonne santé.</b> » <i>(Bukhârî 2996, d'après Abû Mûsâ)</i>"}, {"h": "D'abord les ablutions, même assis", "b": "Tu peux faire tes ablutions <b>assis sur une chaise</b>, devant une bassine ou le lavabo, et <b>quelqu'un peut t'aider</b> en versant l'eau : al-Moughîra versait l'eau pendant que le Prophète ﷺ faisait ses ablutions <i>(Bukhârî 182)</i>.<br>• <b>Un plâtre ou un pansement</b> que tu ne peux pas retirer sans te faire du mal : tu laves tout ce qui est découvert, et tu <b>passes une fois la main mouillée</b> sur le plâtre au lieu de le laver. C'est l'avis de savants comme Ibn 'Uthaymîn. Le hadith souvent cité à ce sujet (l'homme blessé à la tête, Abû Dâwûd 336) est jugé <b>faible</b> par al-Albânî justement dans ce passage.<br>• <b>Un membre amputé</b> : tu laves ce qu'il en reste dans la zone à laver ; s'il n'en reste rien, cette partie tombe <i>(avis d'Ibn 'Uthaymîn)</i>.<br>• <b>Si l'eau te fait du mal</b> ou que tu ne peux pas l'utiliser : tu fais le <b>tayammum</b> (ablution sèche). Allah cite les malades : « <b>si vous êtes malades, ou en voyage, […] et que vous ne trouviez pas d'eau, alors recourez à la terre pure</b> » <i>(Coran 5:6 ; voir aussi 4:43)</i>.<br><button class=\"sunna-line\" data-lesson=\"purification\"><span class=\"ic\">🚿</span><span class=\"tx\"><b>Leçon</b> : le tayammum, comment faire</span><span class=\"fl\">›</span></button><button class=\"sunna-line\" data-lesson=\"woudou-ghusl\"><span class=\"ic\">💧</span><span class=\"tx\"><b>Woudou ou ghusl</b> : lequel faire ?</span><span class=\"fl\">›</span></button>"}, {"h": "Si tu peux tenir debout", "pose": "chaise-qiyam", "pl": "Qiyâm", "b": "Se tenir debout est un <b>pilier</b> de la prière obligatoire. Si tu peux rester debout, tu commences debout (takbîr, Al-Fâtiha, sourate) et tu t'assois <b>seulement pour ce que tu ne peux pas faire</b>, par exemple le roukoû' et le soujoûd. Ce qu'on peut faire, on le fait ; ce qu'on ne peut pas faire tombe <i>(Ibn Taymiyya, Majmû' al-Fatâwâ 8/437)</i>.<br>Si tu ne peux pas du tout tenir debout, ou que c'est trop pénible, tu fais <b>toute la prière assis</b>, sur une chaise ou au sol, bien droit, face à la Qibla <i>(Ibn Bâz, fatwa 20671)</i>.<br><button class=\"sunna-line\" data-tab=\"outils\" data-scroll=\"qiblaCard\"><span class=\"ic\">🧭</span><span class=\"tx\"><b>Oriente ta chaise vers la Qibla</b> : la boussole</span><span class=\"fl\">›</span></button>"}, {"h": "Le roukoû' assis", "pose": "chaise-ruku", "pl": "Roukoû'", "b": "Tu dis « Allâhou akbar » et tu <b>penches le buste légèrement en avant</b>, les <b>mains sur les genoux</b> <i>(Ibn Bâz)</i>. Mêmes paroles que d'habitude : <i>Soubhâna rabbiya-l-'adhîm</i> ×3. Puis tu te redresses : <i>Sami'a-llâhou liman hamidah — Rabbanâ wa laka-l-hamd</i>."}, {"h": "Le soujoûd : plus bas que le roukoû'", "pose": "chaise-sujud", "pl": "Soujoûd", "b": "Si tu peux te prosterner <b>normalement au sol</b>, tu dois le faire, puis tu te rassois. Sinon, tu restes assis et tu te penches <b>plus bas que pour le roukoû'</b>, les mains sur les genoux (au sol si tu peux les y poser) <i>(Ibn Bâz)</i>. Mêmes paroles : <i>Soubhâna rabbiya-l-a'lâ</i> ×3.<br>Ne lève pas un coussin ou un objet vers ton front pour te prosterner dessus. Le Prophète ﷺ a rendu visite à un malade qui priait sur un coussin : il l'a pris et l'a jeté ; l'homme a pris un bâton, il l'a jeté aussi, et il a dit : « <b>Prie sur le sol si tu le peux ; sinon, fais des signes (de la tête), et fais ta prosternation plus basse que ton inclinaison.</b> » <i>(al-Bayhaqî, d'après Jâbir ; authentifié par al-Albânî, as-Sahîha 323 ; Ibn Hajar : chaîne solide, mais Abû Hâtim y voit une parole de Jâbir lui-même)</i>"}, {"h": "L'assise et le tashahhoud", "pose": "chaise-julus", "pl": "Tashahhoud", "b": "Entre les 2 prosternations et pour le tashahhoud, tu restes <b>assis normalement sur ta chaise</b>. Au tashahhoud, l'<b>index droit levé</b>, comme d'habitude. Les paroles ne changent pas : <i>Rabbi-ghfir lî</i> entre les prosternations, puis le tashahhoud, la prière sur le Prophète ﷺ et le salâm."}, {"h": "À la mosquée, dans le rang", "b": "Tu peux prier sur ta chaise avec l'imam. Place-toi de préférence <b>au bout d'un rang</b>, pour que la chaise ne gêne personne, et aligne-toi sur les autres. Pour le détail (où placer la chaise), demande à l'imam de ta mosquée."}, {"h": "Si tu ne peux même pas t'asseoir", "b": "Tu pries <b>allongé sur le côté</b> <i>(Bukhârî 1117)</i>, le visage vers la Qibla ; le <b>côté droit</b> est préférable selon les savants. Tu fais le roukoû' et le soujoûd par des <b>signes de la tête</b>, le soujoûd plus bas. Si même cela est trop difficile, les savants disent de prier <b>sur le dos, les pieds vers la Qibla</b> <i>(Ibn Bâz, fatwa 20671)</i>."}, {"h": "En résumé : tout le reste est identique", "b": "Seules les <b>positions</b> changent. Les <b>paroles</b>, le <b>nombre de rak'ât</b>, l'ordre des étapes, la Qibla et le <b>salâm</b> restent exactement les mêmes.<br>👉 Dans l'onglet <b>🕌 La prière</b>, choisis <b>« 🪑 Assis (chaise) »</b> en haut du déroulé : chaque étape est expliquée pour la chaise, avec les images.<br><button class=\"sunna-line\" data-tab=\"salat\" data-posture=\"assis\"><span class=\"ic\">🕌</span><span class=\"tx\"><b>Ouvrir le déroulé</b> en mode assis</span><span class=\"fl\">›</span></button>"}], "src": "Sources : Coran 64:16, 5:6 et 4:43 · Sahîh al-Bukhârî 1117, 2996 et 182 (textes vérifiés sur sunnah.com le 11/12/2026) · Hadith de Jâbir sur le coussin : al-Bayhaqî ; al-Albânî, as-Silsila as-Sahîha 323 ; Ibn Hajar, Bulûgh al-Marâm 329 · Abû Dâwûd 336 (passage sur l'essuyage jugé faible par al-Albânî) · Ibn Bâz, Fatâwâ 12/245-246 et fatwa 20671 · Ibn Taymiyya, Majmû' al-Fatâwâ 8/437 · Ibn 'Uthaymîn (plâtre, membre amputé). Pour un cas particulier, demande à l'imam."});
+  LESSONS.push({"id": "woudou-ghusl", "cat": "Les adorations", "ic": "💧", "title": "Woudou ou ghusl : lequel faire ?", "summary": "Les petites ablutions et la grande : quand, pourquoi, combien de temps elles restent valables.", "sections": [{"h": "En deux mots", "b": "Le <b>woudou</b> (petites ablutions) : visage, bras, tête et pieds. Il faut l'avoir pour prier ; il reste valable tant que rien ne l'annule.<br>Le <b>ghusl</b> (grande ablution) : laver <b>tout le corps</b>. Il est obligatoire seulement dans des cas précis ; ensuite, tu peux prier."}, {"h": "Le woudou : quand ?", "b": "Avant la prière, si tu n'es plus en état d'ablutions. « <b>La prière de celui qui a rompu ses ablutions n'est pas acceptée tant qu'il ne refait pas ses ablutions.</b> » <i>(Bukhârî 135)</i><br><b>Ce qui l'annule</b> : uriner, aller à la selle, un gaz <i>(Bukhârî 135)</i>, le sommeil profond <i>(Tirmidhî 96)</i>. Les autres cas sont détaillés par les savants : demande à l'imam.<br><b>Combien de temps il dure</b> : tant que rien ne l'a annulé, il reste valable, même pour plusieurs prières. Le jour de la conquête de La Mecque, le Prophète ﷺ a prié plusieurs prières avec un seul woudou <i>(Muslim 277)</i>."}, {"h": "Le ghusl : quand ?", "b": "Il est <b>obligatoire</b> :<br>• après un rapport intime ou une éjaculation (état de <b>janâba</b>) : « <b>si vous êtes pollués «junub», alors purifiez-vous (par un bain)</b> » <i>(Coran 5:6)</i> ;<br>• à la fin des <b>règles</b> <i>(Coran 2:222)</i> et, selon les savants, des lochies (le saignement après l'accouchement).<br>Il est <b>fortement recommandé le vendredi</b> — certains savants le disent même obligatoire : « <b>Le bain du vendredi est un devoir pour tout pubère.</b> » <i>(Bukhârî 879)</i>"}, {"h": "Après un ghusl, faut-il refaire le woudou ?", "b": "Non, si rien ne l'a annulé entre-temps. 'Âïcha a vu le Prophète ﷺ prendre son bain puis prier deux rak'ât et la prière de l'aube, et elle ne pense pas qu'il ait refait ses ablutions <i>(Abû Dâwûd 250, authentifié par al-Albânî)</i>. Le ghusl complet comprend d'ailleurs les ablutions (voir la leçon « Ghusl & Tayammum »)."}, {"h": "Pas d'eau, ou malade ?", "b": "Si tu n'as pas d'eau, ou si l'eau te fait du mal, le <b>tayammum</b> (ablution sèche) remplace le woudou <b>et</b> le ghusl <i>(Coran 5:6)</i>. Malade, blessé ou plâtré : la leçon « Prier assis » explique aussi les ablutions sur une chaise."}, {"h": "Les leçons pour pratiquer", "b": "<button class=\"sunna-line\" data-tab=\"wudu\"><span class=\"ic\">💧</span><span class=\"tx\"><b>Faire ses ablutions</b>, étape par étape</span><span class=\"fl\">›</span></button><button class=\"sunna-line\" data-lesson=\"purification\"><span class=\"ic\">🚿</span><span class=\"tx\"><b>Ghusl & Tayammum</b> : comment faire</span><span class=\"fl\">›</span></button><button class=\"sunna-line\" data-lesson=\"priere-assis\"><span class=\"ic\">🪑</span><span class=\"tx\"><b>Malade ?</b> Les ablutions et la prière assis</span><span class=\"fl\">›</span></button>"}], "src": "Sources : Coran 5:6 et 2:222 · Sahîh al-Bukhârî 135 et 879 · Sahîh Muslim 277 · Jâmi' at-Tirmidhî 96 (hasan) · Abû Dâwûd 250 (authentifié par al-Albânî) — textes vérifiés sur sunnah.com le 11/12/2026."});
+  LESSONS.push({"id": "joumoua", "cat": "Les adorations", "ic": "🕌", "title": "La prière du vendredi (Joumou'a)", "summary": "Qui doit y aller, comment elle se passe, et les sunnas du vendredi.", "sections": [{"h": "Une obligation pour les hommes", "ar": "يَٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِذَا نُودِىَ لِلصَّلَوٰةِ مِن يَوْمِ ٱلْجُمُعَةِ فَٱسْعَوْا۟ إِلَىٰ ذِكْرِ ٱللَّهِ وَذَرُوا۟ ٱلْبَيْعَ ۚ ذَٰلِكُمْ خَيْرٌۭ لَّكُمْ إِن كُنتُمْ تَعْلَمُونَ", "b": "<i>Yâa ayyouhal lazîna âmanoû izâ noûdiya lis-Salâti miny yawmil Joumou'ati fas'aw ilâ zikril lâhi wa zaroul bay'; zâlikoum khayroul lakoum in kountoum ta'lamoûn</i> — « <b>O vous qui avez cru! Quand on appelle à la Salât du jour du Vendredi, accourez à l'invocation d'Allah et laissez tout négoce. Cela est bien meilleur pour vous, si vous saviez!</b> » <i>(Coran 62:9)</i><br><br>Le Prophète ﷺ a dit : « <b>La Joumou'a en groupe est un devoir pour tout musulman, sauf quatre : l'esclave, la femme, l'enfant et le malade.</b> » <i>(Abû Dâwûd 1067, authentifié par al-Albânî)</i>"}, {"h": "Comment elle se passe", "b": "Elle a lieu <b>à l'heure du Dhohr</b> : le Prophète ﷺ priait la Joumou'a quand le soleil commençait à décliner <i>(Bukhârî 904)</i>. L'imam fait d'abord la <b>khoutba</b> (le sermon), puis on prie <b>2 rak'ât</b> derrière lui : « <b>La prière du vendredi est de deux rak'ât.</b> » <i>('Umar, an-Nasâ'î 1420)</i>. Ces 2 rak'ât <b>remplacent le Dhohr</b> de ce jour.<br>L'heure exacte <b>dépend de ta mosquée</b> : regarde son affichage."}, {"h": "Tu ne peux pas y aller ?", "b": "Le <b>malade</b>, la <b>femme</b> et le <b>voyageur</b> ne sont pas obligés d'y aller. Ils prient le <b>Dhohr normalement (4 rak'ât)</b>, à son heure <i>(IslamQA 79667 : consensus rapporté par Ibn al-Moundhir pour la femme ; le Prophète ﷺ a prié le Dhohr à 'Arafa, un vendredi, en voyage)</i>."}, {"h": "Les sunnas du vendredi", "b": "• <b>Le ghusl</b> : « <b>Le bain du vendredi est un devoir pour tout pubère.</b> » <i>(Bukhârî 879)</i><br>• <b>Venir tôt</b> : plus tu arrives tôt, plus la récompense est grande ; quand l'imam sort pour la khoutba, les anges viennent l'écouter <i>(Bukhârî 881)</i>.<br>• <b>Lire la sourate Al-Kahf</b> (18) : « <b>Celui qui lit la sourate Al-Kahf le jour du vendredi, une lumière l'éclaire d'un vendredi à l'autre.</b> » <i>(al-Hâkim et al-Bayhaqî, d'après Abû Sa'îd ; authentifié par al-Albânî, Sahîh al-Jâmi' 6470)</i><br>• <b>Multiplier les prières sur le Prophète ﷺ</b> : « <b>Multipliez sur moi les prières ce jour-là, car vos prières me sont présentées.</b> » <i>(Abû Dâwûd 1047, authentifié par al-Albânî)</i>"}, {"h": "L'heure où l'invocation est exaucée", "b": "« <b>Il y a le vendredi une heure : si un musulman la rencontre en priant et demande quelque chose à Allah, Allah le lui accorde.</b> » <i>(Bukhârî 935)</i> Une autre narration conseille de la chercher dans la <b>dernière heure après le 'Asr</b> <i>(Abû Dâwûd 1048, authentifié par al-Albânî)</i>. Profites-en pour faire tes du'â avant le Maghrib."}], "src": "Sources : Coran 62:9 · Sahîh al-Bukhârî 879, 881, 904 et 935 · Abû Dâwûd 1047, 1048 et 1067 · an-Nasâ'î 1420 (textes et jugements vérifiés sur sunnah.com le 11/12/2026) · Al-Kahf : al-Albânî, Sahîh al-Jâmi' 6470 · Dhohr pour qui ne va pas à la Joumou'a : IslamQA 79667."});
   I18N.overlay(LESSONS,"lessons_a","lessons_b");
   renderApprendre();
 
@@ -3254,6 +3287,99 @@
   I18N.overlay(POSE_LABEL,"pose_label");   /* traduction du contenu (i18n.js) — jamais l'arabe ni la phonétique */
   const POSE_BY_STEP=["qiyam","qiyam","qiyam","qiyam","ruku","qiyam","sujud","julus","sujud","tashahhud","tashahhud","tashahhud","taslim"];
 
+  /* ---------- MODE ASSIS (chaise) — 11/12/2026 ----------
+     Bascule « Debout (normal) / Assis (chaise) » en haut du déroulé (La prière + Tahajjud), mémorisée
+     (localStorage dc_posture, Debout par défaut). En mode Assis : seules les POSITIONS changent (texte de
+     l'étape + conseil + image poses/chaise-*.png) ; paroles, arabe, phonétique et nombre de rak'ât ne
+     bougent pas. Mode Debout : renderSteps / renderGuide produisent EXACTEMENT le même HTML qu'avant.
+     Image absente → rien n'est affiché (bloc caché jusqu'au chargement, retiré en cas d'erreur), et jamais
+     l'image debout, qui contredirait le texte. Sources : leçon « priere-assis ». */
+  var SIT_MODE=false;
+  try{ SIT_MODE=localStorage.getItem("dc_posture")==="assis"; }catch(e){}
+  var SIT_IMG_OF={qiyam:"chaise-qiyam",ruku:"chaise-ruku",sujud:"chaise-sujud",julus:"chaise-julus",tashahhud:"chaise-julus",taslim:"chaise-julus"};
+  var SIT_TIP={
+    qiyam:"Debout si tu peux. Sinon, assis bien droit sur ta chaise, face à la Qibla.",
+    ruku:"Assis : buste légèrement penché en avant, mains sur les genoux.",
+    sujud:"Au sol si tu peux. Sinon, assis : penche-toi plus bas que pour le roukoû', mains sur les genoux.",
+    julus:"Assis normalement sur ta chaise.",
+    tashahhud:"Assis normalement sur ta chaise, index droit levé.",
+    taslim:"Assis sur ta chaise."
+  };
+  // Texte de l'étape en mode Assis, par position de l'étape dans SALAT (texte d'origine non modifié par l'étape)
+  var SIT_D_IDX={
+    1:"Debout si tu peux (sinon assis), lever les mains (paumes vers la Qibla, hauteur des épaules ou des oreilles) et dire :",
+    4:"Dire « Allâhou akbar » en penchant le buste <b>légèrement en avant</b>, mains sur les genoux. Puis dire ×3 :",
+    5:"Se redresser en levant les mains et en disant, puis (debout si tu peux, sinon assis) :",
+    6:"« Allâhou akbar » en te penchant <b>plus bas que pour le roukoû'</b>, mains sur les genoux (au sol si tu peux te prosterner). Dire ×3 :",
+    7:"Se redresser (« Allâhou akbar »), assis normalement sur ta chaise, et dire ×2 :",
+    8:"Se pencher à nouveau <b>plus bas que pour le roukoû'</b> (« Allâhou akbar », même formule ×3). → Ceci complète une rak'ah.",
+    9:"Après 2 rak'ât, assis sur ta chaise, index pointé vers la Qibla :"
+  };
+  // Textes propres à certaines étapes (déroulé, Witr) : remplacés tels quels
+  var SIT_D_TXT={
+    "Se relever en disant « Allâhou akbar », puis réciter Al-Fâtiha suivie d'une sourate — <b>par défaut Al-Ikhlâs</b> (قُلْ هُوَ اللَّهُ أَحَدٌ), récitée par le Prophète ﷺ.":
+      "Se redresser en disant « Allâhou akbar » (debout si tu peux, sinon assis), puis réciter Al-Fâtiha suivie d'une sourate — <b>par défaut Al-Ikhlâs</b> (قُلْ هُوَ اللَّهُ أَحَدٌ), récitée par le Prophète ﷺ.",
+    "Se relever en disant « Allâhou akbar », puis réciter Al-Fâtiha seule (sans sourate).":
+      "Se redresser en disant « Allâhou akbar » (debout si tu peux, sinon assis), puis réciter Al-Fâtiha seule (sans sourate).",
+    "Après la 2ᵉ rak'ah : s'asseoir et réciter le Tashahhoud, puis se relever (« Allâhou akbar ») pour la rak'ah suivante.":
+      "Après la 2ᵉ rak'ah : assis sur ta chaise, réciter le Tashahhoud, puis se redresser (« Allâhou akbar ») pour la rak'ah suivante.",
+    "Toujours debout, après la sourate et avant de t'incliner : lève les mains (paumes vers le ciel) et invoque :":
+      "Toujours dans la même position (debout si tu peux, sinon assis), après la sourate et avant de t'incliner : lève les mains (paumes vers le ciel) et invoque :"
+  };
+  function sitAdapt(s){
+    var o={}, k; for(k in s) o[k]=s[k];
+    var i=-1; for(k=0;k<SALAT.length;k++){ if(SALAT[k].n===s.n && SALAT[k].d===s.d){ i=k; break; } }
+    if(i>=0 && SIT_D_IDX[i]) o.d=tt(SIT_D_IDX[i]);
+    else if(SIT_D_TXT[s.d]) o.d=tt(SIT_D_TXT[s.d]);
+    if(typeof o.n==="string" && o.n.indexOf("Debout \u2014 ")===0) o.n=tt("Debout ou assis \u2014 "+o.n.slice(9));
+    return o;
+  }
+  // Étiquette sous l'image : « Debout » contredirait l'image assise -> « Qiyâm »
+  function sitLbl(p){ return p==="qiyam" ? "Qiyâm" : (POSE_LABEL[p]||""); }
+  function sitTipHTML(pose){ return SIT_TIP[pose] ? '<div class="sit-tip">'+tt(SIT_TIP[pose])+'</div>' : ""; }
+  /* Image facultative : 1 = chargée, 0 = absente (plus jamais demandée), sinon cachée jusqu'au chargement. */
+  window.dcOptImg = window.dcOptImg || {};
+  window.dcImgOk = function(img){ var el=img.closest("[data-optimg]"); if(!el) return; dcOptImg[el.getAttribute("data-optimg")]=1; el.style.display=""; };
+  window.dcImgKo = function(img){ var el=img.closest("[data-optimg]"); if(!el) return; dcOptImg[el.getAttribute("data-optimg")]=0; el.parentNode && el.parentNode.removeChild(el); };
+  function optImgHTML(name, alt, kind){
+    var st=dcOptImg[name]; if(st===0) return "";
+    var src="/poses/"+name+".png", wait=(st===1)?"":' style="display:none"';
+    var ev=(st===1)?"":' onload="dcImgOk(this)" onerror="dcImgKo(this)"';
+    if(kind==="guide") return '<img class="pg-pose" data-optimg="'+name+'" src="'+src+'" alt="'+alt+'"'+wait+ev+'>';
+    return '<div class="'+(kind==="lesson"?"les-pose":"pose")+'" data-optimg="'+name+'"'+wait+'><img class="pose-img" src="'+src+'" alt="'+alt+'"'+ev+'><span class="pose-lbl">'+alt+'</span></div>';
+  }
+  function postureHostHTML(){
+    return '<div class="posture-seg" role="group" aria-label="'+tt("Position pour prier")+'">'
+      +'<button type="button" data-posture="debout"'+(SIT_MODE?'':' class="on"')+' aria-pressed="'+(!SIT_MODE)+'">🧍 Debout (normal)</button>'
+      +'<button type="button" data-posture="assis"'+(SIT_MODE?' class="on"':'')+' aria-pressed="'+SIT_MODE+'">🪑 Assis (chaise)</button></div>'
+      +'<button class="sunna-line qibla-line" data-tab="outils" data-scroll="qiblaCard"><span class="ic">🧭</span><span class="tx"><b>Trouver la Qibla</b> (boussole)</span><span class="fl">›</span></button>'
+      +(SIT_MODE?'<div class="sit-banner"><b>Mode assis</b> — « Prie debout ; si tu ne peux pas, alors assis ; et si tu ne peux pas, alors sur le côté. » <i>(Bukhârî 1117)</i> Les paroles et le nombre de rak\'ât ne changent pas.</div>'
+        +'<button class="sunna-line" data-lesson="priere-assis"><span class="ic">📖</span><span class="tx"><b>Leçon</b> : prier assis, sur une chaise ou au sol</span><span class="fl">›</span></button>':'');
+  }
+  function renderPostureHosts(){ $$(".posture-host").forEach(function(h){ h.innerHTML=postureHostHTML(); }); }
+  function setPosture(on){
+    if(on===SIT_MODE) return;
+    SIT_MODE=on;
+    try{ localStorage.setItem("dc_posture", on?"assis":"debout"); }catch(e){}
+    renderPostureHosts();
+    if(currentPrayer) $("#salatSteps").innerHTML=renderSteps(buildPrayer(currentPrayer));
+    if(tahajjudDone){ renderTjSteps(); renderWitrSteps(); }
+  }
+  document.addEventListener("click",function(e){
+    var b=e.target.closest && e.target.closest("[data-posture]"); if(!b) return;
+    setPosture(b.getAttribute("data-posture")==="assis");
+  });
+  renderPostureHosts();
+  document.addEventListener("click",function(e){
+    var b=e.target.closest && e.target.closest("[data-tab]"); if(!b) return;
+    var g=$("#prayerGuide"); if(g && g.classList.contains("show")) closeGuide();
+    var p=b.getAttribute("data-tab"), cible=b.getAttribute("data-scroll");
+    if(window.dcAppGo) window.dcAppGo(p);
+    else { var t=document.querySelector('.tab[data-p="'+p+'"]'); if(t) t.click(); }
+    window.scrollTo({top:0});
+    if(cible) setTimeout(function(){ var el=document.getElementById(cible); if(el) el.scrollIntoView({behavior:"smooth",block:"center"}); },80);
+  });
+
   // ----- Déroulé complet par prière -----
   const PRAYERS_FULL=[
     {key:"fajr",name:"Fajr",ar:"الفجر",moment:"Aube",rak:2,aloud:true},
@@ -3296,10 +3422,13 @@
     return steps.map(s=>{
       if(s.header) return `<div class="rak-head">${s.header}</div>`;
       c++; const p=s.pose;
+      const v=SIT_MODE?sitAdapt(s):s;
+      const poseH=SIT_MODE?(SIT_IMG_OF[p]?optImgHTML(SIT_IMG_OF[p],sitLbl(p),"step"):"")
+        :`<div class="pose"><img class="pose-img" src="/poses/${p}.png" alt="${POSE_LABEL[p]||''}" loading="lazy"><span class="pose-lbl">${POSE_LABEL[p]||""}</span></div>`;
       return `<div class="step"><div class="no">${c}</div>
-        <div class="pose"><img class="pose-img" src="/poses/${p}.png" alt="${POSE_LABEL[p]||''}" loading="lazy"><span class="pose-lbl">${POSE_LABEL[p]||""}</span></div>
+        ${poseH}
         <div class="body">
-        <div class="name">${s.n}</div><div class="desc">${s.d}</div>
+        <div class="name">${v.n}</div>${SIT_MODE?sitTipHTML(p):""}<div class="desc">${v.d}</div>
         ${s.ar?`<div class="ar">${s.ar}</div>`:""}
         ${s.ph?`<div class="ph">${s.ph}</div>`:""}
         ${s.html?s.html:""}
@@ -3486,16 +3615,19 @@
   function renderGuide(){
     var it = guideSteps[guideIdx]; if(!it) return;
     var s = it.s, pose = s.pose, last = guideSteps.length - 1;
+    var v = SIT_MODE ? sitAdapt(s) : s;
     $("#prayerGuide").innerHTML =
       '<div class="pg-top"><span class="pg-ctx">' + it.h + '</span>'
       + '<span class="pg-prog">' + (guideIdx + 1) + ' / ' + guideSteps.length + '</span>'
       + '<button class="pg-x" id="pgClose" aria-label="Fermer">✕</button></div>'
       + '<div class="pg-body">'
-      + (pose ? '<img class="pg-pose" src="/poses/' + pose + '.png" alt="' + (POSE_LABEL[pose] || '') + '">' : '')
-      + '<div class="pg-name">' + s.n + '</div>'
+      + (SIT_MODE ? (SIT_IMG_OF[pose] ? optImgHTML(SIT_IMG_OF[pose], sitLbl(pose), "guide") : '')
+         : (pose ? '<img class="pg-pose" src="/poses/' + pose + '.png" alt="' + (POSE_LABEL[pose] || '') + '">' : ''))
+      + '<div class="pg-name">' + v.n + '</div>'
+      + (SIT_MODE ? sitTipHTML(pose) : '')
       + (s.ar ? '<div class="pg-ar">' + s.ar + '</div>' : '')
       + (s.ph ? '<div class="pg-ph">' + s.ph + '</div>' : '')
-      + '<div class="pg-desc">' + pgSurTxt(s, s.d) + '</div>'
+      + '<div class="pg-desc">' + pgSurTxt(s, v.d) + '</div>'
       + (s.x ? '<div class="pg-xnote">' + pgSurTxt(s, s.x) + '</div>' : '')
       + '</div>'
       + '<div class="pg-nav">'
@@ -4708,6 +4840,7 @@
   const sourceAffichee=l=>libelleSource(l)+(hauteLatitude(l)?" · estimation (latitude élevée)":"");
 
   async function loadTimes(){
+    { const jn=document.querySelector("#jumuaNote"); if(jn) jn.remove(); }   // note Joumou'a : jamais périmée (lieu changé, hors ligne…)
     const grid=$("#timesGrid");
     /* Aucun lieu enregistré : on ne devine pas à la place de l'utilisateur, on lui
        demande. C'est le premier lancement. */
@@ -4762,7 +4895,10 @@
     if(!hij) hij=hijriTexte(now);
     $("#timesDate").textContent=greg+(hij?(" · "+hij):"");
     if(horsLigne) $("#timesSrc").textContent=sourceAffichee(LIEU)+" · hors ligne";
-    grid.innerHTML=PT_ORDER.map(([k,lbl])=>`<div class="tcell" data-k="${k}"><div class="tn">${lbl}</div><div class="tt">${TIMES[k]||"--:--"}</div></div>`).join("");
+    /* Vendredi (jour DU LIEU) : seul le libellé du Dhuhr change ; TIMES, data-k et les rappels restent ceux du Dhuhr. */
+    const vendredi=now.getDay()===5;
+    grid.innerHTML=PT_ORDER.map(([k,lbl])=>`<div class="tcell" data-k="${k}"><div class="tn">${(vendredi&&k==="Dhuhr")?"Joumou'a (vendredi)":lbl}</div><div class="tt">${TIMES[k]||"--:--"}</div></div>`).join("");
+    if(vendredi) grid.insertAdjacentHTML("afterend",'<div class="jumua-note" id="jumuaNote"><b>Vendredi : Joumou\'a.</b> L\'heure dépend de ta mosquée (khoutba vers l\'heure du Dhohr). Si tu ne vas pas à la mosquée (malade, voyage, femme), tu pries le Dhohr normalement (4 rak\'ât). <button type="button" data-lesson="joumoua">La leçon ›</button></div>');
     tickNext(); clearInterval(window._ptInt); window._ptInt=setInterval(tickNext,30000);
     if(window._renderTjTiming) window._renderTjTiming();   // met à jour le créneau Tahajjud
   }
@@ -5024,7 +5160,8 @@
     }
     if(!next){ next=toDate(TIMES["Fajr"], now); next.setDate(next.getDate()+1); nextK="Fajr"; tomorrow=true; }
     const diff=next-now, hh=Math.floor(diff/3600000), mm=Math.floor((diff%3600000)/60000);
-    $("#nextPrayer").innerHTML=`<span class="nl">Prochaine${tomorrow?" (demain)":""}</span><span class="nv">${nextK} · ${hh}h${String(mm).padStart(2,"0")}</span>`;
+    const nextLbl=(nextK==="Dhuhr" && !tomorrow && now.getDay()===5) ? "Joumou'a" : nextK;
+    $("#nextPrayer").innerHTML=`<span class="nl">Prochaine${tomorrow?" (demain)":""}</span><span class="nv">${nextLbl} · ${hh}h${String(mm).padStart(2,"0")}</span>`;
     $$("#timesGrid .tcell").forEach(c=>c.classList.toggle("soon", c.dataset.k===nextK));
   }
   /* ================= ÉCRAN « LIEU DES HORAIRES » ========================

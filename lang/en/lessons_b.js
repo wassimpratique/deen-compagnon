@@ -364,5 +364,113 @@ DC_I18N.content("en", "lessons_b", {
    }
   ],
   "src": "Muslim 2664, 2628, 783 · al-Bukhârî 6412, 5534, 6464 · Abû Dâwûd 4833 · al-Hâkim · al-Bayhaqî (disputed chain)"
+ },
+ "priere-assis": {
+  "cat": "Acts of worship",
+  "title": "Praying seated: on a chair or on the floor (the prayer of the sick)",
+  "summary": "Ill, injured or elderly: ablution and prayer on a chair (or on the floor), step by step.",
+  "sections": [
+   {
+    "h": "Allah only asks you for what you can do",
+    "b": "<i>Salli qâ'iman, fa-in lam tastati' fa-qâ'idan, fa-in lam tastati' fa-'alâ janb</i> — “<b>Pray while standing and if you can't, pray while sitting and if you cannot do even that, then pray Lying on your side.</b>” This was the Prophet's ﷺ answer to 'Imrân ibn Husayn, who had piles. <i>(Bukhârî 1117)</i><br><br>Allah says: “<b>So fear Allāh as much as you are able…</b>” <i>(Quran 64:16)</i>. Praying seated when your body cannot do otherwise is not a second-rate prayer: it is exactly what Allah asks of you.<br><br>And your reward does not drop: “<b>When a slave falls ill or travels, then he will get reward similar to that he gets for good deeds practiced at home when in good health.</b>” <i>(Bukhârî 2996, from Abû Mûsâ)</i>"
+   },
+   {
+    "h": "Ablution first, even seated",
+    "b": "You can perform ablution <b>sitting on a chair</b>, in front of a basin or the sink, and <b>someone may help you</b> by pouring the water: al-Mughîra poured the water while the Prophet ﷺ performed ablution <i>(Bukhârî 182)</i>.<br>• <b>A cast or a dressing</b> you cannot remove without harming yourself: you wash everything that is uncovered, and you <b>pass your wet hand once</b> over the cast instead of washing it. This is the view of scholars such as Ibn 'Uthaymîn. The hadith often quoted on this (the man injured on the head, Abû Dâwûd 336) is graded <b>weak</b> by al-Albânî precisely in that passage.<br>• <b>An amputated limb</b>: you wash what remains of it within the area to be washed; if nothing remains, that part is waived <i>(view of Ibn 'Uthaymîn)</i>.<br>• <b>If water harms you</b> or you cannot use it: you perform <b>tayammum</b> (dry ablution). Allah mentions the sick: “<b>…if you are ill or on a journey… and do not find water, then seek clean earth…</b>” <i>(Quran 5:6; see also 4:43)</i>.<br><button class=\"sunna-line\" data-lesson=\"purification\"><span class=\"ic\">🚿</span><span class=\"tx\"><b>Lesson</b>: tayammum, how to do it</span><span class=\"fl\">›</span></button><button class=\"sunna-line\" data-lesson=\"woudou-ghusl\"><span class=\"ic\">💧</span><span class=\"tx\"><b>Wudu or ghusl</b>: which one?</span><span class=\"fl\">›</span></button>"
+   },
+   {
+    "h": "If you can stand",
+    "pl": "Qiyâm",
+    "b": "Standing is a <b>pillar</b> of the obligatory prayer. If you can stand, you start standing (takbîr, Al-Fâtiha, surah) and you sit <b>only for what you cannot do</b>, for example the roukoû' and the soujoûd. What you can do, you do; what you cannot do is waived <i>(Ibn Taymiyya, Majmû' al-Fatâwâ 8/437)</i>.<br>If you cannot stand at all, or it is too hard, you pray <b>the whole prayer seated</b>, on a chair or on the floor, upright, facing the Qibla <i>(Ibn Bâz, fatwa 20671)</i>.<br><button class=\"sunna-line\" data-tab=\"outils\" data-scroll=\"qiblaCard\"><span class=\"ic\">🧭</span><span class=\"tx\"><b>Turn your chair towards the Qibla</b>: the compass</span><span class=\"fl\">›</span></button>"
+   },
+   {
+    "h": "The roukoû' while seated",
+    "pl": "Roukoû'",
+    "b": "You say “Allâhou akbar” and <b>lean your upper body slightly forward</b>, <b>hands on your knees</b> <i>(Ibn Bâz)</i>. Same words as usual: <i>Soubhâna rabbiya-l-'adhîm</i> ×3. Then you straighten up: <i>Sami'a-llâhou liman hamidah — Rabbanâ wa laka-l-hamd</i>."
+   },
+   {
+    "h": "The soujoûd: lower than the roukoû'",
+    "pl": "Soujoûd",
+    "b": "If you can prostrate <b>normally on the floor</b>, you must do so, then sit back down. Otherwise, you stay seated and lean <b>lower than for the roukoû'</b>, hands on your knees (on the floor if you can put them there) <i>(Ibn Bâz)</i>. Same words: <i>Soubhâna rabbiya-l-a'lâ</i> ×3.<br>Do not raise a cushion or an object to your forehead to prostrate on it. The Prophet ﷺ visited a sick man who was praying on a cushion: he took it and threw it away; the man took a stick, he threw it away too, and he said: <span class=\"tr-fr\" lang=\"fr\">« <b>Prie sur le sol si tu le peux ; sinon, fais des signes (de la tête), et fais ta prosternation plus basse que ton inclinaison.</b> »</span> <i>(al-Bayhaqî, from Jâbir; authenticated by al-Albânî, as-Sahîha 323; Ibn Hajar: strong chain, but Abû Hâtim considers it a saying of Jâbir himself)</i>"
+   },
+   {
+    "h": "The sitting and the tashahhoud",
+    "pl": "Tashahhoud",
+    "b": "Between the 2 prostrations and for the tashahhoud, you stay <b>sitting normally on your chair</b>. In the tashahhoud, <b>right index finger raised</b>, as usual. The words do not change: <i>Rabbi-ghfir lî</i> between the prostrations, then the tashahhoud, the prayer on the Prophet ﷺ and the salâm."
+   },
+   {
+    "h": "At the mosque, in the row",
+    "b": "You can pray on your chair with the imam. Preferably stand <b>at the end of a row</b>, so the chair does not bother anyone, and line up with the others. For the details (where to place the chair), ask the imam of your mosque."
+   },
+   {
+    "h": "If you cannot even sit",
+    "b": "You pray <b>lying on your side</b> <i>(Bukhârî 1117)</i>, facing the Qibla; the <b>right side</b> is preferable according to the scholars. You perform the roukoû' and the soujoûd with <b>head movements</b>, the soujoûd lower. If even that is too hard, the scholars say to pray <b>on your back, feet towards the Qibla</b> <i>(Ibn Bâz, fatwa 20671)</i>."
+   },
+   {
+    "h": "In short: everything else stays the same",
+    "b": "Only the <b>positions</b> change. The <b>words</b>, the <b>number of rak'ât</b>, the order of the steps, the Qibla and the <b>salâm</b> stay exactly the same.<br>👉 In the <b>🕌 Prayer</b> tab, choose <b>“🪑 Seated (chair)”</b> at the top of the step-by-step: each step is explained for the chair, with the pictures.<br><button class=\"sunna-line\" data-tab=\"salat\" data-posture=\"assis\"><span class=\"ic\">🕌</span><span class=\"tx\"><b>Open the step-by-step</b> in seated mode</span><span class=\"fl\">›</span></button>"
+   }
+  ],
+  "src": "Sources: Quran 64:16, 5:6 and 4:43 · Sahîh al-Bukhârî 1117, 2996 and 182 (texts checked on sunnah.com on 11/12/2026) · Hadith of Jâbir about the cushion: al-Bayhaqî; al-Albânî, as-Silsila as-Sahîha 323; Ibn Hajar, Bulûgh al-Marâm 329 · Abû Dâwûd 336 (passage on wiping graded weak by al-Albânî) · Ibn Bâz, Fatâwâ 12/245-246 and fatwa 20671 · Ibn Taymiyya, Majmû' al-Fatâwâ 8/437 · Ibn 'Uthaymîn (cast, amputated limb). For a particular case, ask the imam."
+ },
+ "woudou-ghusl": {
+  "cat": "Acts of worship",
+  "title": "Wudu or ghusl: which one?",
+  "summary": "The minor and the major ablution: when, why, and how long they stay valid.",
+  "sections": [
+   {
+    "h": "In a nutshell",
+    "b": "<b>Wudu</b> (minor ablution): face, arms, head and feet. You need it to pray; it stays valid as long as nothing breaks it.<br><b>Ghusl</b> (major ablution): washing <b>the whole body</b>. It is obligatory only in specific cases; afterwards, you can pray."
+   },
+   {
+    "h": "Wudu: when?",
+    "b": "Before the prayer, if you are no longer in a state of ablution. “<b>The prayer of a person who does Hadath (passes urine, stool or wind) is not accepted till he performs the ablution.</b>” <i>(Bukhârî 135)</i><br><b>What breaks it</b>: urinating, passing stool, passing wind <i>(Bukhârî 135)</i>, deep sleep <i>(Tirmidhî 96)</i>. The other cases are detailed by the scholars: ask the imam.<br><b>How long it lasts</b>: as long as nothing has broken it, it stays valid, even for several prayers. On the day of the conquest of Mecca, the Prophet ﷺ prayed several prayers with a single wudu <i>(Muslim 277)</i>."
+   },
+   {
+    "h": "Ghusl: when?",
+    "b": "It is <b>obligatory</b>:<br>• after intimate relations or ejaculation (state of <b>janâba</b>): “<b>…if you are in a state of janābah,[245] then purify yourselves…</b>” <i>(Quran 5:6)</i>;<br>• at the end of <b>menstruation</b> <i>(Quran 2:222)</i> and, according to the scholars, of post-natal bleeding.<br>It is <b>strongly recommended on Friday</b> — some scholars even say it is obligatory: “<b>The taking of a bath on Friday is compulsory for every male (Muslim) who has attained the age of puberty.</b>” <i>(Bukhârî 879)</i>"
+   },
+   {
+    "h": "After a ghusl, do you need to redo wudu?",
+    "b": "No, if nothing has broken it in the meantime. 'Âïcha saw the Prophet ﷺ take a bath, then pray two rak'ahs and the dawn prayer, and she did not think he renewed his ablution <i>(Abû Dâwûd 250, authenticated by al-Albânî)</i>. A complete ghusl includes the ablution anyway (see the lesson “Ghusl & Tayammum”)."
+   },
+   {
+    "h": "No water, or ill?",
+    "b": "If you have no water, or if water harms you, <b>tayammum</b> (dry ablution) replaces wudu <b>and</b> ghusl <i>(Quran 5:6)</i>. Ill, injured or in a cast: the lesson “Praying seated” also explains ablution on a chair."
+   },
+   {
+    "h": "The lessons to practise",
+    "b": "<button class=\"sunna-line\" data-tab=\"wudu\"><span class=\"ic\">💧</span><span class=\"tx\"><b>Performing ablution</b>, step by step</span><span class=\"fl\">›</span></button><button class=\"sunna-line\" data-lesson=\"purification\"><span class=\"ic\">🚿</span><span class=\"tx\"><b>Ghusl & Tayammum</b>: how to do it</span><span class=\"fl\">›</span></button><button class=\"sunna-line\" data-lesson=\"priere-assis\"><span class=\"ic\">🪑</span><span class=\"tx\"><b>Ill?</b> Ablution and prayer while seated</span><span class=\"fl\">›</span></button>"
+   }
+  ],
+  "src": "Sources: Quran 5:6 and 2:222 · Sahîh al-Bukhârî 135 and 879 · Sahîh Muslim 277 · Jâmi' at-Tirmidhî 96 (hasan) · Abû Dâwûd 250 (authenticated by al-Albânî) — texts checked on sunnah.com on 11/12/2026."
+ },
+ "joumoua": {
+  "cat": "Acts of worship",
+  "title": "The Friday prayer (Jumu'ah)",
+  "summary": "Who must attend, how it goes, and the sunnahs of Friday.",
+  "sections": [
+   {
+    "h": "An obligation for men",
+    "b": "<i>Yâa ayyouhal lazîna âmanoû izâ noûdiya lis-Salâti miny yawmil Joumou'ati fas'aw ilâ zikril lâhi wa zaroul bay'; zâlikoum khayroul lakoum in kountoum ta'lamoûn</i> — “<b>O you who have believed, when [the adhān] is called for the prayer on the day of Jumuʿah [Friday], then proceed to the remembrance of Allāh and leave trade. That is better for you, if you only knew.</b>” <i>(Quran 62:9)</i><br><br>The Prophet ﷺ said: “<b>The Friday prayer in congregation is a necessary duty for every Muslim, with four exceptions; a slave, a woman, a boy, and a sick person.</b>” <i>(Abû Dâwûd 1067, authenticated by al-Albânî)</i>"
+   },
+   {
+    "h": "How it goes",
+    "b": "It takes place <b>at Dhuhr time</b>: the Prophet ﷺ used to offer the Jumu'ah prayer immediately after midday <i>(Bukhârî 904)</i>. The imam first gives the <b>khutbah</b> (the sermon), then we pray <b>2 rak'ât</b> behind him: “<b>Jumu'ah prayer is two rak'ahs…</b>” <i>('Umar, an-Nasâ'î 1420)</i>. These 2 rak'ât <b>replace Dhuhr</b> on that day.<br>The exact time <b>depends on your mosque</b>: check its timetable."
+   },
+   {
+    "h": "You can't attend?",
+    "b": "The <b>sick</b>, <b>women</b> and <b>travellers</b> are not obliged to attend. They pray <b>Dhuhr as usual (4 rak'ât)</b>, at its time <i>(IslamQA 79667: consensus reported by Ibn al-Mundhir for women; the Prophet ﷺ prayed Dhuhr at 'Arafah, on a Friday, while travelling)</i>."
+   },
+   {
+    "h": "The sunnahs of Friday",
+    "b": "• <b>Ghusl</b>: “<b>The taking of a bath on Friday is compulsory for every male (Muslim) who has attained the age of puberty.</b>” <i>(Bukhârî 879)</i><br>• <b>Coming early</b>: the earlier you come, the greater the reward; when the imam comes out for the khutbah, the angels come to listen to it <i>(Bukhârî 881)</i>.<br>• <b>Reading surah Al-Kahf</b> (18): <span class=\"tr-fr\" lang=\"fr\">« <b>Celui qui lit la sourate Al-Kahf le jour du vendredi, une lumière l'éclaire d'un vendredi à l'autre.</b> »</span> <i>(al-Hâkim and al-Bayhaqî, from Abû Sa'îd; authenticated by al-Albânî, Sahîh al-Jâmi' 6470)</i><br>• <b>Sending many prayers on the Prophet ﷺ</b>: “<b>…invoke more blessings on me that day, for your blessings will be submitted to me…</b>” <i>(Abû Dâwûd 1047, authenticated by al-Albânî)</i>"
+   },
+   {
+    "h": "The hour when supplication is answered",
+    "b": "“<b>There is an hour (opportune time) on Friday and if a Muslim gets it while praying and asks something from Allah, then Allah will definitely meet his demand.</b>” <i>(Bukhârî 935)</i> Another narration advises to “<b>…seek it in the last hour after the afternoon prayer.</b>” <i>(Abû Dâwûd 1048, authenticated by al-Albânî)</i>. Make the most of it for your du'â before Maghrib."
+   }
+  ],
+  "src": "Sources: Quran 62:9 · Sahîh al-Bukhârî 879, 881, 904 and 935 · Abû Dâwûd 1047, 1048 and 1067 · an-Nasâ'î 1420 (texts and gradings checked on sunnah.com on 11/12/2026) · Al-Kahf: al-Albânî, Sahîh al-Jâmi' 6470 · Dhuhr for those who don't attend Jumu'ah: IslamQA 79667."
  }
 });

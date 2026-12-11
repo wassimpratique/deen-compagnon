@@ -163,6 +163,7 @@
       if (orig) orig.click(); // le handler d'onglet du site gère le scroll (restaure la position mémorisée)
       setActive(p);
     }
+    window.dcAppGo = go;   // liens internes (data-tab) : passent par ici pour garder la barre du bas à jour
 
     setActive("home");
 

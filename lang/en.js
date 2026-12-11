@@ -557,7 +557,44 @@ DC_I18N.add("en", {
   "Pause": "Pause",
   "Reprendre": "Resume",
   "▶ Reprendre": "▶ Resume",
-  "▶ Reprendre la lecture": "▶ Resume playback"
+  "▶ Reprendre la lecture": "▶ Resume playback",
+  "Vendredi : Joumou'a.": "Friday: Jumu'ah.",
+  "L'heure dépend de ta mosquée (khoutba vers l'heure du Dhohr). Si tu ne vas pas à la mosquée (malade, voyage, femme), tu pries le Dhohr normalement (4 rak'ât).": "The time depends on your mosque (the khutbah is around Dhuhr time). If you don't go to the mosque (illness, travel, women), you pray Dhuhr as usual (4 rak'ât).",
+  "La leçon ›": "The lesson ›",
+  "Joumou'a (vendredi)": "Jumu'ah (Friday)",
+  "Position pour prier": "Prayer position",
+  "🧍 Debout (normal)": "🧍 Standing (normal)",
+  "🪑 Assis (chaise)": "🪑 Seated (chair)",
+  "<b>Mode assis</b> — « Prie debout ; si tu ne peux pas, alors assis ; et si tu ne peux pas, alors sur le côté. » <i>(Bukhârî 1117)</i> Les paroles et le nombre de rak'ât ne changent pas.": "<b>Seated mode</b> — “Pray while standing and if you can't, pray while sitting and if you cannot do even that, then pray Lying on your side.” <i>(Bukhârî 1117)</i> The words and the number of rak'ât do not change.",
+  "<span class=\"ic\">📖</span><span class=\"tx\"><b>Leçon</b> : prier assis, sur une chaise ou au sol</span><span class=\"fl\">›</span>": "<span class=\"ic\">📖</span><span class=\"tx\"><b>Lesson</b>: praying seated, on a chair or on the floor</span><span class=\"fl\">›</span>",
+  "<span class=\"ic\">💧</span><span class=\"tx\"><b>Ablutions</b> : woudou ou ghusl, lequel faire ?</span><span class=\"fl\">›</span>": "<span class=\"ic\">💧</span><span class=\"tx\"><b>Ablution</b>: wudu or ghusl, which one?</span><span class=\"fl\">›</span>",
+  "Debout si tu peux. Sinon, assis bien droit sur ta chaise, face à la Qibla.": "Standing if you can. Otherwise, sitting upright on your chair, facing the Qibla.",
+  "Assis : buste légèrement penché en avant, mains sur les genoux.": "Seated: upper body leaning slightly forward, hands on your knees.",
+  "Au sol si tu peux. Sinon, assis : penche-toi plus bas que pour le roukoû', mains sur les genoux.": "On the floor if you can. Otherwise, seated: lean lower than for the roukoû', hands on your knees.",
+  "Assis normalement sur ta chaise.": "Sitting normally on your chair.",
+  "Assis normalement sur ta chaise, index droit levé.": "Sitting normally on your chair, right index finger raised.",
+  "Assis sur ta chaise.": "Sitting on your chair.",
+  "Debout si tu peux (sinon assis), lever les mains (paumes vers la Qibla, hauteur des épaules ou des oreilles) et dire :": "Standing if you can (otherwise seated), raise your hands (palms towards the Qibla, at shoulder or ear height) and say:",
+  "Dire « Allâhou akbar » en penchant le buste <b>légèrement en avant</b>, mains sur les genoux. Puis dire ×3 :": "Say “Allâhou akbar” while leaning your upper body <b>slightly forward</b>, hands on your knees. Then say ×3:",
+  "Se redresser en levant les mains et en disant, puis (debout si tu peux, sinon assis) :": "Straighten up while raising your hands and saying, then (standing if you can, otherwise seated):",
+  "« Allâhou akbar » en te penchant <b>plus bas que pour le roukoû'</b>, mains sur les genoux (au sol si tu peux te prosterner). Dire ×3 :": "“Allâhou akbar” while leaning <b>lower than for the roukoû'</b>, hands on your knees (on the floor if you can prostrate). Say ×3:",
+  "Se redresser (« Allâhou akbar »), assis normalement sur ta chaise, et dire ×2 :": "Straighten up (“Allâhou akbar”), sitting normally on your chair, and say ×2:",
+  "Se pencher à nouveau <b>plus bas que pour le roukoû'</b> (« Allâhou akbar », même formule ×3). → Ceci complète une rak'ah.": "Lean again <b>lower than for the roukoû'</b> (“Allâhou akbar”, same words ×3). → This completes one rak'ah.",
+  "Après 2 rak'ât, assis sur ta chaise, index pointé vers la Qibla :": "After 2 rak'ât, seated on your chair, index finger pointing towards the Qibla:",
+  "Se redresser en disant « Allâhou akbar » (debout si tu peux, sinon assis), puis réciter Al-Fâtiha suivie d'une sourate — <b>par défaut Al-Ikhlâs</b> (قُلْ هُوَ اللَّهُ أَحَدٌ), récitée par le Prophète ﷺ.": "Straighten up saying “Allâhou akbar” (standing if you can, otherwise seated), then recite Al-Fâtiha followed by a surah — <b>by default Al-Ikhlâs</b> (قُلْ هُوَ اللَّهُ أَحَدٌ), recited by the Prophet ﷺ.",
+  "Se redresser en disant « Allâhou akbar » (debout si tu peux, sinon assis), puis réciter Al-Fâtiha seule (sans sourate).": "Straighten up saying “Allâhou akbar” (standing if you can, otherwise seated), then recite Al-Fâtiha alone (no surah).",
+  "Après la 2ᵉ rak'ah : assis sur ta chaise, réciter le Tashahhoud, puis se redresser (« Allâhou akbar ») pour la rak'ah suivante.": "After the 2nd rak'ah: seated on your chair, recite the Tashahhoud, then straighten up (“Allâhou akbar”) for the next rak'ah.",
+  "Toujours dans la même position (debout si tu peux, sinon assis), après la sourate et avant de t'incliner : lève les mains (paumes vers le ciel) et invoque :": "Still in the same position (standing if you can, otherwise seated), after the surah and before bowing: raise your hands (palms towards the sky) and invoke:",
+  "Debout ou assis — la sourate": "Standing or seated — the surah",
+  "Debout ou assis — Al-Fâtiha": "Standing or seated — Al-Fâtiha",
+  "<span class=\"ic\">❔</span><span class=\"tx\"><b>Woudou ou ghusl</b> : lequel faire ?</span><span class=\"fl\">›</span>": "<span class=\"ic\">❔</span><span class=\"tx\"><b>Wudu or ghusl</b>: which one?</span><span class=\"fl\">›</span>",
+  "<span class=\"ic\">🪑</span><span class=\"tx\"><b>Malade, blessé, plâtré ?</b> Les ablutions assis</span><span class=\"fl\">›</span>": "<span class=\"ic\">🪑</span><span class=\"tx\"><b>Ill, injured, in a cast?</b> Ablution while seated</span><span class=\"fl\">›</span>",
+  "Les ablutions": "Ablution",
+  "<span class=\"ic\">💧</span><span class=\"tx\"><span class=\"tt\">Faire ses ablutions (woudou)</span><span class=\"sm\">Étape par étape, avec les invocations.</span></span><span class=\"arrow\">›</span>": "<span class=\"ic\">💧</span><span class=\"tx\"><span class=\"tt\">Performing ablution (wudu)</span><span class=\"sm\">Step by step, with the supplications.</span></span><span class=\"arrow\">›</span>",
+  "<span class=\"ic\">❔</span><span class=\"tx\"><span class=\"tt\">Woudou ou ghusl : lequel faire ?</span><span class=\"sm\">Quand, pourquoi, combien de temps ça reste valable.</span></span><span class=\"arrow\">›</span>": "<span class=\"ic\">❔</span><span class=\"tx\"><span class=\"tt\">Wudu or ghusl: which one?</span><span class=\"sm\">When, why, and how long it stays valid.</span></span><span class=\"arrow\">›</span>",
+  "<span class=\"ic\">🚿</span><span class=\"tx\"><span class=\"tt\">Le ghusl et le tayammum</span><span class=\"sm\">La grande ablution, et l'ablution sèche sans eau.</span></span><span class=\"arrow\">›</span>": "<span class=\"ic\">🚿</span><span class=\"tx\"><span class=\"tt\">Ghusl and tayammum</span><span class=\"sm\">The major ablution, and the dry ablution without water.</span></span><span class=\"arrow\">›</span>",
+  "<span class=\"ic\">🪑</span><span class=\"tx\"><span class=\"tt\">Malade ou blessé : ablutions et prière assis</span><span class=\"sm\">Sur une chaise, avec un plâtre, ou sans pouvoir utiliser l'eau.</span></span><span class=\"arrow\">›</span>": "<span class=\"ic\">🪑</span><span class=\"tx\"><span class=\"tt\">Ill or injured: ablution and prayer seated</span><span class=\"sm\">On a chair, with a cast, or unable to use water.</span></span><span class=\"arrow\">›</span>",
+  "<span class=\"ic\">🧭</span><span class=\"tx\"><b>Trouver la Qibla</b> (boussole)</span><span class=\"fl\">›</span>": "<span class=\"ic\">🧭</span><span class=\"tx\"><b>Find the Qibla</b> (compass)</span><span class=\"fl\">›</span>"
  },
  "patterns": [
   [
@@ -807,6 +844,10 @@ DC_I18N.add("en", {
   [
    "^▶ Reprendre · verset (\\d+)$",
    "▶ Resume · verse $1"
+  ],
+  [
+   "^Joumou'a · (.+)$",
+   "Jumu'ah · $1"
   ]
  ]
 });

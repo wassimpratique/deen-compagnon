@@ -16,3 +16,8 @@ audio/**/*.txt
 # Secrets locaux (clé API sunnah.com) : jamais en ligne.
 .env
 .env.*
+
+# Images brutes (ChatGPT) avant recadrage : jamais en ligne (11/12/2026).
+poses/_brut-chaise/
+# Captures de contrôle (Playwright) : locales seulement.
+captures/
