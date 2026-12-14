@@ -20,9 +20,9 @@ DC_I18N.content("en", "tajwid", {
   "summary": "The connecting alif, the sun letters and the silent letters.",
   "sections": [
    {"h": "The connecting alif: ٱ", "b": "This alif with a small sign on top is pronounced <b>only if you start your reading with this word</b>. In the middle of a reading, you go straight to the next letter. Example: you don't say “Rabbi al-'âlamîn” but <b>“Rabbil-'âlamîn”</b>.", "ex": [{"why": "“…Rabbil-'âlamîn”: the grey ٱ is not heard."}]},
-   {"h": "The sun letters: the “l” disappears", "b": "Before these <b>14 letters</b>, the <b>l</b> of “al” is not pronounced: the next letter is doubled (it carries a shadda ّ). You say <b>“an-nâs”</b>, not “al-nâs”, <b>“ar-Rahmân”</b>, not “al-Rahmân”.", "ex": [{"why": "“birabbin-nâs”: the grey “l” disappears, the n is doubled."}]},
-   {"h": "The moon letters: the “l” is pronounced", "b": "Before these <b>14 other letters</b>, the l is pronounced normally and carries a sukun ْ: <b>“al-hamdu”</b>, <b>“al-falaq”</b>, <b>“al-qamar”</b>. Hence the names: the letter of the word “sun” (shams) makes the l disappear, the letter of the word “moon” (qamar) keeps it."},
-   {"h": "Silent letters", "b": "A letter with a <b>small circle</b> ۟ is never pronounced. It is often the alif written after the “oo” of the plural: <b>“âmanoo”</b>, with no “a” sound at the end. You will also see grey in the lesson on the noon: a letter that merges into the next one.", "ex": [{"why": "“Illal-ladhîna âmanoo wa 'amiloo…”: the grey alifs are not heard."}]}
+   {"h": "The sun letters: the “l” disappears", "b": "Before these <b>14 letters</b>, the <b>l</b> of “al” is not pronounced: the next letter is doubled (it carries a shadda <span class=\"tj-mk\">◌ّ</span>). You say <b>“an-nâs”</b>, not “al-nâs”, <b>“ar-Rahmân”</b>, not “al-Rahmân”.", "ex": [{"why": "“birabbin-nâs”: the grey “l” disappears, the n is doubled."}]},
+   {"h": "The moon letters: the “l” is pronounced", "b": "Before these <b>14 other letters</b>, the l is pronounced normally and carries a sukun <span class=\"tj-mk\">◌ْ</span>: <b>“al-hamdu”</b>, <b>“al-falaq”</b>, <b>“al-qamar”</b>. Hence the names: the letter of the word “sun” (shams) makes the l disappear, the letter of the word “moon” (qamar) keeps it."},
+   {"h": "Silent letters", "b": "A letter with a <b>small circle</b> <span class=\"tj-mk\">◌۟</span> is never pronounced. It is often the alif written after the “oo” of the plural: <b>“âmanoo”</b>, with no “a” sound at the end. You will also see grey in the lesson on the noon: a letter that merges into the next one.", "ex": [{"why": "“Illal-ladhîna âmanoo wa 'amiloo…”: the grey alifs are not heard."}]}
   ]
  },
  "tj-madd": {
@@ -30,7 +30,7 @@ DC_I18N.content("en", "tajwid", {
   "title": "Lengthening (madd): amber, orange, red",
   "summary": "When to hold a sound for 2, 4, 5 or 6 counts.",
   "sections": [
-   {"h": "The 3 lengthening letters", "b": "A sound is lengthened with <b>alif</b> after “a”, <b>wâw</b> after “u”, <b>yâ'</b> after “i”. The <b>small alif</b> ٰ written above a letter counts too. The sign <b>ٓ</b> (madda) above announces a lengthening <b>longer than 2 counts</b>."},
+   {"h": "The 3 lengthening letters", "b": "A sound is lengthened with <b>alif</b> after “a”, <b>wâw</b> after “u”, <b>yâ'</b> after “i”. The <b>small alif</b> <span class=\"tj-mk\">◌ٰ</span> written above a letter counts too. The sign <b><span class=\"tj-mk\">◌ٓ</span></b> (madda) above announces a lengthening <b>longer than 2 counts</b>."},
    {"h": "Amber: natural lengthening, 2 counts", "b": "This is the most common one: 2 counts, no more, no less. <b>“Mâliki”</b>: you hold the “â” for 2 counts.", "ex": [{"why": "“Mâliki yawmid-dîn”: the amber small alif = 2 counts."}]},
    {"h": "Orange: when you stop at the end of a verse", "b": "If you stop on a word whose second-to-last letter is a lengthening letter (“-în”, “-oon”, “-âb”), you may hold <b>2, 4 or 6 counts</b>. Choose one length and <b>keep it throughout your reading</b>. The same goes for “aw” or “ay” when you stop on it: <b>“khawf”</b>, <b>“al-bayt”</b>.", "ex": [{"why": "“…Rabbil-'âlamîn”: the final “î” lengthens when you stop."}]},
    {"h": "Light red: hamza at the start of the next word, 4 or 5 counts", "b": "The word ends with a lengthening letter and the next word starts with a hamza (ء, أ, إ). You lengthen by <b>4 or 5 counts</b>.", "ex": [{"why": "“Innâ a'taynâ…”: the “â” of innâ is held long before the hamza of a'taynâ."}]},
@@ -44,7 +44,7 @@ DC_I18N.content("en", "tajwid", {
   "summary": "Doubled noon and meem are pronounced through the nose, 2 counts.",
   "sections": [
    {"h": "What is it?", "b": "Ghunna is a sound that comes out <b>through the nose</b>, like when you say “mmm” with your mouth closed. To feel it, pinch your nose while saying “nnn”: the sound stops. It lasts <b>2 counts</b>."},
-   {"h": "Noon and meem with shadda", "b": "Every time a <b>noon</b> or a <b>meem</b> carries a shadda ّ, you make a ghunna of 2 counts: <b>“an-nnâs”</b>, <b>“thumma”</b>.", "ex": [{"why": "“birabbin-nnâs”: the doubled n vibrates in the nose."}]},
+   {"h": "Noon and meem with shadda", "b": "Every time a <b>noon</b> or a <b>meem</b> carries a shadda <span class=\"tj-mk\">◌ّ</span>, you make a ghunna of 2 counts: <b>“an-nnâs”</b>, <b>“thumma”</b>.", "ex": [{"why": "“birabbin-nnâs”: the doubled n vibrates in the nose."}]},
    {"h": "All the green works the same way", "b": "In the app, <b>green</b> always means: <b>sound through the nose, 2 counts</b>. You will find it again in the next two lessons (noon sâkin and tanween, then meem sâkin), when an “n” or an “m” is hidden or merges into the next letter."}
   ]
  },
@@ -56,7 +56,7 @@ DC_I18N.content("en", "tajwid", {
    {"h": "What we are talking about", "b": "<b>Noon sâkin</b> is a noon with a sukun (نْ). <b>Tanween</b> is the doubled vowels “an, in, un”: they also end with an “n” sound. This “n” changes according to the <b>letter that follows</b>. There are 4 cases."},
    {"h": "1. Clear (idh-hâr): before 6 throat letters", "b": "The “n” is pronounced <b>normally, without nasalising</b>. No colour: this is the “normal” case. <b>“'anhu”</b>: the n and the h are clearly separate.", "ex": [{"why": "“Mâ aghnâ 'anhu…”: the n is said clearly before the h."}]},
    {"h": "2. Merging (idghâm): before ي ر م ل و ن", "b": "The “n” <b>merges</b> into the next letter. Before <b>ي ن م و</b>, the merging is <b>with ghunna</b> (green, 2 counts through the nose): “hab lu<b>m-m</b>in” instead of “hablun min”. Before <b>ل ر</b>, the n <b>disappears completely</b> (grey): “yaku<b>l-l</b>ahu” instead of “yakun lahu”. Careful: inside a single word (like دُنْيَا, <i>dunyâ</i>), the n stays clear.", "ex": [{"why": "“hab lum mim-masad”: the n merges into the m, with the nasal sound (green)."}, {"why": "“yakul-lahu”: the grey n disappears, you go straight on to the l."}]},
-   {"h": "3. Changing (iqlâb): before ب", "b": "Before a <b>bâ'</b>, the “n” becomes an <b>“m”</b> pronounced through the nose (2 counts). The mushaf announces it with a <b>small meem</b> ۢ on top. <b>“mam bakhila”</b> instead of “man bakhila”.", "ex": [{"why": "“Wa ammâ mam bakhila…”: the n becomes m."}]},
+   {"h": "3. Changing (iqlâb): before ب", "b": "Before a <b>bâ'</b>, the “n” becomes an <b>“m”</b> pronounced through the nose (2 counts). The mushaf announces it with a <b>small meem</b> <span class=\"tj-mk\">◌ۢ</span> on top. <b>“mam bakhila”</b> instead of “man bakhila”.", "ex": [{"why": "“Wa ammâ mam bakhila…”: the n becomes m."}]},
    {"h": "4. Hidden (ikhfâ'): before the 15 other letters", "b": "The “n” is neither clear nor merged: the tongue does not quite touch the palate and the sound goes <b>through the nose for 2 counts</b>, already getting ready for the next letter. <b>“min sharri”</b>, with a barely sketched n, through the nose.", "ex": [{"why": "“Min sharri mâ khalaq”: the n is hidden, you hear the nose before the sh."}]}
   ]
  },

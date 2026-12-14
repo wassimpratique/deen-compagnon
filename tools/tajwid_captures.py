@@ -38,6 +38,7 @@ try:
         pg.goto("http://localhost:%d/index.html" % PORT, wait_until="load")
         pg.wait_for_timeout(2500)
         pg.evaluate("()=>{var x=document.querySelector('[data-adr-close]'); if(x) x.click();}")
+        pg.add_style_tag(content="#adrBar,.adr-bar,[data-adr]{display:none!important}")
         # 1. Liste des sourates : carte d'accès aux leçons
         pg.evaluate("()=>pcAllerOnglet('coran')")
         shot(pg, "01-liste-sourates")
