@@ -1,7 +1,7 @@
 ﻿/* Deen Compagnon — service worker (offline)
    © 2026 Wassim Seddiki.
    Bump CACHE à chaque déploiement de contenu pour invalider l'ancien cache. */
-const CACHE = "deen-v48";
+const CACHE = "deen-v49";
 
 /* Le strict minimum pour que l'app s'ouvre hors ligne. Le reste (sourates,
    audio, poses…) se met en cache tout seul au fur et à mesure de la navigation. */
@@ -25,6 +25,7 @@ const PRECACHE = [
   "/lang/en/adhkar.js",
   "/lang/en/quiz.js",
   "/lang/en/app.js",
+  "/lang/en/tajwid.js",
   "/manifest.json",
   "/icons/icon-192.png",
   "/icons/icon-512.png"

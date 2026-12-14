@@ -7,6 +7,22 @@
    Never translate phonetics (.ph) or Arabic. See lang/README.md. */
 DC_I18N.add("en", {
  "strings": {
+  "🎨 Que veulent dire les couleurs ?": "🎨 What do the colours mean?",
+  "Gris : ne se prononce pas (le alif de liaison au milieu de la lecture, lettre solaire, lettre qui disparaît)": "Grey: not pronounced (the connecting alif in the middle of a reading, sun letter, letter that disappears)",
+  "Vert : ghunna, le son passe par le nez pendant 2 temps": "Green: ghunna, the sound goes through the nose for 2 counts",
+  "Bleu : qalqala, la lettre « rebondit »": "Blue: qalqala, the letter “bounces”",
+  "Ambre : allongement de 2 temps": "Amber: lengthening of 2 counts",
+  "Orange : allongement de 2, 4 ou 6 temps quand on s'arrête": "Orange: lengthening of 2, 4 or 6 counts when you stop",
+  "Rouge clair : allongement de 4 ou 5 temps (hamza au mot suivant)": "Light red: lengthening of 4 or 5 counts (hamza in the next word)",
+  "Rouge : allongement obligatoire de 4 ou 5 temps (hamza dans le mot)": "Red: compulsory lengthening of 4 or 5 counts (hamza in the word)",
+  "Bordeaux : allongement obligatoire de 6 temps": "Burgundy: compulsory lengthening of 6 counts",
+  "📘 Comprendre chaque couleur : les leçons de tajwid ›": "📘 Understand each colour: the tajwid lessons ›",
+  "Bien lire le Coran : le tajwid": "Reading the Qur'an well: tajwid",
+  "Les règles en 9 leçons, avec des exemples à écouter. Active « 🎨 Tajwid » dans une sourate pour voir les couleurs.": "The rules in 9 lessons, with examples to listen to. Turn on “🎨 Tajwid” in a surah to see the colours.",
+  "Sourate {s}, verset {a}": "Surah {s}, verse {a}",
+  "Exemple indisponible (vérifie ta connexion).": "Example unavailable (check your connection).",
+  "Couleurs du tajwid : annotations": "Tajwid colours: annotations",
+  "d'après les mushafs de tajwid Dar al-Maarifah, adaptées au texte de l'appli.": "based on the Dar al-Maarifah tajwid mushafs, adapted to the app's text.",
   "traduction à venir": "FR · translation coming soon",
   "🛠️ Traduction en cours.": "🛠️ Translation in progress.",
   "Cette version est en pleine traduction : certains textes religieux (hadiths, invocations) sont encore affichés en français. Nous n'utilisons que des traductions reconnues et autorisées, et nous les ajoutons au fur et à mesure. Merci de ta patience.": "The English version is still being translated: some religious texts (hadiths, supplications) are still shown in French. We only use recognised, licensed translations, and we are adding them as they become available. Thank you for your patience.",
