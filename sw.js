@@ -1,7 +1,7 @@
 ﻿/* Deen Compagnon — service worker (offline)
    © 2026 Wassim Seddiki.
    Bump CACHE à chaque déploiement de contenu pour invalider l'ancien cache. */
-const CACHE = "deen-v48";
+const CACHE = "deen-v50";
 
 /* Le strict minimum pour que l'app s'ouvre hors ligne. Le reste (sourates,
    audio, poses…) se met en cache tout seul au fur et à mesure de la navigation. */
@@ -58,6 +58,10 @@ self.addEventListener("fetch", (e) => {
 
   /* L'audio est demandé en Range par <audio> : les 206 ne sont pas cachables. */
   if (req.headers.has("range")) return;
+
+  /* Horaires de mosquée : jamais depuis le cache, ce seraient ceux d'un autre jour.
+     L'app garde elle-même les horaires du jour et sait dire quand il n'y a pas de connexion. */
+  if (url.pathname === "/api/times") return;
 
   /* Le HTML et les API doivent rester frais : réseau d'abord, cache en secours. */
   const isDoc = req.mode === "navigate" || url.pathname === "/" || url.pathname.endsWith(".html");

@@ -319,7 +319,7 @@ DC_I18N.add("en", {
   "Marseille, Bruxelles, Montréal…": "Marseille, Brussels, Montreal…",
   "Rechercher une ville": "Search for a city",
   "Suivre une mosquée": "Follow a mosque",
-  "Les horaires de la <b>prière en groupe</b> à la mosquée, tels qu'elle les publie sur Mawaqit : ce n'est pas le début du temps de prière. La mosquée fixe Dhuhr à une heure ronde, ajoute quelques minutes de marge au Maghrib et suit son propre calendrier pour le Fajr et l'Isha. Choisis ce mode si tu pries sur place ; garde le calcul si tu pries chez toi ou au travail.": "The times of the <b>congregational prayer</b> at the mosque, as it publishes them on Mawaqit: this is not the start of the prayer time. The mosque sets Dhuhr at a round hour, adds a few minutes' margin to Maghrib and follows its own calendar for Fajr and Isha. Choose this mode if you pray there; keep the calculation if you pray at home or at work.",
+  "Les horaires de la <b>prière en groupe</b> à la mosquée, tels qu'elle les publie : ce n'est pas le début du temps de prière. La mosquée fixe Dhuhr à une heure ronde, ajoute quelques minutes de marge au Maghrib et suit son propre calendrier pour le Fajr et l'Isha. Choisis ce mode si tu pries sur place ; garde le calcul si tu pries chez toi ou au travail.": "The times of the <b>congregational prayer</b> at the mosque, as it publishes them: this is not the start of the prayer time. The mosque sets Dhuhr at a round hour, adds a few minutes' margin to Maghrib and follows its own calendar for Fajr and Isha. Choose this mode if you pray there; keep the calculation if you pray at home or at work.",
   "Suivre cette mosquée": "Follow this mosque",
   "réglage avancé": "advanced setting",
   "Méthode de calcul": "Calculation method",
@@ -495,7 +495,16 @@ DC_I18N.add("en", {
   "Localisation refusée. Choisis ta ville juste en dessous — tu peux revenir ici quand tu veux.": "Location refused. Choose your city just below — you can come back here any time.",
   "Position introuvable. Choisis ta ville juste en dessous.": "Position not found. Choose your city just below.",
   "Recherche impossible — vérifie ta connexion.": "Search failed — check your connection.",
-  "Horaires publiés par la mosquée (Mawaqit)": "Times published by the mosque (Mawaqit)",
+  "Horaires publiés par la mosquée": "Times published by the mosque",
+  "Horaires publiés par la mosquée · hors ligne": "Times published by the mosque · offline",
+  "Horaires publiés par la mosquée · reçus plus tôt aujourd'hui": "Times published by the mosque · received earlier today",
+  "Horaires de la mosquée indisponibles · heures calculées en attendant": "Mosque times unavailable · calculated times in the meantime",
+  "📍 Heures calculées": "📍 Calculated times",
+  "<b>Horaires de la mosquée momentanément indisponibles.</b> En attendant, voici des heures calculées pour Boulogne-Billancourt. L'heure à la mosquée peut différer.": "<b>Mosque times are temporarily unavailable.</b> In the meantime, here are calculated times for Boulogne-Billancourt. The time at the mosque may differ.",
+  "<b>Pas de connexion : horaires de la mosquée non reçus.</b> En attendant, voici des heures calculées pour Boulogne-Billancourt. L'heure à la mosquée peut différer.": "<b>No connection: mosque times not received.</b> In the meantime, here are calculated times for Boulogne-Billancourt. The time at the mosque may differ.",
+  "Horaires momentanément indisponibles : le service ne répond pas.<br>Réessaie dans un instant.": "Prayer times temporarily unavailable: the service is not responding.<br>Try again in a moment.",
+  "Si la mosquée ne fournit pas ses horaires, tu vois à la place des <b>heures calculées</b> pour Boulogne-Billancourt, clairement indiquées.": "If the mosque does not provide its times, you will see <b>calculated times</b> for Boulogne-Billancourt instead, clearly marked.",
+  "Heure calculée pour {p} : {h}. À la mosquée, l'heure peut différer.": "Calculated time for {p}: {h}. The time at the mosque may differ.",
   "🕌 Lieu non défini": "🕌 Location not set",
   "Horaires indisponibles hors ligne pour aujourd'hui.<br>Reconnecte-toi un instant pour les mettre à jour.": "Prayer times unavailable offline for today.<br>Reconnect for a moment to update them.",
   "Chargement des horaires…": "Loading prayer times…",
@@ -800,6 +809,10 @@ DC_I18N.add("en", {
   [
    "^(\\S+) — terminée$",
    "$1 — completed"
+  ],
+  [
+   "^Calcul (.+) · Boulogne-Billancourt$",
+   "Calculation: $1 · Boulogne-Billancourt"
   ],
   [
    "^Calcul (.+) · d'après ta position$",

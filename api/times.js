@@ -1,84 +1,82 @@
-// Fonction serveur Vercel — récupère les horaires officiels d'une mosquée depuis
-// Mawaqit, côté serveur (Mawaqit ne renvoie pas d'en-tête CORS, d'où ce proxy).
+// Fonction serveur Vercel — horaires d'une mosquée, lus dans le calendrier annuel
+// que la mosquée nous transmet (api/_calendriers/<mosquée>.json).
 // © 2026 Wassim Seddiki.
 //
-// Usage : /api/times?mosque=<slug-mawaqit>
-// Sans paramètre, on retombe sur L'Olivier (Boulogne-Billancourt) : c'était le
-// comportement unique jusqu'au 04/08/2026, et les APK déjà installés en test
-// interne appellent encore /api/times tout court. Ne pas retirer ce défaut.
+// Usage : /api/times?mosque=<identifiant>
+// Sans paramètre, on retombe sur L'Olivier (Boulogne-Billancourt) : les toutes
+// premières applis installées appellent /api/times tout court. Ne pas retirer ce défaut.
 //
-// Les horaires CALCULÉS (position de l'utilisateur, ville choisie) ne passent pas
-// par ici : le front interroge Aladhan en direct, qui autorise le CORS.
+// 16/12/2026 : on ne lit plus les pages de Mawaqit. Leurs conditions demandent un accord
+// écrit, et le bloc que nous lisions (confData) en a disparu. Tant que le calendrier de la
+// mosquée est vide, on répond 503 : JAMAIS d'heures calculées ici, car l'appli 2.23.0 déjà
+// installée les afficherait sous « Horaires publiés par la mosquée (Mawaqit) ».
+// C'est l'appli qui bascule sur un calcul, en le disant.
 
+const CALENDRIERS = new Map([
+  ["lolivier-boulogne", require("./_calendriers/lolivier-boulogne.json")]
+]);
 const MOSQUE_DEFAUT = "lolivier-boulogne";
-
-// Un slug Mawaqit est un identifiant d'URL : lettres, chiffres, tirets.
-// On le valide avant de le concaténer, sinon on offre un proxy vers n'importe
-// quelle URL à qui appelle notre endpoint.
 const SLUG_VALIDE = /^[a-z0-9][a-z0-9-]{0,80}$/i;
+const HEURE = /^([01]\d|2[0-3]):[0-5]\d$/;
 
-function extractConfData(html) {
-  const key = "confData = ";
-  let i = html.indexOf(key);
-  if (i < 0) throw new Error("confData introuvable");
-  i += key.length;
-  while (i < html.length && html[i] !== "{") i++;
-  const start = i;
-  let depth = 0, inStr = false, esc = false;
-  for (; i < html.length; i++) {
-    const ch = html[i];
-    if (inStr) {
-      if (esc) esc = false;
-      else if (ch === "\\") esc = true;
-      else if (ch === '"') inStr = false;
-    } else {
-      if (ch === '"') inStr = true;
-      else if (ch === "{") depth++;
-      else if (ch === "}") {
-        depth--;
-        if (depth === 0) return JSON.parse(html.slice(start, i + 1));
-      }
-    }
-  }
-  throw new Error("confData non terminé");
+/* Jour et heure à Paris : les serveurs Vercel tournent en UTC. */
+function aParis(d) {
+  const o = {};
+  new Intl.DateTimeFormat("en-GB", {
+    timeZone: "Europe/Paris", hourCycle: "h23", year: "numeric", month: "2-digit",
+    day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit"
+  }).formatToParts(d).forEach(p => { o[p.type] = p.value; });
+  return o;
 }
 
-module.exports = async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  try {
-    const slug = String((req.query && req.query.mosque) || MOSQUE_DEFAUT).trim();
-    if (!SLUG_VALIDE.test(slug)) {
-      res.status(400).json({ error: "Identifiant de mosquée invalide" });
-      return;
-    }
-    // 28/11 (audit) : délai max 5 s ; une mosquée inconnue = 404 MIS EN CACHE (sinon chaque slug inventé
-    // relance un fetch vers Mawaqit : coût Vercel + risque de blocage de notre IP par Mawaqit)
-    const r = await fetch("https://mawaqit.net/en/" + slug, {
-      headers: { "User-Agent": "Mozilla/5.0 (compatible; DeenCompagnon/1.0)" },
-      signal: AbortSignal.timeout(5000)
-    });
-    if (r.status === 404) {
-      res.setHeader("Cache-Control", "s-maxage=21600, stale-while-revalidate=86400");
-      res.status(404).json({ error: "Mosquée introuvable" });
-      return;
-    }
-    if (!r.ok) throw new Error("Mawaqit HTTP " + r.status);
-    const html = await r.text();
-    const c = extractConfData(html);
-    // cache CDN: 1h frais, sert l'ancien jusqu'à 24h pendant le rafraîchissement
-    res.setHeader("Cache-Control", "s-maxage=3600, stale-while-revalidate=86400");
-    res.status(200).json({
-      name: c.name,
-      times: c.times,     // [Fajr, Dhuhr, Asr, Maghrib, Isha]
-      shuruq: c.shuruq,   // lever du soleil
-      jumua: c.jumua,
+/* Une ligne est valable si les 6 heures sont bien écrites et dans l'ordre de la journée
+   (seule l'Isha peut tomber après minuit, l'été). */
+function ligneValide(l) {
+  if (!Array.isArray(l) || l.length !== 6 || !l.every(h => typeof h === "string" && HEURE.test(h))) return false;
+  for (let i = 1; i < 5; i++) if (l[i] <= l[i - 1]) return false;
+  return l[5] > l[4] || l[5] < "03:00";
+}
+
+function reponseDuJour(slug, cal, maintenant) {
+  const p = aParis(maintenant);
+  const l = cal && cal.jours && cal.jours[p.year + "-" + p.month + "-" + p.day];
+  if (!ligneValide(l)) return null;
+  const avantMinuit = 86400 - (+p.hour * 3600 + +p.minute * 60 + +p.second);
+  return {
+    cache: Math.max(1, Math.min(3600, avantMinuit)),   // jamais les horaires de la veille
+    corps: {
+      name: cal.nom,
+      times: [l[0], l[2], l[3], l[4], l[5]],           // [Fajr, Dhuhr, Asr, Maghrib, Isha]
+      shuruq: l[1],                                    // lever du soleil
+      jumua: cal.joumoua || null,
       slug: slug,
-      source: "Mawaqit — " + (c.name || slug)
-    });
-  } catch (e) {
-    // erreur détaillée dans les logs seulement ; erreurs mises en cache 5 min (anti-rafale)
-    console.error("times :", e && e.message);
-    res.setHeader("Cache-Control", "s-maxage=300");
-    res.status(502).json({ error: "Horaires indisponibles pour le moment" });
+      source: cal.source,
+      date: p.day + "-" + p.month + "-" + p.year       // jour auquel ces heures s'appliquent
+    }
+  };
+}
+
+module.exports = function handler(req, res) {
+  res.setHeader("Access-Control-Allow-Origin", "*");
+  const slug = String((req.query && req.query.mosque) || MOSQUE_DEFAUT).trim();
+  if (!SLUG_VALIDE.test(slug)) {
+    res.status(400).json({ error: "Identifiant de mosquée invalide" });
+    return;
   }
+  const cal = CALENDRIERS.get(slug);
+  if (!cal) {
+    res.setHeader("Cache-Control", "s-maxage=21600");
+    res.status(404).json({ error: "Mosquée introuvable" });
+    return;
+  }
+  const r = reponseDuJour(slug, cal, new Date());
+  if (!r) {
+    res.setHeader("Cache-Control", "no-store");
+    res.status(503).json({ error: "Horaires de la mosquée momentanément indisponibles", code: "mosquee_indisponible" });
+    return;
+  }
+  res.setHeader("Cache-Control", "public, max-age=0, s-maxage=" + r.cache);
+  res.status(200).json(r.corps);
 };
+module.exports.reponseDuJour = reponseDuJour;
+module.exports.ligneValide = ligneValide;

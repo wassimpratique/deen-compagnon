@@ -1,0 +1,12 @@
+{
+  "_mode_emploi": [
+    "Horaires donnés PAR LA MOSQUÉE (avec son accord), jamais des heures calculées ni recopiées depuis Mawaqit.",
+    "Une ligne par jour : \"AAAA-MM-JJ\": [Fajr, Chourouk, Dhuhr, Asr, Maghrib, Isha], heures de Paris à 5 caractères.",
+    "Forme d'une ligne : \"AAAA-MM-JJ\": [\"HH:MM\", \"HH:MM\", \"HH:MM\", \"HH:MM\", \"HH:MM\", \"HH:MM\"]",
+    "Après remplissage : node tools/verifier_calendrier.js lolivier-boulogne, puis vercel --prod. Les applis suivent sans mise à jour.",
+    "Un jour absent ou mal rempli n'est jamais servi : l'appli affiche alors des heures calculées, en le disant."
+  ],
+  "nom": "L'Olivier",
+  "source": "Calendrier transmis par la mosquée L'Olivier",
+  "jours": {}
+}
