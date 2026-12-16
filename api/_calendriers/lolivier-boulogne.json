@@ -1,12 +1,22 @@
 {
   "_mode_emploi": [
-    "Horaires donnés PAR LA MOSQUÉE (avec son accord), jamais des heures calculées ni recopiées depuis Mawaqit.",
+    "Horaires donnés par la mosquée, ou relevés À LA MAIN par Wassim sur Mawaqit en attendant l'accord écrit demandé le 16/12/2026 (à retirer en cas de refus). Jamais des heures calculées, jamais de lecture automatique.",
     "Une ligne par jour : \"AAAA-MM-JJ\": [Fajr, Chourouk, Dhuhr, Asr, Maghrib, Isha], heures de Paris à 5 caractères.",
     "Forme d'une ligne : \"AAAA-MM-JJ\": [\"HH:MM\", \"HH:MM\", \"HH:MM\", \"HH:MM\", \"HH:MM\", \"HH:MM\"]",
     "Après remplissage : node tools/verifier_calendrier.js lolivier-boulogne, puis vercel --prod. Les applis suivent sans mise à jour.",
     "Un jour absent ou mal rempli n'est jamais servi : l'appli affiche alors des heures calculées, en le disant."
   ],
   "nom": "L'Olivier",
-  "source": "Calendrier transmis par la mosquée L'Olivier",
-  "jours": {}
+  "source": "Horaires de la mosquée L'Olivier, relevés à la main sur Mawaqit",
+  "jours": {
+    "2026-12-16": [
+      "07:04",
+      "08:39",
+      "13:00",
+      "14:50",
+      "16:59",
+      "19:00"
+    ]
+  },
+  "joumoua": "12:30 / 13:30"
 }

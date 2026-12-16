@@ -15,7 +15,9 @@ const cal = jours => ({ nom: "L'Olivier", source: "essai", jours });
 const le = s => new Date(s);
 
 (async () => {
-  // 1. calendrier livré vide : réponse d'erreur claire, jamais d'horaires
+  // 1. calendrier vidé pour l'essai : réponse d'erreur claire, jamais d'horaires
+  const _c = require("../api/_calendriers/lolivier-boulogne.json");
+  _c.jours = {};
   let r = await appel();
   assert.strictEqual(r.code, 503); assert.strictEqual(r.corps.code, "mosquee_indisponible");
   assert.ok(!("times" in r.corps)); assert.strictEqual(r.h["cache-control"], "no-store");
