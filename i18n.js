@@ -32,7 +32,7 @@
       files: ["lang/en.js", "lang/en/lessons_a.js", "lang/en/lessons_b.js", "lang/en/sens.js",
               "lang/en/rappels.js", "lang/en/rappels_jour.js", "lang/en/duas.js", "lang/en/tibb.js",
               "lang/en/repetitions.js", "lang/en/tasbih.js", "lang/en/adhkar.js", "lang/en/quiz.js",
-              "lang/en/app.js", "lang/en/tajwid.js"],
+              "lang/en/app.js", "lang/en/tajwid.js", "lang/en/citadelle.js"],
       quran: "en",          /* dossier quran/en/ : Saheeh International (QuranEnc.com) */
       locale: "en-GB"
     }

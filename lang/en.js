@@ -416,6 +416,7 @@ DC_I18N.add("en", {
   "Moment": "Time of day",
   "🌅 Matin": "🌅 Morning",
   "🌇 Soir": "🌇 Evening",
+  "Invocations du <b>matin</b> : dès l'aube (Fajr). Les avis des savants sur les horaires sont tout en bas.": "<b>Morning</b> supplications: from dawn (Fajr) onwards. The scholars' views on the timings are at the very bottom.",
   "Invocations du <b>soir</b> : à partir de l'après-midi ('Asr). Les avis des savants sur les horaires sont tout en bas.": "<b>Evening</b> supplications: from the afternoon ('Asr) onwards. The scholars' views on the timings are at the very bottom.",
   "▶ Tout écouter · 16 invocations": "▶ Play all · 16 supplications",
   "🌅🌇 Matin et soir": "🌅🌇 Morning and evening",
