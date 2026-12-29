@@ -2719,7 +2719,7 @@
     0:"Les mérites de l'invocation",
     1:"Au réveil",2:"En s'habillant",3:"En portant un nouvel habit",4:"Celui qui porte un nouvel habit",
     5:"En se déshabillant",6:"En entrant aux toilettes",7:"En sortant des toilettes",8:"Avant les ablutions",
-    9:"Après les ablutions",10:"En entrant chez soi",11:"En sortant de chez soi",12:"En allant à la mosquée",
+    9:"Après les ablutions",10:"En sortant de chez soi",11:"En entrant chez soi",12:"En allant à la mosquée",
     13:"En entrant à la mosquée",14:"En sortant de la mosquée",15:"L'appel à la prière",
     16:"Les invocations d'ouverture de la prière",17:"Au moment de l'inclinaison",18:"Au redressement de l'inclinaison",
     19:"Lors de la prosternation",20:"Entre les deux prosternations",21:"En se prosternant lors de la récitation du Coran",
@@ -2731,8 +2731,8 @@
     36:"À la rencontre d'un ennemi ou des autorités",37:"Lorsque l'on craint l'injustice d'un juge",
     38:"Contre l'ennemi",39:"Lorsqu'on craint un groupe de gens",40:"En cas de doute dans sa foi",
     41:"Pour s'acquitter de ses dettes",42:"Lorsqu'on est tourmenté pendant la prière ou la lecture du Coran",
-    43:"Lorsqu'on commet un péché",44:"Pour chasser le diable et ses tentations",
-    45:"Pour chasser un événement désagréable ou lorsqu'on est abattu",46:"À l'annonce d'une nouvelle réjouissante ou pénible",
+    43:"Lorsqu'on rencontre une difficulté",44:"Lorsqu'on commet un péché",
+    45:"Pour chasser le diable et ses tentations",46:"En cas d'événement désagréable ou lorsqu'on est dépassé",
     47:"Pour féliciter un nouveau-né",48:"Pour préserver les enfants",49:"En rendant visite à un malade",
     50:"Le mérite de la visite d'un malade",51:"Quand le malade désespère de sa vie",52:"Pour assister un mourant",
     53:"En cas de malheur",54:"En fermant les yeux du mort",55:"Lors de la prière funèbre",
@@ -3050,6 +3050,12 @@
     "123":[{ar:"",fr:"Quand une bonne nouvelle parvenait au Prophète ﷺ, ou qu'il recevait une chose qui le réjouissait, il se prosternait aussitôt devant Allah — qu'Il soit honoré et élevé — en signe de gratitude (la prosternation de remerciement, soujoûd ach-choukr).",audio:""}],
     "131":[{ar:"",fr:"ʿAbdullah Ibn ʿAmr (qu'Allah l'agrée) rapporte : « J'ai vu le Prophète ﷺ faire le Tasbîh (la glorification d'Allah) en comptant sur les doigts de sa main droite. »",audio:""}]
   };
+  /* Citadelle dans une autre langue : texte exact du livre (lang/en/citadelle.js), sous conditions
+     d'IslamHouse : jamais modifié, auteur, source et lien affichés à chaque chapitre. */
+  const CIT_TXT=I18N.get("cit_txt")||null;
+  /* Consignes françaises mêlées à la phonétique (« après Maghrib », « le matin »…) ; la phonétique ne change pas. */
+  const citPh=s=>(I18N.get("cit_consignes")||[]).reduce((t,[a,b])=>t.split(a).join(b),s||"");
+  const CIT_TXT_SRC=CIT_TXT?'<p class="cit-hint" data-noi18n style="margin-top:14px">Translation: “Hisn Al-Muslim (Fortress of the Muslim)” by Saeed bin Ali bin Wahf Al-Qahtani. Source: IslamHouse.com, <a href="https://islamhouse.com/en/books/2846907/" target="_blank" rel="noopener" style="color:var(--green);font-weight:600">see the book</a>.</p>':"";
   async function loadCitadelle(){
     if(citLoaded) return; citLoaded=true;
     const c=$("#citContent");
@@ -3086,7 +3092,7 @@
   function renderCitList(){
     const c=$("#citContent");
     c.innerHTML='<button class="cit-cat" id="citDeath"><span class="cit-cat-ic">🕊️</span><span><b>Lors d\'un décès</b><small>Invocations pour le défunt, condoléances, enterrement</small></span></button>'+
-      '<div class="cit-list">'+citChapters.map(ch=>`<button class="cit-ch" data-id="${ch.id}">${citDisp(fixTitle(ch.title))}</button>`).join("")+'</div>';
+      '<div class="cit-list">'+citChapters.map(ch=>`<button class="cit-ch" data-id="${ch.id}">${citDisp(fixTitle(ch.title))}</button>`).join("")+'</div>'+CIT_TXT_SRC;
     $("#citDeath").onclick=renderDeathList;
     $$("#citContent .cit-list .cit-ch").forEach(b=>b.onclick=()=>openChapter(b.dataset.id,b.textContent));
   }
@@ -3190,17 +3196,18 @@
           (items.length?items.map((it,i)=>{
             if(isMS && CIT27_QUAND[i] && CIT27_QUAND[i]!==mom) return "";
             const key=n+"#"+i, F=fem?CIT_FEM[key]:null, V=isMS&&CIT27_VAR[i]?CIT27_VAR[i][mom]:null;
-            const ar=F?F.ar:V?V.ar:(CIT_AR[key]||it.ar), ph=F?F.ph:V?V.ph:CIT_PH[key], fr=F?F.fr:V?V.fr:((isMS&&CIT27_FR[i])||frFor(n,i,it.fr));
+            const ar=F?F.ar:V?V.ar:(CIT_AR[key]||it.ar), ph=citPh(F?F.ph:V?V.ph:CIT_PH[key]), fr=F?F.fr:V?V.fr:((isMS&&CIT27_FR[i])||frFor(n,i,it.fr));
+            const tl=CIT_TXT&&(CIT_TXT[key+(V?mom:"")]||CIT_TXT[key]);
             const QV=!!(CIT_QV[key]&&citQHas(key)), QA=CIT_QA[key], SA=V&&mom==="s"?CIT27_SOIR_AUDIO[i]:null;
             return `<div class="ayah" data-k="${key}">
             ${isMS?`<div class="cit-tag">${tag27(i)}</div>`:""}
             ${key==="55#0"?'<div class="cit-tag">🤲 Version longue — en du\'a, après la prière</div>':""}
             ${QV?"":ar?`<div class="ar" style="font-size:1.5rem;text-align:right;margin-bottom:6px">${ar}</div>`:""}
             ${QV?"":ph?`<div class="ph">${ph}</div>`:""}
-            ${QV?`<div class="fr">${CIT_QV[key]}</div>${citQVerses(key)}`:fr?`<div class="fr${I18N.pendingClass()}">${fr}</div>`:""}
+            ${QV?`<div class="fr">${CIT_QV[key]}</div>${citQVerses(key)}`:tl?`<div class="fr" data-noi18n>${tl}</div>${F?'<span class="sx-audio" data-noi18n>The published translation uses the masculine form (“him”); the Arabic above is the feminine form.</span>':""}`:fr?`<div class="fr${I18N.pendingClass()}">${fr}</div>`:""}
             ${QA?`<button class="play" data-q="${QA}">▶ Écouter</button><span class="sx-audio">🎧 Cheikh Al-Husary, récitation d'enseignement, verset par verset (comme le Coran dans l'appli).</span>`:SA?`<button class="play" data-url="${SA.url}">▶ Écouter</button>${SA.credit}`:V&&mom==="s"?'<span class="sx-audio">🔇 Pas encore d\'audio pour la version du soir : lis le texte ci-dessus.</span>':it.audio?`<button class="play" data-url="${it.audio}">▶ Écouter</button>${F?'<span class="sx-audio">L\'audio est récité au masculin (lahou…) : lis le texte au féminin ci-dessus.</span>':""}`:""}
             ${repHtml(key)}
-          </div>`;}).join(""):'<p class="tloading2">Chapitre vide.</p>');
+          </div>`;}).join(""):'<p class="tloading2">Chapitre vide.</p>')+CIT_TXT_SRC;
         const pb=[...c.querySelectorAll(".play")];
         if(pb.length>=4) pb[0].closest(".ayah").before(seqMake(pb,"▶ Tout écouter · "+pb.length+" invocations"));
         const bk=$("#citContent .cit-back"); if(bk) bk.onclick=goBack;
