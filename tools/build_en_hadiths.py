@@ -34,6 +34,12 @@ def render(e):
 
 def main():
     m = json.load(io.open(os.path.join(ROOT, "tools", "hadeethenc_map.json"), encoding="utf-8"))
+    # source et lien affichés sous chaque extrait (i18n.js, citer)
+    src = sorted({(e["en"], e["link"]) for e in m["entries"]})
+    assert len({t for t, _ in src}) == len(src), "un extrait, deux liens"
+    with io.open(os.path.join(ROOT, "lang", "en", "hadith_sources.js"), "w", encoding="utf-8", newline="\n") as f:
+        f.write("/* GÉNÉRÉ par tools/build_en_hadiths.py : [extrait affiché, lien du hadith complet sur HadeethEnc.com] */\n")
+        f.write('DC_I18N.content("en", "he_src", ' + json.dumps(src, ensure_ascii=False, indent=1) + ");\n")
     by_file = {}
     for e in m["entries"]:
         if e["file"].startswith("tools/"):
