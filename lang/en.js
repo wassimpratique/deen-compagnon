@@ -359,7 +359,7 @@ DC_I18N.add("en", {
   "Jordanie": "Jordan",
   "Chiite — Ithna-Ashari": "Shia — Ithna-Ashari",
   "Les écoles de calcul ne s'accordent pas sur l'angle du soleil au Fajr et à l'Isha : d'une méthode à l'autre, ces deux horaires bougent de 10 à 20 minutes. En cas de doute, prends celle qui est suivie par la mosquée près de chez toi.": "Calculation schools do not agree on the sun's angle at Fajr and Isha: from one method to another, these two times shift by 10 to 20 minutes. If in doubt, choose the one followed by the mosque near you.",
-  "<b>Deen Compagnon</b> · outil personnel d'apprentissage<br> 🤲 Vérifie la prononciation auprès d'un récitateur ou d'un imam.<br> © 2026 Wassim Seddiki": "<b>Deen Compagnon</b> · personal learning tool<br> 🤲 Check the pronunciation with a reciter or an imam.<br> © 2026 Wassim Seddiki",
+  "<b>Deen Compagnon</b> · outil personnel d'apprentissage<br> 🤲 Vérifie la prononciation auprès d'un récitateur ou d'un imam.<br> 📚 Textes d'<a href=\"https://islamhouse.com\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--green);font-weight:600\">IslamHouse.com</a>, utilisés avec leur autorisation écrite.<br> © 2026 Wassim Seddiki": "<b>Deen Compagnon</b> · personal learning tool<br> 🤲 Check the pronunciation with a reciter or an imam.<br> 📚 Texts from <a href=\"https://islamhouse.com\" target=\"_blank\" rel=\"noopener\" style=\"color:var(--green);font-weight:600\">IslamHouse.com</a>, used with their written permission.<br> © 2026 Wassim Seddiki",
   "Installer l'application": "Install the app",
   "Deen Compagnon sur ton téléphone": "Deen Compagnon on your phone",
   "Gratuite et sans publicité, sur Google Play": "Free and ad-free, on Google Play",

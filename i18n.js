@@ -32,7 +32,7 @@
       files: ["lang/en.js", "lang/en/lessons_a.js", "lang/en/lessons_b.js", "lang/en/sens.js",
               "lang/en/rappels.js", "lang/en/rappels_jour.js", "lang/en/duas.js", "lang/en/tibb.js",
               "lang/en/repetitions.js", "lang/en/tasbih.js", "lang/en/adhkar.js", "lang/en/quiz.js",
-              "lang/en/app.js", "lang/en/tajwid.js", "lang/en/citadelle.js"],
+              "lang/en/app.js", "lang/en/tajwid.js", "lang/en/citadelle.js", "lang/en/hadith_sources.js"],
       quran: "en",          /* dossier quran/en/ : Saheeh International (QuranEnc.com) */
       locale: "en-GB"
     }
@@ -287,6 +287,29 @@
     });
   }
 
+  /* Extraits de hadiths de HadeethEnc : « Source : HadeethEnc.com » + lien vers le texte complet sous chaque
+     extrait affiché (condition écrite d'IslamHouse, 29/12/2026). Liste : lang/<code>/hadith_sources.js.
+     #hadiths (42 Nawawî) a déjà son crédit et ses liens. */
+  var GRAS = { B: 1, I: 1, EM: 1, STRONG: 1, U: 1, SMALL: 1 };
+  function plat(el) { return el.textContent.replace(/\s+/g, " "); }
+  function placer(el, texte, lien) {
+    var dedans = [].filter.call(el.children, function (c) { return plat(c).indexOf(texte) >= 0; });
+    if (dedans.length) { dedans.forEach(function (c) { placer(c, texte, lien); }); return; }
+    if (el.closest("script,style,template,#hadiths")) return;
+    while (GRAS[el.tagName]) el = el.parentElement;
+    var bouton = el.closest("button,summary,label,a"), hote = bouton ? bouton.parentElement : el;
+    if ([].some.call(hote.children, function (c) { return c.className === "he-src" && c.getAttribute("href") === lien; })) return;
+    var a = document.createElement("a");
+    a.className = "he-src"; a.href = lien; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Source: HadeethEnc.com";
+    hote.insertBefore(a, bouton ? bouton.nextSibling : null);
+  }
+  function citer(node) {
+    var el = node && node.nodeType === 3 ? node.parentElement : node;
+    if (!C.he_src || !el || el.nodeType !== 1 || !el.isConnected) return;
+    var t = plat(el);
+    C.he_src.forEach(function (s) { if (t.indexOf(s[0]) >= 0) placer(el, s[0], s[1]); });
+  }
+
   if (lang !== DEFAULT) {
     /* 1. Fichiers de la langue, chargés ici même (bloquant, avant le corps de la page) */
     var files = LANGS[lang].files;
@@ -300,7 +323,7 @@
       try {
         for (var i = 0; i < recs.length; i++) {
           var r = recs[i];
-          if (r.type === "childList") { for (var j = 0; j < r.addedNodes.length; j++) translateNode(r.addedNodes[j]); }
+          if (r.type === "childList") { for (var j = 0; j < r.addedNodes.length; j++) { translateNode(r.addedNodes[j]); citer(r.addedNodes[j]); } }
           else if (r.type === "characterData") translateNode(r.target);
           else if (r.type === "attributes") {
             var v = lookup(norm(r.target.getAttribute(r.attributeName)));
@@ -314,7 +337,7 @@
     /* 3. Passage complet une fois la page construite (filet de sécurité) */
     document.addEventListener("DOMContentLoaded", function () {
       busy = true;
-      try { translateNode(document.head); translateNode(document.body); } finally { mo.takeRecords(); busy = false; }
+      try { translateNode(document.head); translateNode(document.body); citer(document.body); } finally { mo.takeRecords(); busy = false; }
     });
   }
 
