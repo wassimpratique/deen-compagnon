@@ -167,8 +167,8 @@
   .tj-card b{color:var(--green);font-family:"Amiri";font-size:16px}
   .tj-card span{display:block;color:var(--muted);font-size:14px;line-height:1.5;margin-top:5px}
   .tj-timing{display:flex;flex-direction:column;gap:8px}
-  .tj-slot{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:12px 15px}
-  .tj-slot .tl{font-size:14px;color:var(--text)}
+  .tj-slot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:12px 15px}
+  .tj-slot .tl{flex:1 1 0;font-size:14px;color:var(--text)}
   .tj-slot .tv{font-family:"Amiri";font-weight:700;font-size:19px;color:var(--green);white-space:nowrap}
   .tj-slot.best{border:2px solid var(--gold);background:var(--gold-soft)}
   .tj-slot.best .tv{color:#8a6d12}
@@ -322,11 +322,12 @@
   body.hide-ph .ayah .ph,body.hide-ph .card .ph,body.hide-ph .step .ph{display:none}
 
   /* tracker */
-  .tracker-head{display:flex;align-items:center;gap:14px;background:linear-gradient(150deg,var(--ink),var(--ink-2));color:#fff;border-radius:var(--r);padding:18px 20px;margin-bottom:16px}
+  .tracker-head{display:flex;flex-wrap:wrap;align-items:center;gap:14px;background:linear-gradient(150deg,var(--ink),var(--ink-2));color:#fff;border-radius:var(--r);padding:18px 20px;margin-bottom:16px}
   .tracker-head .big{font-family:"Amiri";font-size:40px;line-height:1;color:var(--gold)}
-  .tracker-head .lbl{font-size:13px;color:#A9C4B9}
+  .tracker-head .lbl{flex:1 1 0;font-size:13px;color:#A9C4B9}
   .tracker-head .lbl b{display:block;font-family:"Inter";font-size:15px;color:#fff;font-weight:600}
-  .tracker-head .grow{flex:1}
+  .tracker-head .grow{flex:0 0 0}
+  .tracker-head .lbl:last-child{flex:0 1 auto}
   .salat{display:grid;grid-template-columns:1fr;gap:10px}
   @media(min-width:560px){.salat{grid-template-columns:1fr 1fr}}
   .pr{display:flex;align-items:center;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;cursor:pointer;transition:.15s;box-shadow:var(--shadow);text-align:left;font:inherit}
