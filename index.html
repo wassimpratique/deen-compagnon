@@ -130,9 +130,9 @@
   .badge{display:inline-block;background:var(--gold-soft);color:#8a6d12;font-weight:700;font-size:12px;padding:3px 10px;border-radius:999px;margin-left:8px}
 
   /* steps (wudu / prayer) */
-  .step{display:flex;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 18px;margin-bottom:12px}
+  .step{display:flex;flex-wrap:wrap;gap:14px;background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 18px;margin-bottom:12px}
   .step .no{flex:0 0 auto;width:32px;height:32px;border-radius:9px;background:var(--ink);color:#fff;font-family:"Amiri";font-weight:700;display:grid;place-items:center;font-size:16px}
-  .step .body{flex:1;min-width:0}
+  .step .body{flex:1 1 120px;min-width:0;overflow-wrap:anywhere}   /* 280 px ou texte à 200 % : l'image passe dessous */
   .step .pose{flex:0 0 auto;width:84px;color:var(--green);align-self:flex-start;text-align:center}
   .step .pose-img,.les-pose .pose-img{display:block;margin:0 auto;max-width:78px;max-height:78px;width:auto;height:auto;object-fit:contain}
   .step .pose svg{width:56px;height:46px;fill:currentColor;display:block;margin:0 auto}
@@ -559,7 +559,7 @@
   .tasbih-ar{font-family:"Amiri",serif;font-size:26px;line-height:1.8;color:var(--ink);direction:rtl;margin-bottom:4px}
   .tasbih-tap{width:100%;border:none;background:var(--ink);color:#fff;font:inherit;font-weight:700;font-size:18px;padding:18px;border-radius:14px;cursor:pointer;transition:.1s}
   .tasbih-tap:active{transform:scale(.98);background:var(--green)}
-  .tool-row{display:flex;gap:8px;margin-top:10px}
+  .tool-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
   .tool-btn{flex:1;border:1px solid var(--line);background:var(--paper);color:var(--text);font:inherit;font-weight:600;font-size:13px;padding:10px;border-radius:11px;cursor:pointer}
   .tool-btn:active{background:var(--green-soft)}
   .tool-note{color:var(--muted);font-size:13px;line-height:1.5;margin-top:10px}
