@@ -311,7 +311,7 @@ DC_I18N.content("en", "lessons_a", {
  },
  "p-nuh": {
   "cat": "The prophets",
-  "title": "Nûh ﷺ — Noah and the ark",
+  "title": "Nûh ﷺ — the ark",
   "summary": "Patience in the face of rejection, and the flood.",
   "sections": [
    {
@@ -336,7 +336,7 @@ DC_I18N.content("en", "lessons_a", {
   "sections": [
    {
     "h": "Against idolatry",
-    "b": "Ibrâhîm (Abraham) reasoned with his people so they would abandon their idols, and he <b>broke</b> them. He was thrown into a great fire, but Allah gave the command: “…O fire, be coolness and safety upon Abraham.” — he came out unharmed."
+    "b": "Ibrâhîm reasoned with his people so they would abandon their idols, and he <b>broke</b> them. He was thrown into a great fire, but Allah gave the command: “…O fire, be coolness and safety upon Abraham.” — he came out unharmed."
    },
    {
     "h": "The sacrifice",
@@ -351,7 +351,7 @@ DC_I18N.content("en", "lessons_a", {
  },
  "p-yusuf": {
   "cat": "The prophets",
-  "title": "Yûsuf ﷺ — Joseph",
+  "title": "Yûsuf ﷺ",
   "summary": "Patience, chastity and forgiveness.",
   "sections": [
    {
@@ -371,7 +371,7 @@ DC_I18N.content("en", "lessons_a", {
  },
  "p-musa": {
   "cat": "The prophets",
-  "title": "Mûsâ ﷺ — Moses",
+  "title": "Mûsâ ﷺ",
   "summary": "The liberator facing Pharaoh.",
   "sections": [
    {
@@ -388,5 +388,389 @@ DC_I18N.content("en", "lessons_a", {
    }
   ],
   "src": "Quran: surahs 20, 26, 28"
+ },
+ "p-hud": {
+  "cat": "The prophets",
+  "title": "Hûd ﷺ — the people of 'Âd",
+  "summary": "A powerful people, destroyed by the wind.",
+  "sections": [
+   {
+    "h": "The call",
+    "b": "Hûd was sent to his people, the <b>'Âd</b>. He said to them: “O my people, worship Allāh; you have no deity other than Him.” He invited them to ask Allah's forgiveness, so that He would send them rain and add to their strength."
+   },
+   {
+    "h": "The refusal",
+    "b": "They refused to give up their idols and called him a liar. Hûd answered: “I have relied upon Allāh, my Lord and your Lord.”"
+   },
+   {
+    "h": "The wind",
+    "b": "They saw a cloud and thought it was rain. It was a <b>violent wind</b>, which blew for seven nights and eight days. Hûd and those who believed with him were saved, by the mercy of Allah."
+   },
+   {
+    "h": "The lesson",
+    "b": "Strength does not protect the one who turns away from Allah."
+   }
+  ],
+  "src": "Quran 7:65-72; 11:50-60; 46:21-25; 69:6-7"
+ },
+ "p-salih": {
+  "cat": "The prophets",
+  "title": "Sâlih ﷺ — the she-camel of Allah",
+  "summary": "A clear sign, and a people who rejected it.",
+  "sections": [
+   {
+    "h": "The call",
+    "b": "Sâlih was sent to the <b>Thamûd</b>. He said to them: “ask forgiveness of Him and then repent to Him. Indeed, my Lord is near and responsive.”"
+   },
+   {
+    "h": "The she-camel",
+    "b": "Allah gave them a <b>she-camel</b> as a sign. She had her day to drink, and they had theirs. Sâlih warned them: “So leave her to eat within Allāh's land and do not touch her with harm”."
+   },
+   {
+    "h": "The betrayal",
+    "b": "They killed her. Nine men even swore to attack Sâlih and his family by night, but their plot failed. They were given three days, then the punishment came. Sâlih and the believers were saved."
+   },
+   {
+    "h": "The lesson",
+    "b": "Seeing a sign is not enough: one must also accept it."
+   }
+  ],
+  "src": "Quran 7:73-79; 11:61-68; 26:141-159; 27:45-53"
+ },
+ "p-lut": {
+  "cat": "The prophets",
+  "title": "Lût ﷺ — alone before his people",
+  "summary": "Staying upright when everyone around goes astray.",
+  "sections": [
+   {
+    "h": "The call",
+    "b": "The men of his people left their wives for other men. Lût reproached them for it and called them to fear Allah. They threatened to expel him. He said that he detested what they were doing."
+   },
+   {
+    "h": "The visitors",
+    "b": "<b>Angels</b> came to him as guests. Lût was afraid for them, because his people came rushing. They reassured him: “Fear not, nor grieve.”"
+   },
+   {
+    "h": "The departure",
+    "b": "He was to leave with his family during the night. At dawn, the city was overturned. His wife, who had not believed, was not saved."
+   },
+   {
+    "h": "The lesson",
+    "b": "Being close to a prophet does not replace faith."
+   }
+  ],
+  "src": "Quran 11:77-83; 26:160-175; 29:28-35; 66:10"
+ },
+ "p-ismail": {
+  "cat": "The prophets",
+  "title": "Ismâ'îl ﷺ — Zamzam and the Kaaba",
+  "summary": "The patient son, who built the Kaaba with his father.",
+  "sections": [
+   {
+    "h": "In the barren valley",
+    "b": "By the command of Allah, Ibrâhîm left Ismâ'îl, still a baby, and his mother Hâjar in a valley without water. She said: “Then He will not neglect us.” She went seven times between As-Safâ and Al-Marwah looking for help, then the water of <b>Zamzam</b> sprang up. (Source: <a href=\"https://hadeethenc.com/en/browse/hadith/8346\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">HadeethEnc.com</a>)"
+   },
+   {
+    "h": "The trial",
+    "b": "Ibrâhîm saw in a dream that he had to sacrifice him. Ismâ'îl accepted: “You will find me, if Allāh wills, of the steadfast.” Allah spared him and replaced him with “a great sacrifice”."
+   },
+   {
+    "h": "The Kaaba",
+    "b": "With his father, he raised the walls of the <b>Kaaba</b>. They were saying: “Our Lord, accept [this] from us.”"
+   },
+   {
+    "h": "His qualities",
+    "b": "Allah said of him: “he was true to his promise, and he was a messenger and a prophet.” He enjoined prayer and zakât on his family."
+   }
+  ],
+  "src": "Quran 2:125-129; 14:37; 19:54-55; 37:100-107"
+ },
+ "p-ishaq": {
+  "cat": "The prophets",
+  "title": "Ishâq ﷺ — the good news",
+  "summary": "The son announced by the angels to elderly parents.",
+  "sections": [
+   {
+    "h": "The visitors",
+    "b": "<b>Angels</b> came to Ibrâhîm. He served them a roasted calf, but they did not touch it. They announced to him the birth of a son full of knowledge: Ishâq."
+   },
+   {
+    "h": "The astonishment",
+    "b": "Ibrâhîm's wife was old and barren. The angels answered her: “Are you amazed at the decree of Allāh?”"
+   },
+   {
+    "h": "A family of prophets",
+    "b": "Allah announced Ishâq as “a prophet from among the righteous”. He was the father of Ya'qûb, himself the father of Yûsuf. That is why the Prophet ﷺ said of Yûsuf: “The honorable son of the honorable son of the honorable son of the honorable”. (Source: <a href=\"https://hadeethenc.com/en/browse/hadith/10996\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">HadeethEnc.com</a>)"
+   },
+   {
+    "h": "The lesson",
+    "b": "What seems impossible to people is easy for Allah."
+   }
+  ],
+  "src": "Quran 11:69-73; 37:112-113; 51:24-30"
+ },
+ "p-yaqub": {
+  "cat": "The prophets",
+  "title": "Ya'qûb ﷺ — beautiful patience",
+  "summary": "A father who never lost hope.",
+  "sections": [
+   {
+    "h": "The loss of Yûsuf",
+    "b": "His sons brought him Yûsuf's shirt, stained with false blood. He did not believe them and said: “patience is most fitting”."
+   },
+   {
+    "h": "The grief",
+    "b": "His eyes turned white with sorrow. But he said: “I only complain of my suffering and my grief to Allāh”."
+   },
+   {
+    "h": "The hope",
+    "b": "He sent his sons to look for Yûsuf: “despair not of relief from Allāh.” When Yûsuf's shirt was placed over his face, he <b>regained his sight</b>, then he found his son again."
+   },
+   {
+    "h": "His last question",
+    "b": "When death came to him, he asked his sons: “What will you worship after me?” They answered that they would worship Allah, the One."
+   }
+  ],
+  "src": "Quran 2:132-133; 12:4-18; 12:83-100"
+ },
+ "p-chuayb": {
+  "cat": "The prophets",
+  "title": "Chu'ayb ﷺ — honesty in trade",
+  "summary": "No cheating on weights or measures.",
+  "sections": [
+   {
+    "h": "The call",
+    "b": "Chu'ayb was sent to the people of <b>Madyan</b>, who cheated in trade. He called them to worship Allah alone and told them: “give full measure and weight in justice”."
+   },
+   {
+    "h": "The answer",
+    "b": "They mocked his prayer and refused to change. He answered: “I only intend reform as much as I am able. And my success is not but through Allāh.”"
+   },
+   {
+    "h": "The end",
+    "b": "The punishment seized the wrongdoers in their homes. Chu'ayb and those who believed with him were saved."
+   },
+   {
+    "h": "The lesson",
+    "b": "Worshipping Allah also means being honest with other people's money."
+   }
+  ],
+  "src": "Quran 7:85-93; 11:84-95; 26:176-191"
+ },
+ "p-ayyub": {
+  "cat": "The prophets",
+  "title": "Ayyûb ﷺ — patience in hardship",
+  "summary": "When tested, he turned to Allah.",
+  "sections": [
+   {
+    "h": "The trial",
+    "b": "Ayyûb was touched by hardship and suffering. He called upon his Lord: “Indeed, adversity has touched me, and You are the most merciful of the merciful.”"
+   },
+   {
+    "h": "The healing",
+    "b": "Allah told him to strike the ground with his foot: <b>cool water</b> came out, to wash and to drink. His harm was removed, and his family was given back to him, and as many more with them."
+   },
+   {
+    "h": "The praise",
+    "b": "Allah said of him: “We found him patient, an excellent servant.”"
+   },
+   {
+    "h": "The golden locusts",
+    "b": "One day, golden locusts fell on him and he began to gather them. His Lord asked him whether He had not already made him rich enough. He answered: “I cannot dispense with Your blessing.” (Source: <a href=\"https://hadeethenc.com/en/browse/hadith/5774\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">HadeethEnc.com</a>)"
+   }
+  ],
+  "src": "Quran 21:83-84; 38:41-44"
+ },
+ "p-harun": {
+  "cat": "The prophets",
+  "title": "Hârûn ﷺ — the support of Mûsâ",
+  "summary": "A brother chosen to carry the message together.",
+  "sections": [
+   {
+    "h": "The request of Mûsâ",
+    "b": "Sent to Pharaoh, Mûsâ asked Allah for the help of his brother Hârûn, “more fluent than me in tongue”. Allah accepted and made Hârûn a <b>prophet</b>."
+   },
+   {
+    "h": "The calf",
+    "b": "While Mûsâ was away, the people began to worship a <b>calf</b>. Hârûn warned them: “your Lord is the Most Merciful, so follow me and obey my order.” They refused to stop before Mûsâ returned."
+   },
+   {
+    "h": "The return of Mûsâ",
+    "b": "Mûsâ came back angry and asked him to explain himself. Hârûn said that he had feared being accused of dividing the children of Isrâ'îl."
+   },
+   {
+    "h": "The lesson",
+    "b": "Having someone close who helps you do good is a mercy from Allah."
+   }
+  ],
+  "src": "Quran 19:53; 20:29-36; 20:83-94; 28:34-35"
+ },
+ "p-dawud": {
+  "cat": "The prophets",
+  "title": "Dâwûd ﷺ — king and prophet",
+  "summary": "Strength, justice and worship.",
+  "sections": [
+   {
+    "h": "The battle",
+    "b": "In the army of Tâlût, Dâwûd killed their enemy <b>Jâlût</b>. “Allāh gave him the kingship and wisdom”."
+   },
+   {
+    "h": "The mountains and iron",
+    "b": "The mountains and the birds praised Allah with him. Allah made <b>iron</b> soft for him, and taught him to make coats of mail."
+   },
+   {
+    "h": "Judging with justice",
+    "b": "Allah told him: “judge between the people in truth and do not follow [your own] desire”."
+   },
+   {
+    "h": "His worship",
+    "b": "The Prophet ﷺ said of him: “He used to sleep half of the night, stand to pray one third of it, and then sleep one sixth of it, and he used to fast every other day.” (Source: <a href=\"https://hadeethenc.com/en/browse/hadith/4541\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">HadeethEnc.com</a>)"
+   },
+   {
+    "h": "His work",
+    "b": "King though he was, he “used to eat from the earnings of his own hands”. (Source: <a href=\"https://hadeethenc.com/en/browse/hadith/3752\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">HadeethEnc.com</a>)"
+   }
+  ],
+  "src": "Quran 2:249-251; 21:78-80; 34:10-11; 38:17-26"
+ },
+ "p-sulayman": {
+  "cat": "The prophets",
+  "title": "Sulaymân ﷺ — a kingdom like no other",
+  "summary": "Owning everything and staying grateful.",
+  "sections": [
+   {
+    "h": "His gifts",
+    "b": "Son of Dâwûd, he understood the <b>language of the birds</b>. Allah subjected the wind to him, and jinn worked for him."
+   },
+   {
+    "h": "The ant",
+    "b": "An ant warned the others that his army was coming. He smiled and said: “enable me to be grateful for Your favor which You have bestowed upon me”."
+   },
+   {
+    "h": "The queen of Saba'",
+    "b": "The hoopoe told him that a queen and her people worshipped the sun. He wrote to her, and in the end the queen submitted to Allah. Before the throne that had been brought to him, he said: “This is from the favor of my Lord”."
+   },
+   {
+    "h": "A judgement",
+    "b": "Two women were arguing over a child. Sulaymân said: “Give me a knife so I may cut the child into two halves”. The younger one preferred to leave him to the other so that he would live. So he knew whom to give him to: her. (Source: <a href=\"https://hadeethenc.com/en/browse/hadith/3120\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">HadeethEnc.com</a>)"
+   }
+  ],
+  "src": "Quran 21:78-82; 27:15-44; 34:12-14; 38:30-40"
+ },
+ "p-ilyas": {
+  "cat": "The prophets",
+  "title": "Ilyâs ﷺ — against the idol Ba'l",
+  "summary": "Reminding of Allah a people who worship an idol.",
+  "sections": [
+   {
+    "h": "The call",
+    "b": "The people of Ilyâs called upon an idol named <b>Ba'l</b>. He reproached them for leaving “the best of creators - Allāh, your Lord and the Lord of your first forefathers”."
+   },
+   {
+    "h": "The answer",
+    "b": "They called him a liar. Allah announced their punishment, except for His chosen servants."
+   },
+   {
+    "h": "His remembrance",
+    "b": "Allah kept his name for later generations and said of him: “he was of Our believing servants.”"
+   }
+  ],
+  "src": "Quran 37:123-132"
+ },
+ "p-yunus": {
+  "cat": "The prophets",
+  "title": "Yûnus ﷺ and the fish",
+  "summary": "Calling upon Allah, even in the deepest darkness.",
+  "sections": [
+   {
+    "h": "The departure",
+    "b": "Yûnus left his people in anger. He boarded a full ship, and the drawing of lots designated him to be thrown into the sea."
+   },
+   {
+    "h": "Inside the fish",
+    "b": "A <b>fish</b> swallowed him. In the darkness, he called upon Allah: “There is no deity except You; exalted are You. Indeed, I have been of the wrongdoers.”"
+   },
+   {
+    "h": "The rescue",
+    "b": "Allah answered him. He was cast onto the shore, ill, and a gourd vine grew over him. He was sent to a hundred thousand people or more, and they <b>believed</b>."
+   },
+   {
+    "h": "The lesson",
+    "b": "“And thus do We save the believers.”"
+   }
+  ],
+  "src": "Quran 10:98; 21:87-88; 37:139-148"
+ },
+ "p-zakariya": {
+  "cat": "The prophets",
+  "title": "Zakariyâ ﷺ — the answered prayer",
+  "summary": "Asking Allah, even when it seems impossible.",
+  "sections": [
+   {
+    "h": "A trusted man",
+    "b": "He was the guardian of <b>Maryam</b>, and found with her food that came from Allah. The Prophet ﷺ said: “Zakariyya (peace be upon him) was a carpenter.” (Source: <a href=\"https://hadeethenc.com/en/browse/hadith/3754\" target=\"_blank\" rel=\"noopener\" style=\"color:inherit\">HadeethEnc.com</a>)"
+   },
+   {
+    "h": "The prayer",
+    "b": "He was old and his wife was barren. He prayed in secret: “My Lord, grant me from Yourself a good offspring.”"
+   },
+   {
+    "h": "The answer",
+    "b": "Allah announced to him a son, <b>Yahyâ</b>. Zakariyâ was amazed, and he was told: “It is easy for Me”. His sign was that he could not speak to people for three nights."
+   },
+   {
+    "h": "The lesson",
+    "b": "No request is too great for Allah."
+   }
+  ],
+  "src": "Quran 3:37-41; 19:2-11; 21:89-90"
+ },
+ "p-yahya": {
+  "cat": "The prophets",
+  "title": "Yahyâ ﷺ — wisdom from childhood",
+  "summary": "The son of Zakariyâ, gentle and pious.",
+  "sections": [
+   {
+    "h": "A unique name",
+    "b": "Yahyâ is the son of Zakariyâ. His name was announced by Allah, and no one had carried it before him."
+   },
+   {
+    "h": "Wisdom",
+    "b": "Allah told him to hold firmly to the Scripture. He gave him <b>wisdom</b> while he was still a child."
+   },
+   {
+    "h": "His qualities",
+    "b": "He was affectionate, pure and pious, “dutiful to his parents, and he was not a disobedient tyrant.”"
+   },
+   {
+    "h": "Peace upon him",
+    "b": "“And peace be upon him the day he was born and the day he dies and the day he is raised alive.”"
+   }
+  ],
+  "src": "Quran 3:39; 19:7; 19:12-15; 21:90"
+ },
+ "p-idris": {
+  "cat": "The prophets",
+  "title": "Idrîs, Dhûl-Kifl and Al-Yasa' ﷺ",
+  "summary": "Three prophets mentioned in a few verses.",
+  "sections": [
+   {
+    "h": "Idrîs ﷺ",
+    "b": "Allah said of him: “he was a man of truth and a prophet. And We raised him to a high station.”"
+   },
+   {
+    "h": "Dhûl-Kifl ﷺ",
+    "b": "The Quran names him with Ismâ'îl and Idrîs: “all were of the patient.” Allah admitted them into His mercy: “they were of the righteous.”"
+   },
+   {
+    "h": "Al-Yasa' ﷺ",
+    "b": "The Quran mentions him among the prophets whom Allah favoured, and “among the outstanding”."
+   },
+   {
+    "h": "And their story?",
+    "b": "The Quran does not tell it in detail. This page therefore keeps to these verses."
+   }
+  ],
+  "src": "Quran 6:86; 19:56-57; 21:85-86; 38:48"
  }
 });

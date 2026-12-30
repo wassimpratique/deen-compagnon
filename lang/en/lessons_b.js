@@ -3,12 +3,12 @@ DC_I18N.content("en", "lessons_b", {
  "_by": "id",
  "p-issa": {
   "cat": "The prophets",
-  "title": "'Îsâ ﷺ — Jesus, the Messiah",
+  "title": "'Îsâ ﷺ — the Messiah",
   "summary": "A servant and messenger of Allah, not a god.",
   "sections": [
    {
     "h": "A miraculous birth",
-    "b": "'Îsâ (Jesus) was born of <b>Maryam</b> (Mary) <b>without a father</b>, by the word of Allah <span class=\"tr-fr\" lang=\"fr\">« Sois ! »</span>. As an infant, he <b>spoke in the cradle</b> to defend his mother's honour."
+    "b": "'Îsâ was born of <b>Maryam</b> (Mary) <b>without a father</b>, by the word of Allah <span class=\"tr-fr\" lang=\"fr\">« Sois ! »</span>. As an infant, he <b>spoke in the cradle</b> to defend his mother's honour."
    },
    {
     "h": "Prophet of the Banû Isrâ'îl",
