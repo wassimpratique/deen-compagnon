@@ -1,6 +1,6 @@
 /* Contrôle de la carte des horaires dans de vrais moteurs (Chromium = Android, WebKit = iPhone).
    PLAYWRIGHT=/chemin/node_modules/playwright node tools/test_horaires.js [dossier-captures]
-   Aucun appel réseau réel : Aladhan = relevés de tools/fixtures ; horaires de mosquée FICTIFS. */
+   Aucun appel réseau réel : Aladhan = relevés de tools/fixtures ; le mode mosquée n'existe plus (01/01/2027). */
 const fs = require("fs"), path = require("path"), http = require("http");
 const pw = require(process.env.PLAYWRIGHT || "playwright");
 const RACINE = process.env.RACINE || path.join(__dirname, "..");
@@ -63,81 +63,38 @@ const verif = (nom, c, vu) => { if (c) ok++; else { ko++; console.log("  ÉCHEC 
     }
     const T = s => nomT + " : " + s;
 
-    { // A. source de la mosquée en panne, Internet présent
+    const egal = (v, a, m, j) => JSON.stringify(v.h) === JSON.stringify(calcul(a, m, j));
+    { // A. ancien utilisateur de la mosquée : passe au calcul de sa ville, sans rien faire
       const o = await ouvrir(MOSQUEE); await o.aller(); let v = await o.lire();
-      verif(T("panne → heures calculées du 16/12"), JSON.stringify(v.h) === JSON.stringify(calcul(2026, 12, 16)), v.h);
-      verif(T("panne → message vrai"), /Horaires de la mosquée momentanément indisponibles/.test(v.note) && /calculées/.test(v.note) && /L'heure à la mosquée peut différer/.test(v.note), v.note);
-      verif(T("panne → en-tête « calculées », pas L'Olivier"), /calculées/i.test(v.lieu) && !/Olivier/.test(v.lieu), v.lieu);
-      verif(T("panne → source = calcul UOIF"), /Calcul France — UOIF/.test(v.src) && !/Mawaqit|publiés/.test(v.tout), v.src);
-      verif(T("panne → jamais « hors ligne » ni « Internet »"), !/hors ligne|Internet|Reconnecte/i.test(v.tout), v.tout);
-      verif(T("panne → méthode 12 du mode ville"), /method=12/.test(o.e.calcUrls[0] || ""), o.e.calcUrls);
-      verif(T("pas de débordement"), !v.deborde);
-      await o.photo("1-source-en-panne");
-      await o.p.click("#btnLieu"); const s = await o.p.textContent("#lieuActuelS");
-      verif(T("écran Lieu → annonce l'indisponibilité"), /indisponible/.test(s) && !/publiés/.test(s), s); await o.p.click("#lieuClose");
-      // B. la source revient (retour au premier plan)
-      o.e.api = "16-12-2026"; for (let i = 0; i < 80; i++) { await o.p.clock.runFor(5e3); await o.p.waitForTimeout(15); }   // par pas de 5 s : la réponse a le temps d'arriver
-      await o.p.waitForTimeout(400); v = await o.lire();
-      verif(T("retour → horaires de la mosquée"), JSON.stringify(v.h) === JSON.stringify(FICTIF), v.h);
-      verif(T("retour → plus aucune mention de calcul"), !v.note && !/alcul/.test(v.tout) && /Olivier/.test(v.lieu) && /publiés par la mosquée/.test(v.src), v.tout);
-      await o.photo("3-source-revenue");
-      // C. nouvelle panne le même jour : les vrais horaires du jour restent
-      o.e.api = "panne"; await o.aller(); v = await o.lire();
-      verif(T("panne après succès du jour → vrais horaires gardés"), JSON.stringify(v.h) === JSON.stringify(FICTIF) && !/hors ligne/.test(v.src), v);
-      // D. le lendemain, appli restée ouverte : jamais les horaires d'hier
-      await o.p.clock.setFixedTime(new Date("2026-12-17T08:00:00Z")); await o.p.evaluate(() => document.dispatchEvent(new Event("visibilitychange"))); await o.p.waitForTimeout(400); v = await o.lire();
-      verif(T("lendemain → calcul du 17/12"), JSON.stringify(v.h) === JSON.stringify(calcul(2026, 12, 17)) && /17 décembre/.test(v.date), v);
+      verif(T("ancienne mosquée → calcul de Boulogne"), egal(v, 2026, 12, 16) && /Boulogne/.test(v.lieu) && !/Olivier|osquée/.test(v.lieu + v.src), v);
+      verif(T("réglage enregistré en mode ville"), await o.p.evaluate(() => JSON.parse(localStorage.getItem("dc_lieu")).mode) === "ville");
+      verif(T("notre serveur n'est plus appelé"), o.e.apiAppels === 0, o.e.apiAppels);
+      await o.p.evaluate(() => document.querySelector("#timesLieu").click()); await o.p.waitForTimeout(400);
+      const ecran = await o.p.evaluate(() => ({ t: document.querySelector("#pgLieu").innerText, d: document.querySelector("#lieuMethode").disabled, b: !!document.querySelector("#lieuMosquee") }));
+      verif(T("écran du lieu sans mosquée, méthode réglable"), !/Olivier|Suivre/i.test(ecran.t) && !ecran.d && !ecran.b, ecran);
+      await o.photo("1-lieu"); o.e.calc = "coupe"; await o.aller(); v = await o.lire();
+      verif(T("hors ligne, mois en mémoire → heures gardées"), egal(v, 2026, 12, 16), v.h);
       verif(T("aucune erreur JS"), !o.e.erreurs.length, o.e.erreurs); await o.ctx.close(); }
-    { // E. pas d'Internet, rien en mémoire
-      const o = await ouvrir(MOSQUEE); o.e.api = o.e.calc = "coupe"; await o.aller(); let v = await o.lire();
-      verif(T("sans Internet ni mémoire → « hors ligne », aucune heure"), /hors ligne/.test(v.grille) && !v.h.length && !/momentanément/.test(v.tout), v.tout);
-      await o.photo("2-sans-internet");
-      o.e.api = "panne"; o.e.calc = "ok"; await o.p.evaluate(() => window.dispatchEvent(new Event("online"))); await o.p.waitForTimeout(400); v = await o.lire();
-      verif(T("réseau revenu → carte remplie seule"), v.h.length === 6, v);
-      o.e.api = o.e.calc = "coupe"; await o.aller(); v = await o.lire();
-      verif(T("sans Internet, calcul en mémoire → message Internet + calcul"), v.h.length === 6 && /Pas de connexion/.test(v.note) && /calculées/.test(v.note) && !/momentanément/.test(v.note), v.note);
-      await o.photo("2b-sans-internet-calcul-garde"); await o.ctx.close(); }
-    { // F. tout en panne mais Internet présent
-      const o = await ouvrir(MOSQUEE); o.e.calc = "panne"; await o.aller(); const v = await o.lire();
-      verif(T("deux sources en panne → pas « hors ligne »"), !/hors ligne|Reconnecte/.test(v.tout) && /indisponibles/.test(v.grille) && !v.h.length, v.tout);
-      o.e.calc = "coupe"; await o.aller(); const z = await o.lire();
-      verif(T("calcul injoignable mais Internet présent → pas « hors ligne »"), !/hors ligne|Reconnecte/.test(z.tout) && /indisponibles/.test(z.grille), z.tout);
-      o.e.calc = "ok"; await o.p.clock.runFor(61e3); await o.p.waitForTimeout(400); const w = await o.lire();
-      verif(T("carte vide → nouvel essai automatique"), w.h.length === 6, w.tout); await o.ctx.close(); }
-    { // G. changement de mois / d'année + réponse d'un autre jour refusée
-      const o = await ouvrir(Object.assign({ date: "2026-12-31T22:59:45Z" }, MOSQUEE)); await o.aller(); let v = await o.lire();
-      verif(T("31/12 → calcul du 31/12"), JSON.stringify(v.h) === JSON.stringify(calcul(2026, 12, 31)), v.h);
-      await o.p.clock.runFor(31e3); await o.p.waitForTimeout(400); v = await o.lire();
-      verif(T("minuit, appli ouverte → calcul du 01/01"), JSON.stringify(v.h) === JSON.stringify(calcul(2027, 1, 1)) && /1 janvier|1er janvier/.test(v.date), v);
-      o.e.api = "31-12-2026"; await o.aller(); v = await o.lire();
-      verif(T("réponse de la veille refusée"), JSON.stringify(v.h) === JSON.stringify(calcul(2027, 1, 1)), v.h); await o.ctx.close(); }
-    { // H. rappels de l'appli installée
-      const o = await ouvrir(Object.assign({ natif: true }, MOSQUEE)); await o.aller(); let v = await o.lire(); const c = calcul(2026, 12, 16);
-      const n = v.notifs && v.notifs[1001];
-      verif(T("rappels → heures calculées, dites calculées"), n && n.schedule.on.hour * 60 + n.schedule.on.minute === +c[0].slice(0, 2) * 60 + +c[0].slice(3) && /calculée/.test(n.body) && /mosquée/.test(n.body), n);
-      verif(T("5 rappels calculés"), v.notifs && [1001, 1002, 1003, 1004, 1005].every(i => v.notifs[i] && /calculée/.test(v.notifs[i].body)));
-      // deux chargements qui se croisent : jamais une heure calculée sans la mention
-      await o.p.evaluate(() => { const L = window.Capacitor.Plugins.LocalNotifications, c = L.checkPermissions; let i = 0;
-        L.checkPermissions = async () => { const j = i++; if (j === 0) await new Promise(r => { window.__lache = r; }); return c(); };
-        SECOURS = "source"; scheduleAdhan({ Fajr: "07:21", Dhuhr: "12:47", Asr: "14:38", Maghrib: "16:55", Isha: "18:12" });
-        SECOURS = ""; scheduleAdhan({ Fajr: "01:01", Dhuhr: "13:00", Asr: "14:14", Maghrib: "15:15", Isha: "16:16" }); });
-      await o.p.waitForTimeout(150); await o.p.evaluate(() => window.__lache()); await o.p.waitForTimeout(150); v = await o.lire();
-      verif(T("chargements croisés → le dernier gagne"), v.notifs[1001].schedule.on.hour === 1 && !/calculée/.test(v.notifs[1001].body), v.notifs[1001]);
-      o.e.api = "16-12-2026"; await o.aller(); v = await o.lire();
-      verif(T("source revenue → rappels de la mosquée"), v.notifs[1001].schedule.on.hour === 1 && !/calculée/.test(v.notifs[1001].body), v.notifs[1001]); await o.ctx.close(); }
-    { // I. mode ville inchangé + lieu changé pendant un chargement lent
-      const o = await ouvrir(Object.assign({ natif: true }, VILLE)); await o.aller(); let v = await o.lire();
-      verif(T("mode ville inchangé"), JSON.stringify(v.h) === JSON.stringify(calcul(2026, 12, 16)) && v.lieu === "📍 Boulogne-Billancourt, France" && v.src === "Calcul France — UOIF" && !v.note && o.e.apiAppels === 0 && /C'est l'heure de la prière/.test(v.notifs[1001].body), v); await o.ctx.close();
-      const q = await ouvrir(MOSQUEE); q.e.lent = 900; await q.p.goto(BASE); await q.p.waitForTimeout(150);
-      await q.p.evaluate(l => appliquerLieu(l), VILLE.lieu); await q.p.waitForTimeout(1500); v = await q.lire();
-      verif(T("réponse tardive ignorée après changement de lieu"), v.lieu === "📍 Boulogne-Billancourt, France" && !v.note, v); await q.ctx.close(); }
-    { // J. téléphone dans un autre fuseau : jour et heure de Paris
-      const o = await ouvrir(Object.assign({ date: "2026-12-16T23:30:00Z", tz: "America/Montreal" }, MOSQUEE)); await o.aller(); const v = await o.lire();
-      verif(T("fuseau étranger → jour de Paris (17/12)"), JSON.stringify(v.h) === JSON.stringify(calcul(2026, 12, 17)), v); await o.ctx.close(); }
-    { // K. anglais
-      const o = await ouvrir(Object.assign({ langue: "en" }, MOSQUEE)); await o.aller(); const v = await o.lire();
-      verif(T("anglais traduit"), /temporarily unavailable/.test(v.note) && /calculated/i.test(v.lieu) && /^Calculation: France/.test(v.src) && /may differ/.test(v.note) && !/mosquée|calculées|heure/.test(v.lieu + v.src + v.note), [v.lieu, v.src, v.note]);
-      await o.photo("4-anglais"); await o.ctx.close(); }
+    { // B. pas d'Internet, rien en mémoire, puis retour
+      const o = await ouvrir(VILLE); o.e.calc = "coupe"; await o.aller(); let v = await o.lire();
+      verif(T("sans Internet ni mémoire → « hors ligne »"), /hors ligne/.test(v.grille) && !v.h.length, v.grille);
+      o.e.calc = "ok"; await o.p.evaluate(() => window.dispatchEvent(new Event("online"))); await o.p.waitForTimeout(400); v = await o.lire();
+      verif(T("réseau revenu → carte remplie seule"), v.h.length === 6, v.h); await o.ctx.close(); }
+    { // C. service en panne, puis nouvel essai
+      const o = await ouvrir(VILLE); o.e.calc = "panne"; await o.aller(); let v = await o.lire();
+      verif(T("service en panne → pas « hors ligne »"), !/hors ligne|Reconnecte/.test(v.grille) && /indisponibles/.test(v.grille), v.grille);
+      o.e.calc = "ok"; await o.p.clock.runFor(61e3); await o.p.waitForTimeout(400); v = await o.lire();
+      verif(T("nouvel essai automatique"), v.h.length === 6, v.h); await o.ctx.close(); }
+    { // D. minuit, changement d'année, appli ouverte
+      const o = await ouvrir(Object.assign({ date: "2026-12-31T22:59:45Z" }, VILLE)); await o.aller(); let v = await o.lire();
+      verif(T("31/12"), egal(v, 2026, 12, 31), v.h); await o.p.clock.runFor(31e3); await o.p.waitForTimeout(400); v = await o.lire();
+      verif(T("minuit passé → 01/01"), egal(v, 2027, 1, 1), v.h); await o.ctx.close(); }
+    { // E. rappels de l'appli installée
+      const o = await ouvrir(Object.assign({ natif: true }, MOSQUEE)); await o.aller(); const v = await o.lire(), c = calcul(2026, 12, 16), h = [c[0], c[2], c[3], c[4], c[5]];
+      verif(T("5 rappels à la bonne heure"), h.every((x, i) => { const n = v.notifs && v.notifs[1001 + i]; return n && n.schedule.allowWhileIdle && n.schedule.on.hour * 60 + n.schedule.on.minute === +x.slice(0, 2) * 60 + +x.slice(3) && n.body.includes(x); }), v.notifs); await o.ctx.close(); }
+    { // F. téléphone dans un autre fuseau, puis anglais
+      const o = await ouvrir(Object.assign({ date: "2026-12-16T23:30:00Z", tz: "America/Montreal" }, VILLE)); await o.aller(); verif(T("fuseau : jour de Paris"), egal(await o.lire(), 2026, 12, 17)); await o.ctx.close();
+      const a = await ouvrir(Object.assign({ langue: "en" }, VILLE)); await a.aller(); const v = await a.lire(); verif(T("anglais"), v.h.length === 6 && !a.e.erreurs.length, a.e.erreurs); await a.ctx.close(); }
     await nav.close();
   }
   serveur.close(); console.log(ok + " vérifications réussies, " + ko + " échec(s)");
