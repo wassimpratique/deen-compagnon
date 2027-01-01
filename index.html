@@ -384,7 +384,6 @@
   .posture-host .qibla-line{margin:0 0 10px}
   .jumua-note{margin-top:10px;font-size:12.5px;line-height:1.5;color:#d6e6df;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:9px 11px}
   .jumua-note b{color:#fff}
-  .mosquee-note{margin:0 0 10px;border-color:rgba(233,196,106,.55)}
   .jumua-note button{border:none;background:none;padding:0;font:inherit;font-weight:700;color:#e9c46a;text-decoration:underline;cursor:pointer}
   .tcell .tt{font-family:"Amiri";font-weight:700;font-size:17px}
   .tcell.soon{background:var(--gold);border-color:var(--gold);color:var(--ink)}
@@ -1402,21 +1401,6 @@
              placeholder="Marseille, Bruxelles, Montréal…" aria-label="Rechercher une ville">
       <p class="loc-msg" id="lieuVilleMsg" hidden></p>
       <ul class="loc-res" id="lieuVilleRes"></ul>
-
-      <div class="loc-sep">ou</div>
-
-      <p class="loc-lbl">Suivre une mosquée</p>
-      <div class="loc-card">
-        <p class="t">🕌 L'Olivier — Boulogne-Billancourt</p>
-        <p class="d">Les horaires de la <b>prière en groupe</b> à la mosquée, tels qu'elle
-           les publie : ce n'est pas le début du temps de prière. La mosquée
-           fixe Dhuhr à une heure ronde, ajoute quelques minutes de marge au Maghrib et
-           suit son propre calendrier pour le Fajr et l'Isha. Choisis ce mode si tu pries
-           sur place ; garde le calcul si tu pries chez toi ou au travail.</p>
-        <p class="d" style="margin-top:8px">Si la mosquée ne fournit pas ses horaires, tu vois à la place des
-           <b>heures calculées</b> pour Boulogne-Billancourt, clairement indiquées.</p>
-      </div>
-      <button class="loc-btn ghost" id="lieuMosquee" type="button">Suivre cette mosquée</button>
 
       <div class="loc-sep">réglage avancé</div>
 
@@ -4858,8 +4842,6 @@
      Trois sources possibles, choisies par l'utilisateur dans l'écran « Lieu » :
        pos     — sa position GPS, horaires calculés par Aladhan
        ville   — une ville qu'il a cherchée, mêmes calculs
-       mosquee — les horaires donnés par la mosquée (via /api/times) ; s'ils manquent,
-                 des heures calculées pour sa ville, annoncées comme telles
 
      Jusqu'au 04/08/2026 il n'existait que la mosquée de Boulogne, en dur : tout le
      monde recevait ses horaires, et l'adhan sonnait à l'heure de Boulogne partout
@@ -4916,19 +4898,16 @@
     try{ localStorage.setItem(LIEU_CLE, JSON.stringify(l)); }catch(e){}
   }
   /* Identifie un jeu d'horaires : si l'un de ces champs change, le cache est périmé. */
-  const cleLieu=l=>!l ? "" : l.mode==="mosquee"
-    ? "m:"+l.mosque
-    : "c:"+Number(l.lat).toFixed(3)+","+Number(l.lng).toFixed(3)+":"+methodeActive(l);
+  const cleLieu=l=>!l ? "" : "c:"+Number(l.lat).toFixed(3)+","+Number(l.lng).toFixed(3)+":"+methodeActive(l);
   function methodeActive(l){
     if(l && l.methode!=null && l.methode!=="auto") return Number(l.methode);
     return methodePour(l && l.pays);
   }
 
-  /* Quand la mosquée ne fournit pas ses horaires, on CALCULE ceux de sa ville (mêmes
-     coordonnées et même méthode que le mode ville), et on le dit partout : en-tête,
-     source, encadré, rappels. Une heure calculée ne doit jamais passer pour celle de la mosquée. */
-  const LIEU_SECOURS={mode:"ville", lat:48.83545, lng:2.24128, tz:"Europe/Paris", pays:"FR", label:"Boulogne-Billancourt"};
-  let SECOURS="";        // "" = horaires normaux ; "source" ou "reseau" = heures calculées à la place de la mosquée
+  /* Suivi d'une mosquée retiré le 01/01/2027 : elle ne fournit plus ses horaires. Ceux qui
+     suivaient L'Olivier passent au calcul pour sa ville, sans rien avoir à refaire. */
+  if(LIEU && LIEU.mode==="mosquee")
+    sauveLieu({mode:"ville", lat:48.83545, lng:2.24128, tz:"Europe/Paris", pays:"FR", label:"Boulogne-Billancourt"});
 
   /* --- Appels réseau --- */
   /* Distingue « pas de connexion » (e.reseau) d'un service qui répond mal ou pas. */
@@ -4949,7 +4928,7 @@
      quelqu'un à Paris qui consulte les horaires de Jakarta voit ceux de la veille
      pendant une partie de la soirée. Cas courant : on regarde la ville d'origine
      de sa famille. */
-  const fuseau=l=>(l && (l.tz || (l.mode==="mosquee" && LIEU_SECOURS.tz))) || "";
+  const fuseau=l=>(l && l.tz) || "";
   function maintenantAuLieu(l){
     if(!fuseau(l)) return new Date();
     try{
@@ -4979,26 +4958,16 @@
     if(!j.data || !j.data.length) throw new Error("aladhan vide");
     return j.data;
   }
-  /* Calendrier donné par la mosquée, servi par notre serveur. On refuse une réponse
-     prévue pour un autre jour (copie gardée trop longtemps en route). */
-  async function fetchMosquee(slug, now){
-    const d=await appelHoraires(API_BASE+"/api/times?mosque="+encodeURIComponent(slug));
-    if(!d.times) throw new Error("mosquée vide");
-    if(d.date!==jourAladhan(now)) throw new Error("mosquée : autre jour");
-    return d;
-  }
-
   /* --- Cache : garde le mois courant pour fonctionner sans réseau --- */
   const CACHE_CLE="dc_times_cache";
-  const CACHE_SECOURS="dc_times_secours";   // calcul de secours : à part, pour ne pas écraser la mosquée
-  function litCache(cle, stock){
+  function litCache(cle){
     try{
-      const c=JSON.parse(localStorage.getItem(stock||CACHE_CLE)||"null");
+      const c=JSON.parse(localStorage.getItem(CACHE_CLE)||"null");
       return (c && c.cle===cle) ? c : null;
     }catch(e){ return null; }
   }
-  function ecritCache(cle, obj, stock){
-    try{ localStorage.setItem(stock||CACHE_CLE, JSON.stringify(Object.assign({cle:cle}, obj))); }catch(e){}
+  function ecritCache(cle, obj){
+    try{ localStorage.setItem(CACHE_CLE, JSON.stringify(Object.assign({cle:cle}, obj))); }catch(e){}
   }
   /* Le calendrier Aladhan donne "05:20 (CEST)" : on ne garde que l'heure. */
   const hhmm=v=>String(v||"").trim().slice(0,5);
@@ -5021,23 +4990,21 @@
   }
 
   /* Horaires calculés du jour : le mois gardé en mémoire s'il couvre aujourd'hui, sinon Aladhan. */
-  async function jourCalcule(l, now, stock){
-    const cle=cleLieu(l), c=litCache(cle, stock), garde=c && c.cal && duCalendrier(c.cal, now);
+  async function jourCalcule(l, now){
+    const cle=cleLieu(l), c=litCache(cle), garde=c && c.cal && duCalendrier(c.cal, now);
     if(garde) return {jour:garde, enLigne:false};
     const cal=await fetchCalendrier(l), jour=duCalendrier(cal, now);
     if(!jour) throw new Error("jour absent du calendrier");
-    ecritCache(cle,{mois:now.getFullYear()+"-"+(now.getMonth()+1),cal:cal}, stock);
+    ecritCache(cle,{mois:now.getFullYear()+"-"+(now.getMonth()+1),cal:cal});
     return {jour:jour, enLigne:true};
   }
 
   function libelleLieu(l){
     if(!l) return "🕌 Lieu non défini";
-    if(l.mode==="mosquee") return "🕌 "+(l.label||"Mosquée");
     return "📍 "+(l.label||"Ma position");
   }
   function libelleSource(l){
     if(!l) return "";
-    if(l.mode==="mosquee") return "Horaires publiés par la mosquée";
     const m=methodeActive(l), n=(METHODES.find(x=>x[0]===m)||[,"calcul"])[1];
     return "Calcul "+n+(l.mode==="pos"?" · d'après ta position":"");
   }
@@ -5060,7 +5027,7 @@
      calculables toute l'année. D'où un test lié à la méthode, et non un seuil fixe
      qui alarmerait sans motif la moitié du nord de la France. */
   function hauteLatitude(l){
-    if(!l || l.mode==="mosquee") return false;
+    if(!l) return false;
     const angle=ANGLE_FAJR[methodeActive(l)];
     if(angle==null) return false;
     return Math.abs(Number(l.lat)||0) >= (66.56-angle);
@@ -5068,7 +5035,7 @@
   const sourceAffichee=l=>libelleSource(l)+(hauteLatitude(l)?" · estimation (latitude élevée)":"");
 
   let chargementN=0, CLE_VUE="", JOUR_VU="", A_REPRENDRE=0;
-  const otePetitesNotes=()=>["#jumuaNote","#mosqueeNote"].forEach(q=>{ const n=$(q); if(n) n.remove(); });   // jamais périmées
+  const otePetitesNotes=()=>{ const n=$("#jumuaNote"); if(n) n.remove(); };   // jamais périmées
   function carteVide(texte){
     TIMES=null; clearInterval(window._ptInt); otePetitesNotes();
     $("#timesGrid").innerHTML=`<div class="tloading">${texte}</div>`;
@@ -5089,39 +5056,16 @@
     const lieu=LIEU, cle=cleLieu(lieu), now=maintenantAuLieu(lieu), aujourdhui=jourAladhan(now);
     /* Autre lieu ou autre jour : on vide, pour ne pas laisser d'anciennes heures sous un nouveau nom. */
     if(cle!==CLE_VUE || aujourdhui!==JOUR_VU){
-      CLE_VUE=cle; JOUR_VU=aujourdhui; SECOURS="";
+      CLE_VUE=cle; JOUR_VU=aujourdhui;
       carteVide("Chargement des horaires…");
       $("#timesLieu").textContent=libelleLieu(lieu);
       $("#timesSrc").textContent=sourceAffichee(lieu);
     }
 
-    let jour=null, secours="", suffixe="", panne=null;
-    try{
-      if(lieu.mode==="mosquee"){
-        const d=await fetchMosquee(lieu.mosque, now);
-        jour={times:{Fajr:d.times[0],Sunrise:d.shuruq,Dhuhr:d.times[1],
-                     Asr:d.times[2],Maghrib:d.times[3],Isha:d.times[4]}, hijri:""};
-        if(n===chargementN) ecritCache(cle,{jourDate:aujourdhui,jour:jour});
-      }else jour=(await jourCalcule(lieu, now)).jour;
-    }catch(e){
-      panne=e;
-      if(lieu.mode==="mosquee"){
-        /* 1) les vrais horaires de la mosquée déjà reçus AUJOURD'HUI ; 2) sinon un calcul, annoncé. */
-        const c=litCache(cle);
-        if(c && c.jour && c.jourDate===aujourdhui){
-          jour=c.jour; suffixe=e.reseau ? " · hors ligne" : " · reçus plus tôt aujourd'hui";
-        }else{
-          try{
-            const s=await jourCalcule(LIEU_SECOURS, now, CACHE_SECOURS);
-            jour=s.jour;
-            secours=(e.reseau && !s.enLigne) ? "reseau" : "source";   // le calcul a répondu : Internet marche
-          }catch(e2){ if(e.reseau) panne=e2; }   // notre serveur a répondu : ce n'est pas « hors ligne »
-        }
-      }
-    }
+    let jour=null, panne=null;
+    try{ jour=(await jourCalcule(lieu, now)).jour; }catch(e){ panne=e; }
     if(n!==chargementN) return;
     A_REPRENDRE=panne ? Date.now() : 0;
-    SECOURS=secours;
     if(!jour){
       $("#timesLieu").textContent=libelleLieu(lieu);
       $("#timesSrc").textContent="";
@@ -5142,11 +5086,8 @@
     let hij=jour.hijri||"";
     if(!hij) hij=hijriTexte(now);
     $("#timesDate").textContent=greg+(hij?(" · "+hij):"");
-    $("#timesLieu").textContent=secours ? "📍 Heures calculées" : libelleLieu(lieu);
-    $("#timesSrc").textContent=secours ? sourceAffichee(LIEU_SECOURS)+" · Boulogne-Billancourt" : sourceAffichee(lieu)+suffixe;
-    if(secours) grid.insertAdjacentHTML("beforebegin",'<div class="jumua-note mosquee-note" id="mosqueeNote" role="status">'
-      +(secours==="source" ? "<b>Horaires de la mosquée momentanément indisponibles.</b> " : "<b>Pas de connexion : horaires de la mosquée non reçus.</b> ")
-      +"En attendant, voici des heures calculées pour Boulogne-Billancourt. L'heure à la mosquée peut différer.</div>");
+    $("#timesLieu").textContent=libelleLieu(lieu);
+    $("#timesSrc").textContent=sourceAffichee(lieu);
     /* Vendredi (jour DU LIEU) : seul le libellé du Dhuhr change ; TIMES, data-k et les rappels restent ceux du Dhuhr. */
     const vendredi=now.getDay()===5;
     grid.innerHTML=PT_ORDER.map(([k,lbl])=>`<div class="tcell" data-k="${k}"><div class="tn">${(vendredi&&k==="Dhuhr")?"Joumou'a (vendredi)":lbl}</div><div class="tt">${TIMES[k]||"--:--"}</div></div>`).join("");
@@ -5247,7 +5188,7 @@
     if(!isNative) return;
     /* Figé ICI, avant toute attente : le texte du rappel doit dire d'où viennent CES heures-là.
        Et si un appel plus récent est parti entre-temps, celui-ci ne programme rien. */
-    const calculees=!!SECOURS, n=++adhanN;
+    const n=++adhanN;
     const LN = window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
     if(!LN) return;
     const PR=[["Fajr","Al-Fajr"],["Dhuhr","Adh-Dhuhr"],["Asr","Al-'Asr"],["Maghrib","Al-Maghrib"],["Isha","Al-'Ishâ"]];
@@ -5269,7 +5210,7 @@
         let tot=h*60+m-dec;
         tot=((tot%1440)+1440)%1440;
         return { id:1001+i, channelId:"adhan",
-          title:"🕌 "+disp, body:tt(calculees ? "Heure calculée pour {p} : {h}. À la mosquée, l'heure peut différer." : "C'est l'heure de la prière — {p} ({h})",{p:disp,h:times[k]}),
+          title:"🕌 "+disp, body:tt("C'est l'heure de la prière — {p} ({h})",{p:disp,h:times[k]}),
           schedule:{ on:{hour:Math.floor(tot/60), minute:tot%60}, repeats:true, allowWhileIdle:true } };
       }).filter(Boolean);
       if(n!==adhanN) return;
@@ -5411,7 +5352,7 @@
   function tickNext(){
     if(!TIMES) return;
     if(jourPerime()){ loadTimes(); return; }   // minuit passé : jamais les heures de la veille
-    if(A_REPRENDRE && Date.now()-A_REPRENDRE>300000){ loadTimes(); return; }   // la mosquée est peut-être revenue
+    if(A_REPRENDRE && Date.now()-A_REPRENDRE>300000){ loadTimes(); return; }   // le service est peut-être revenu
     /* Tout se compare dans l'horloge du lieu, sinon le compte à rebours est faux
        dès que la ville affichée n'est pas dans le fuseau du téléphone. */
     const now=maintenantAuLieu(LIEU), prayers=["Fajr","Dhuhr","Asr","Maghrib","Isha"];
@@ -5444,7 +5385,7 @@
     $("#lieuClose").hidden=!LIEU;          // pas d'échappatoire au 1er lancement
     if(LIEU){
       $("#lieuActuelV").textContent=libelleLieu(LIEU);
-      $("#lieuActuelS").textContent=SECOURS ? "Horaires de la mosquée indisponibles · heures calculées en attendant" : sourceAffichee(LIEU);
+      $("#lieuActuelS").textContent=sourceAffichee(LIEU);
     }
     remplirMethodes();
     pgLieu.classList.add("show");
@@ -5570,12 +5511,6 @@
   }
   const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-  /* --- Suivre la mosquée --- */
-  $("#lieuMosquee").addEventListener("click", function(){
-    appliquerLieu({mode:"mosquee", mosque:"lolivier-boulogne",
-                   label:"L'Olivier — Boulogne-Billancourt", pays:"FR"});
-  });
-
   /* --- Méthode de calcul --- */
   function remplirMethodes(){
     const s=$("#lieuMethode");
@@ -5585,8 +5520,7 @@
       s.dataset.pret="1";
     }
     s.value=(LIEU && LIEU.methode!=null) ? String(LIEU.methode) : "auto";
-    /* Sans lieu, ou en mode mosquée, le calcul ne s'applique pas. */
-    s.disabled = !LIEU || LIEU.mode==="mosquee";
+    s.disabled = !LIEU;
   }
   $("#lieuMethode").addEventListener("change", function(){
     if(!LIEU) return;
