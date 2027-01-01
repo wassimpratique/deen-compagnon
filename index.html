@@ -4765,8 +4765,8 @@
      Vercel. L'app continue donc de donner l'heure même si notre serveur est coupé.
      On demande le mois entier d'un coup : une requête par mois au lieu d'une par
      jour, et surtout des horaires disponibles hors ligne. */
-  async function fetchCalendrier(l){
-    const now=maintenantAuLieu(l), m=methodeActive(l);
+  async function fetchCalendrier(l, now){
+    const m=methodeActive(l);
     const u="https://api.aladhan.com/v1/calendar/"+now.getFullYear()+"/"+(now.getMonth()+1)
       +"?latitude="+encodeURIComponent(l.lat)+"&longitude="+encodeURIComponent(l.lng)
       +"&method="+m+(l.tz?"&timezonestring="+encodeURIComponent(l.tz):"");
@@ -4809,10 +4809,25 @@
   async function jourCalcule(l, now){
     const cle=cleLieu(l), c=litCache(cle), garde=c && c.cal && duCalendrier(c.cal, now);
     if(garde) return {jour:garde, enLigne:false};
-    const cal=await fetchCalendrier(l), jour=duCalendrier(cal, now);
+    const cal=await fetchCalendrier(l, now), jour=duCalendrier(cal, now);
     if(!jour) throw new Error("jour absent du calendrier");
     ecritCache(cle,{mois:now.getFullYear()+"-"+(now.getMonth()+1),cal:cal});
     return {jour:jour, enLigne:true};
+  }
+
+  /* Horaires d'aujourd'hui et des 7 jours suivants, pour les rappels. En fin de mois, on garde
+     aussi le mois d'après (il servira hors ligne). Jour introuvable : heures du dernier jour connu. */
+  async function semaineCalculee(l, now){
+    const cle=cleLieu(l), c=litCache(cle), jours=[...Array(8)].map((_,i)=>{ const d=new Date(now); d.setDate(d.getDate()+i); return d; });
+    let cal=(c && c.cal) || [], connu=null;
+    if(!duCalendrier(cal, jours[7])){
+      try{
+        const suite=await fetchCalendrier(l, jours[7]), mois=jourAladhan(now).slice(2);
+        cal=cal.filter(x=>x.date.gregorian.date.slice(2)===mois).concat(suite);
+        ecritCache(cle,{mois:now.getFullYear()+"-"+(now.getMonth()+1),cal:cal});
+      }catch(e){}
+    }
+    return jours.map(d=>{ const j=duCalendrier(cal, d); if(j) connu=j.times; return {jour:d, times:connu}; }).filter(x=>x.times);
   }
 
   function libelleLieu(l){
@@ -4895,7 +4910,7 @@
 
     otePetitesNotes();
     TIMES=jour.times;
-    scheduleAdhan(TIMES);
+    scheduleAdhan();
     scheduleReminders();
     verifierAlarmesExactes();
     const greg=now.toLocaleDateString(I18N.locale,{weekday:"long",day:"numeric",month:"long"}).replace(/^./,c=>c.toUpperCase());
@@ -5000,10 +5015,11 @@
   }
 
   let adhanN=0;
-  async function scheduleAdhan(times){
+  /* Une heure par jour de la semaine, répétée chaque semaine : les 7 prochains jours sonnent à leur
+     vraie heure même si l'appli n'est pas rouverte, et les rappels ne s'arrêtent jamais.
+     35 rappels : iOS en accepte 64 par appli. */
+  async function scheduleAdhan(){
     if(!isNative) return;
-    /* Figé ICI, avant toute attente : le texte du rappel doit dire d'où viennent CES heures-là.
-       Et si un appel plus récent est parti entre-temps, celui-ci ne programme rien. */
     const n=++adhanN;
     const LN = window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications;
     if(!LN) return;
@@ -5014,23 +5030,31 @@
       if(perm.display !== "granted") return;
       try{ await LN.createChannel({id:"adhan", name:tt("Rappels de prière"), description:tt("Notification à l'heure de chaque prière"), importance:5, visibility:1}); }catch(e){}
       if(n!==adhanN) return;
-      try{ await LN.cancel({notifications: PR.map((_,i)=>({id:1001+i}))}); }catch(e){}
       /* Les horaires sont exprimés dans le fuseau du LIEU, la notification se
          programme sur l'horloge du TÉLÉPHONE. Les deux coïncident dans le cas
          normal ; quand l'utilisateur suit une ville d'un autre fuseau, il faut
          reporter l'écart sinon l'adhan sonne à côté. */
-      const dec=decalageLieu(LIEU);
-      const notifs = PR.map(([k,disp],i)=>{
-        const [h,m]=String(times[k]||"").split(":").map(Number);
-        if(isNaN(h)||isNaN(m)) return null;
-        let tot=h*60+m-dec;
-        tot=((tot%1440)+1440)%1440;
-        return { id:1001+i, channelId:"adhan",
-          title:"🕌 "+disp, body:tt("C'est l'heure de la prière — {p} ({h})",{p:disp,h:times[k]}),
-          schedule:{ on:{hour:Math.floor(tot/60), minute:tot%60}, repeats:true, allowWhileIdle:true } };
-      }).filter(Boolean);
+      const lieu=LIEU, dec=decalageLieu(lieu), now=maintenantAuLieu(lieu), semaine=await semaineCalculee(lieu, now), notifs=[];
+      PR.forEach(([k,disp],i)=>{
+        let poses=0;
+        semaine.forEach(({jour,times})=>{
+          const [h,m]=String(times[k]||"").split(":").map(Number);
+          if(poses===7 || isNaN(h)||isNaN(m)) return;
+          const quand=new Date(jour); quand.setHours(h,m,0,0);
+          if(quand<=now) return;                       // déjà passée aujourd'hui : celle de la semaine prochaine prend sa place
+          quand.setMinutes(quand.getMinutes()-dec); poses++;
+          const js=quand.getDay()+1;                   // Capacitor : 1 = dimanche
+          notifs.push({ id:1100+js*10+i, channelId:"adhan",
+            title:"🕌 "+disp, body:tt("C'est l'heure de la prière — {p} ({h})",{p:disp,h:times[k]}),
+            schedule:{ on:{weekday:js, hour:quand.getHours(), minute:quand.getMinutes()}, repeats:true, allowWhileIdle:true } });
+        });
+      });
+      if(n!==adhanN || !notifs.length) return;
+      /* 1001 à 1005 : rappels quotidiens posés par les versions d'avant la 2.23.5. */
+      const anciens=[1001,1002,1003,1004,1005]; for(let js=1;js<8;js++) PR.forEach((_,i)=>anciens.push(1100+js*10+i));
+      try{ await LN.cancel({notifications: anciens.map(id=>({id}))}); }catch(e){}
       if(n!==adhanN) return;
-      if(notifs.length) await LN.schedule({notifications:notifs});
+      await LN.schedule({notifications:notifs});
       console.log("[adhan] "+notifs.length+" rappels programmés");
     }catch(e){ console.log("[adhan] erreur", e); }
   }
@@ -5126,7 +5150,7 @@
       const r = await LN.checkExactNotificationSetting();
       if(r && r.exact_alarm === "granted" && TIMES){
         alarmeBarreVue = false;
-        scheduleAdhan(TIMES);
+        scheduleAdhan();
         scheduleReminders();
       }
     }catch(e){}

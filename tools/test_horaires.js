@@ -89,9 +89,20 @@ const verif = (nom, c, vu) => { if (c) ok++; else { ko++; console.log("  ÉCHEC 
       const o = await ouvrir(Object.assign({ date: "2026-12-31T22:59:45Z" }, VILLE)); await o.aller(); let v = await o.lire();
       verif(T("31/12"), egal(v, 2026, 12, 31), v.h); await o.p.clock.runFor(31e3); await o.p.waitForTimeout(400); v = await o.lire();
       verif(T("minuit passé → 01/01"), egal(v, 2027, 1, 1), v.h); await o.ctx.close(); }
-    { // E. rappels de l'appli installée
-      const o = await ouvrir(Object.assign({ natif: true }, MOSQUEE)); await o.aller(); const v = await o.lire(), c = calcul(2026, 12, 16), h = [c[0], c[2], c[3], c[4], c[5]];
-      verif(T("5 rappels à la bonne heure"), h.every((x, i) => { const n = v.notifs && v.notifs[1001 + i]; return n && n.schedule.allowWhileIdle && n.schedule.on.hour * 60 + n.schedule.on.minute === +x.slice(0, 2) * 60 + +x.slice(3) && n.body.includes(x); }), v.notifs); await o.ctx.close(); }
+    { // E. rappels : les 7 prochains jours à leur vraie heure, même en changeant d'année, et dans un autre fuseau
+      for (const [nom, date, tz, ecart] of [["milieu de mois", "2026-12-16T12:00:00Z", "Europe/Paris", 0], ["fin d'année", "2026-12-29T20:00:00Z", "Europe/Paris", 0], ["Montréal", "2026-12-16T12:00:00Z", "America/Montreal", -360]]) {
+        const o = await ouvrir(Object.assign({ natif: true, date, tz }, MOSQUEE));
+        await o.p.addInitScript(() => { [1001, 1002, 1003, 1004, 1005].forEach(i => window.__notifs[i] = { vieux: 1 }); });
+        await o.aller(); await o.p.waitForTimeout(300); const v = await o.lire(), pose = Object.entries(v.notifs || {}).filter(([id]) => id >= 1100);
+        const attendu = {}, t0 = +new Date(date), P = [0, 2, 3, 4, 5];
+        for (let d = 0; d < 9; d++) { const q = new Date(Date.UTC(2026, 11, +date.slice(8, 10) + d)), c = calcul(q.getUTCFullYear(), q.getUTCMonth() + 1, q.getUTCDate());
+          P.forEach((x, k) => { const mn = +c[x].slice(0, 2) * 60 + +c[x].slice(3), inst = +q + (mn - 60) * 6e4; if (inst <= t0 || inst > t0 + 7 * 864e5 + 36e5) return;
+            const l = new Date(+q + (mn + ecart) * 6e4), id = 1100 + (l.getUTCDay() + 1) * 10 + k; if (!attendu[id]) attendu[id] = [l.getUTCDay() + 1, l.getUTCHours(), l.getUTCMinutes()].join(); }); }
+        const faux = pose.filter(([id, n]) => [n.schedule.on.weekday, n.schedule.on.hour, n.schedule.on.minute].join() !== attendu[id]);
+        verif(T("35 rappels, " + nom), pose.length === 35 && Object.keys(attendu).length === 35, [pose.length, Object.keys(attendu).length]);
+        verif(T("toutes les heures exactes, " + nom), !faux.length, faux.slice(0, 2).map(([id, n]) => [id, n.schedule.on, attendu[id]]));
+        verif(T("réveil et répétition, " + nom), pose.every(([, n]) => n.schedule.allowWhileIdle && n.schedule.repeats));
+        verif(T("anciens rappels quotidiens retirés, " + nom), ![1001, 1002, 1003, 1004, 1005].some(i => v.notifs[i])); await o.ctx.close(); } }
     { // F. téléphone dans un autre fuseau, puis anglais
       const o = await ouvrir(Object.assign({ date: "2026-12-16T23:30:00Z", tz: "America/Montreal" }, VILLE)); await o.aller(); verif(T("fuseau : jour de Paris"), egal(await o.lire(), 2026, 12, 17)); await o.ctx.close();
       const a = await ouvrir(Object.assign({ langue: "en" }, VILLE)); await a.aller(); const v = await a.lire(); verif(T("anglais"), v.h.length === 6 && !a.e.erreurs.length, a.e.erreurs); await a.ctx.close(); }
